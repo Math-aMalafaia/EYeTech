@@ -197,7 +197,7 @@ export function ConeSimulator() {
                       className="w-full"
                       aria-label={`${cone.name} sensitivity`}
                   />
-                  <span className="w-12 text-right font-mono text-lg font-bold tabular-nums text-foreground">{(coneLevels[cone.id] / 100).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
+                  <span className="w-12 text-right font-mono text-lg font-bold tabular-nums text-foreground">{(coneLevels[cone.id] / 100).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
                 </div>
               </div>
             ))}
