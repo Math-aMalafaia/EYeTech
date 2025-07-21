@@ -70,7 +70,11 @@ export function ConeSimulator() {
   };
   
   const getVisionTypeAndTheme = (l: number, m: number, s: number) => {
-    const key = `${l}-${m}-${s}`;
+    const lKey = l === 1 ? '1' : l === 0.5 ? '0.5' : '0';
+    const mKey = m === 1 ? '1' : m === 0.5 ? '0.5' : '0';
+    const sKey = s === 1 ? '1' : s === 0.5 ? '0.5' : '0';
+    const key = `${lKey}-${mKey}-${sKey}`;
+    
     const types: {[key: string]: string} = {
         "1-1-1": "Visão Normal (Tricromacia)",
         "1-1-0.5": "Tritanomalia (azul enfraquecido)",
@@ -101,7 +105,7 @@ export function ConeSimulator() {
         "0-0-0": "Monocromacia (Acromatopsia)",
     };
 
-    const themeKey = (colorThemes[key] ? key : Object.keys(colorThemes).find(k => k === `${l}-${m}-1` || k === `${l}-1-${s}` || k === `1-${m}-${s}`) || 'default');
+    const themeKey = (colorThemes[key] ? key : Object.keys(colorThemes).find(k => k === `${lKey}-${mKey}-1` || k === `${lKey}-1-${sKey}` || k === `1-${mKey}-${sKey}`) || 'default');
     
     return {
         type: types[key] || 'Combinação não listada',
@@ -152,7 +156,7 @@ export function ConeSimulator() {
                     data-ai-hint="colorful landscape" 
                     width={600}
                     height={400}
-                    className="h-auto w-full rounded-md object-cover" 
+                    className="h-auto w-full rounded-md object-cover transition-all duration-500"
                   />
                   <div className="mt-4 rounded-md bg-background/80 px-4 py-2 text-center shadow-inner">
                     <p className="font-headline text-lg font-bold">Tipo Visual Provável:</p>
@@ -160,39 +164,42 @@ export function ConeSimulator() {
                   </div>
             </div>
 
-            <div className="flex flex-col justify-center space-y-6">
+            <div className="flex flex-col justify-center space-y-8">
             {initialCones.map((cone) => (
-                <TooltipProvider key={cone.id}>
-                <Tooltip>
-                    <div className="grid grid-cols-[auto,1fr,auto] items-center gap-4">
-                        <TooltipTrigger asChild>
-                            <div className="flex items-center gap-3 cursor-help">
-                                <ConeIcon
-                                    className="h-10 w-10 shrink-0"
-                                    style={{ color: cone.color, opacity: getOpacity(coneLevels[cone.id]) }}
-                                />
-                                <div className="text-left">
-                                    <p className="font-bold">{cone.name} <span className="font-normal text-sm text-muted-foreground">{cone.sensitivity}</span></p>
-                                    <p className="text-sm text-muted-foreground">{cone.description}</p>
-                                </div>
-                            </div>
-                        </TooltipTrigger>
-                        <Slider
-                            value={[coneLevels[cone.id]]}
-                            onValueChange={(val) => handleSliderChange(cone.id, val)}
-                            step={50}
-                            max={100}
-                            min={0}
-                            className="w-full"
-                            aria-label={`${cone.name} sensitivity`}
+              <div key={cone.id} className="grid gap-3">
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="flex cursor-help items-center gap-3">
+                        <ConeIcon
+                          className="h-10 w-10 shrink-0"
+                          style={{ color: cone.color, opacity: getOpacity(coneLevels[cone.id]) }}
                         />
-                        <span className="w-12 text-right font-mono text-lg">{(coneLevels[cone.id] / 100).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 1 })}</span>
-                    </div>
+                        <div className="text-left">
+                          <p className="font-bold">{cone.name} <span className="text-sm font-normal text-muted-foreground">{cone.sensitivity}</span></p>
+                          <p className="text-sm text-muted-foreground">{cone.description}</p>
+                        </div>
+                      </div>
+                    </TooltipTrigger>
                     <TooltipContent>
-                        <p>{cone.name} são responsáveis pela percepção da cor {cone.description.toLowerCase().replace('sensíveis ao ', '')}.</p>
+                      <p>{cone.name} são responsáveis pela percepção da cor {cone.description.toLowerCase().replace('sensíveis ao ', '')}.</p>
                     </TooltipContent>
-                </Tooltip>
+                  </Tooltip>
                 </TooltipProvider>
+
+                <div className="flex items-center gap-4">
+                  <Slider
+                      value={[coneLevels[cone.id]]}
+                      onValueChange={(val) => handleSliderChange(cone.id, val)}
+                      step={50}
+                      max={100}
+                      min={0}
+                      className="w-full"
+                      aria-label={`${cone.name} sensitivity`}
+                  />
+                  <span className="w-12 text-right font-mono text-lg font-bold tabular-nums text-foreground">{(coneLevels[cone.id] / 100).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
+                </div>
+              </div>
             ))}
             </div>
         </div>
