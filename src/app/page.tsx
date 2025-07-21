@@ -1,6 +1,21 @@
+
+"use client";
+
+import { useEffect, useState } from 'react';
 import { ConeSimulator } from '@/components/cone-simulator';
 import { EducationalContent } from '@/components/educational-content';
 import { Eye } from 'lucide-react';
+
+function Copyright() {
+  const [year, setYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
+  return <>{year}</>;
+}
+
 
 export default function Home() {
   return (
@@ -36,7 +51,7 @@ export default function Home() {
       </main>
       <footer className="flex w-full shrink-0 flex-col items-center justify-center gap-2 border-t px-4 py-6 sm:flex-row md:px-6">
         <p className="text-xs text-muted-foreground">
-          &copy; {new Date().getFullYear()} Color Vision Insights. Feito para fins informativos.
+          &copy; <Copyright /> Color Vision Insights. Feito para fins informativos.
         </p>
       </footer>
     </div>
