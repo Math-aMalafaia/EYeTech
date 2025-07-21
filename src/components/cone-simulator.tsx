@@ -186,7 +186,7 @@ export function ConeSimulator() {
                             className="w-full"
                             aria-label={`${cone.name} sensitivity`}
                         />
-                        <span className="w-12 text-right font-mono text-lg">{coneLevels[cone.id]}%</span>
+                        <span className="w-12 text-right font-mono text-lg">{(coneLevels[cone.id] / 100).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 1 })}</span>
                     </div>
                     <TooltipContent>
                         <p>{cone.name} são responsáveis pela percepção da cor {cone.description.toLowerCase().replace('sensíveis ao ', '')}.</p>
@@ -200,4 +200,3 @@ export function ConeSimulator() {
     </section>
   );
 }
-
