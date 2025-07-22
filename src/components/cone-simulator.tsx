@@ -257,6 +257,7 @@ export function ConeSimulator() {
                                 max={100}
                                 min={0}
                                 className="w-full"
+                                color={cone.color}
                                 aria-label={`${cone.name} sensitivity`}
                             />
                             <Button variant="ghost" size="icon" onClick={() => handleButtonClick(cone.id, 'increase')} disabled={coneLevels[cone.id] === 100}>
@@ -275,3 +276,5 @@ export function ConeSimulator() {
     </section>
   );
 }
+
+    
