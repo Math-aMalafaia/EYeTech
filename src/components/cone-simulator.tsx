@@ -58,16 +58,16 @@ const visionTypes: { [key: string]: string } = {
 };
 
 const colorThemes: { [key: string]: { background: string; foreground: string; primary: string; accent: string; } } = {
-    '100,100,100': { background: '240 14% 12%', foreground: '220 14% 85%', primary: '197 71% 53%', accent: '161 79% 47%' },
-    '100,100,50': { background: '240 14% 13%', foreground: '220 14% 80%', primary: '197 65% 50%', accent: '161 70% 45%' },
-    '100,100,0': { background: '240 14% 14%', foreground: '60 5% 75%', primary: '180 50% 45%', accent: '150 60% 40%' },
-    '100,50,100': { background: '240 14% 12%', foreground: '220 12% 83%', primary: '205 68% 51%', accent: '170 75% 46%' },
-    '100,50,0': { background: '30 10% 15%', foreground: '45 8% 78%', primary: '120 30% 50%', accent: '90 40% 45%' },
-    '100,0,100': { background: '330 15% 12%', foreground: '300 10% 85%', primary: '210 65% 55%', accent: '240 70% 50%' },
-    '50,100,100': { background: '240 10% 13%', foreground: '210 12% 84%', primary: '190 70% 52%', accent: '155 80% 48%' },
-    '0,100,100': { background: '210 15% 12%', foreground: '180 10% 86%', primary: '185 68% 53%', accent: '150 78% 47%' },
-    '0,0,100': { background: '240 20% 11%', foreground: '240 15% 88%', primary: '220 75% 60%', accent: '200 85% 55%' },
-    '0,0,0': { background: '0 0% 10%', foreground: '0 0% 80%', primary: '0 0% 50%', accent: '0 0% 65%' },
+    '100,100,100': { background: '0 0% 98%', foreground: '240 10% 3.9%', primary: '197 71% 53%', accent: '161 79% 47%' },
+    '100,100,50': { background: '0 0% 97%', foreground: '240 10% 5%', primary: '197 65% 50%', accent: '161 70% 45%' },
+    '100,100,0': { background: '0 0% 96%', foreground: '60 5% 15%', primary: '180 50% 45%', accent: '150 60% 40%' },
+    '100,50,100': { background: '0 0% 98%', foreground: '220 12% 7%', primary: '205 68% 51%', accent: '170 75% 46%' },
+    '100,50,0': { background: '30 10% 95%', foreground: '45 8% 12%', primary: '120 30% 50%', accent: '90 40% 45%' },
+    '100,0,100': { background: '330 15% 98%', foreground: '300 10% 5%', primary: '210 65% 55%', accent: '240 70% 50%' },
+    '50,100,100': { background: '0 0% 97%', foreground: '210 12% 6%', primary: '190 70% 52%', accent: '155 80% 48%' },
+    '0,100,100': { background: '0 0% 98%', foreground: '180 10% 4%', primary: '185 68% 53%', accent: '150 78% 47%' },
+    '0,0,100': { background: '0 0% 99%', foreground: '240 15% 2%', primary: '220 75% 60%', accent: '200 85% 55%' },
+    '0,0,0': { background: '0 0% 90%', foreground: '0 0% 20%', primary: '0 0% 50%', accent: '0 0% 35%' },
 };
 
 export function ConeSimulator() {
@@ -96,16 +96,17 @@ export function ConeSimulator() {
     setVisionType(visionTypes[key] || 'Combinação personalizada');
     
     const theme = colorThemes[key] || {
-        background: `calc(240 * (${s}/100)) 14% 12%`,
-        foreground: `calc(220 * (${s}/100)) 14% 85%`,
+        background: '0 0% 98%',
+        foreground: '240 10% 3.9%',
         primary: `calc(197 * (${l}/100)) 71% 53%`,
         accent: `calc(161 * (${m}/100)) 79% 47%`
     };
 
-    document.documentElement.style.setProperty('--background', theme.background);
-    document.documentElement.style.setProperty('--foreground', theme.foreground);
-    document.documentElement.style.setProperty('--primary', theme.primary);
-    document.documentElement.style.setProperty('--accent', theme.accent);
+    document.documentElement.style.setProperty('--background', `hsl(${theme.background})`);
+    document.documentElement.style.setProperty('--foreground', `hsl(${theme.foreground})`);
+    document.documentElement.style.setProperty('--primary', `hsl(${theme.primary})`);
+    document.documentElement.style.setProperty('--accent', `hsl(${theme.accent})`);
+
 
     const lRatio = l / 100;
     const mRatio = m / 100;
@@ -254,5 +255,3 @@ export function ConeSimulator() {
     </section>
   );
 }
-
-    
