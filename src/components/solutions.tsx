@@ -1,0 +1,46 @@
+
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+
+export function Solutions() {
+  return (
+    <section id="tratamentos" className="w-full py-12 md:py-24 lg:py-32">
+      <div className="container px-4 md:px-6">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center">
+            <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Soluções e Tecnologias</h2>
+            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Embora não haja cura, tecnologias assistivas podem melhorar drasticamente a percepção das cores.
+            </p>
+        </div>
+        <div className="mx-auto grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
+            <Card className="transform transition-transform duration-500 hover:rotate-y-6 hover:scale-105">
+                <CardHeader>
+                    <CardTitle>Óculos Especiais</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <img src="https://placehold.co/400x300/1e1e2e/d1d5db?text=Óculos" alt="Óculos EnChroma" data-ai-hint="specialized glasses" className="rounded-md" />
+                    <p className="mt-4 text-sm text-muted-foreground">Óculos como os da EnChroma filtram comprimentos de onda de luz para aumentar o contraste entre as cores.</p>
+                </CardContent>
+            </Card>
+            <Card className="transform transition-transform duration-500 hover:rotate-y-6 hover:scale-105">
+                <CardHeader>
+                    <CardTitle>Aplicativos Assistivos</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <img src="https://placehold.co/400x300/1e1e2e/d1d5db?text=Apps" alt="Apps" data-ai-hint="mobile app interface" className="rounded-md" />
+                    <p className="mt-4 text-sm text-muted-foreground">Apps como o Colorblind Pal usam a câmera do celular para identificar e nomear cores em tempo real.</p>
+                </CardContent>
+            </Card>
+             <Card className="transform transition-transform duration-500 hover:rotate-y-6 hover:scale-105">
+                <CardHeader>
+                    <CardTitle>Acessibilidade Web</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <img src="https://placehold.co/400x300/1e1e2e/d1d5db?text=Web" alt="Acessibilidade" data-ai-hint="web accessibility guide" className="rounded-md" />
+                     <p className="mt-4 text-sm text-muted-foreground">Designers e desenvolvedores podem usar alto contraste, padrões e rótulos para criar experiências inclusivas.</p>
+                </CardContent>
+            </Card>
+        </div>
+      </div>
+    </section>
+  );
+}
