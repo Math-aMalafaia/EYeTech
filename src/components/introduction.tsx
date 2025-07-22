@@ -16,14 +16,6 @@ export function Introduction() {
                             Explore o fascinante mundo da percepção cromática. Entenda como nossos olhos, especialmente as células chamadas <span className="text-accent font-semibold">cones</span>, decodificam a luz em um espectro de cores vibrantes como <span className="text-chart-1 font-semibold">vermelho</span>, <span className="text-chart-2 font-semibold">verde</span> e <span className="text-chart-3 font-semibold">azul</span>.
                         </p>
                     </div>
-                    <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                        <a href="#simulador">
-                            <Button size="lg" variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                                Testar Percepção de Cores
-                                <MoveDown className="ml-2 h-5 w-5" />
-                            </Button>
-                        </a>
-                    </div>
                 </div>
                  <div className="hidden lg:block">
                     <img src="https://placehold.co/600x400.png" alt="Ilustração de olho" className="mx-auto aspect-video overflow-hidden rounded-xl object-cover" data-ai-hint="animated eye illustration" />
