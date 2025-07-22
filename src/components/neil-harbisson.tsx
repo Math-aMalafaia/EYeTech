@@ -1,46 +1,118 @@
 
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "./ui/button";
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
+const timelineEvents = [
+    {
+        year: "1984",
+        title: "Nascimento",
+        description: "Nasceu com acromatopsia, uma condição que o faz ver o mundo em tons de cinza.",
+        image: "https://placehold.co/400x300.png",
+        dataAiHint: "grayscale baby photo"
+    },
+    {
+        year: "2004",
+        title: "O Eyeborg",
+        description: "Desenvolveu o 'Eyeborg', um dispositivo que converte cores em frequências sonoras audíveis, permitindo-lhe 'ouvir' as cores.",
+        image: "https://placehold.co/400x300.png",
+        dataAiHint: "early cyborg prototype"
+    },
+    {
+        year: "2010",
+        title: "Fundação Cyborg",
+        description: "Co-fundou a Cyborg Foundation, uma organização que ajuda humanos a se tornarem ciborgues e defende os direitos dos ciborgues.",
+        image: "https://placehold.co/400x300.png",
+        dataAiHint: "cyborg foundation logo"
+    },
+    {
+        year: "2012",
+        title: "Reconhecimento Oficial",
+        description: "O governo do Reino Unido o reconheceu oficialmente como um ciborgue, permitindo que ele aparecesse em sua foto de passaporte com o Eyeborg.",
+        image: "https://placehold.co/400x300.png",
+        dataAiHint: "passport photo with eyeborg"
+    },
+    {
+        year: "Hoje",
+        title: "Arte Sonora e Percepção Estendida",
+        description: "Cria 'retratos sonoros' e 'concertos de cores', e seu dispositivo agora pode detectar cores infravermelhas e ultravioletas, invisíveis ao olho humano.",
+        image: "https://placehold.co/400x300.png",
+        dataAiHint: "sound waves art"
+    }
+];
 
 export function NeilHarbisson() {
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    const goToPrevious = () => {
+        const isFirstSlide = currentIndex === 0;
+        const newIndex = isFirstSlide ? timelineEvents.length - 1 : currentIndex - 1;
+        setCurrentIndex(newIndex);
+    };
+
+    const goToNext = () => {
+        const isLastSlide = currentIndex === timelineEvents.length - 1;
+        const newIndex = isLastSlide ? 0 : currentIndex + 1;
+        setCurrentIndex(newIndex);
+    };
+
+
     return (
         <section id="neil" className="w-full py-12 md:py-24 lg:py-32 bg-background/80">
             <div className="container px-4 md:px-6">
-                <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center">
+                <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center mb-12">
                     <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Neil Harbisson: "Ver com os ouvidos"</h2>
                     <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                         Conheça o primeiro ciborgue reconhecido do mundo, que usa um sensor implantado para "ouvir" as cores.
                     </p>
                 </div>
-                <div className="mx-auto mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Color Concerts</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <img src="https://placehold.co/400x300.png" alt="Concerto de Cores" data-ai-hint="sound waves art" className="rounded-md" />
-                            <p className="mt-4 text-sm text-muted-foreground">Neil cria performances onde o público ouve as cores de objetos e rostos.</p>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Retratos Sonoros</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <img src="https://placehold.co/400x300.png" alt="Retrato Sonoro" data-ai-hint="audio waveform portrait" className="rounded-md" />
-                            <p className="mt-4 text-sm text-muted-foreground">Ele pinta retratos sonoros, traduzindo as cores de um rosto em uma composição musical.</p>
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Visão Infravermelha e Ultravioleta</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <img src="https://placehold.co/400x300.png" alt="Infravermelho" data-ai-hint="infrared ultraviolet spectrum" className="rounded-md" />
-                            <p className="mt-4 text-sm text-muted-foreground">Sua tecnologia permite que ele perceba cores invisíveis ao olho humano.</p>
-                        </CardContent>
-                    </Card>
+                
+                <div className="relative mx-auto max-w-4xl">
+                    <div className="overflow-hidden relative h-[450px]">
+                        {timelineEvents.map((event, index) => (
+                             <div key={index} className={`absolute w-full h-full transition-opacity duration-700 ease-in-out ${index === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
+                                <Card className="w-full h-full flex flex-col md:flex-row items-center overflow-hidden">
+                                    <div className="md:w-1/2 h-full">
+                                         <img src={event.image} alt={event.title} data-ai-hint={event.dataAiHint} className="object-cover w-full h-full" />
+                                    </div>
+                                    <div className="md:w-1/2 p-6 flex flex-col justify-center">
+                                        <CardHeader>
+                                            <p className="text-sm font-bold text-accent">{event.year}</p>
+                                            <CardTitle className="text-2xl">{event.title}</CardTitle>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <p className="text-muted-foreground">{event.description}</p>
+                                        </CardContent>
+                                    </div>
+                                </Card>
+                            </div>
+                        ))}
+                    </div>
+                     <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between px-2">
+                        <Button variant="outline" size="icon" onClick={goToPrevious}>
+                            <ArrowLeft className="h-4 w-4" />
+                        </Button>
+                        <Button variant="outline" size="icon" onClick={goToNext}>
+                            <ArrowRight className="h-4 w-4" />
+                        </Button>
+                    </div>
+                     <div className="flex justify-center mt-4 space-x-2">
+                        {timelineEvents.map((_, index) => (
+                            <button
+                                key={index}
+                                onClick={() => setCurrentIndex(index)}
+                                className={`h-2 w-2 rounded-full transition-colors ${currentIndex === index ? 'bg-accent' : 'bg-muted'}`}
+                                aria-label={`Go to slide ${index + 1}`}
+                            />
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>
     );
 }
+
+    

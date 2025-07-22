@@ -3,10 +3,13 @@
 
 import { useState, useEffect } from 'react';
 import { Slider } from "@/components/ui/slider";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { ConeIcon } from "@/components/icons/cone";
 import Image from 'next/image';
 import { Card, CardContent } from './ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
+import { Button } from './ui/button';
+import { ArrowRight } from 'lucide-react';
 
 type ConeType = 's' | 'm' | 'l';
 
@@ -24,20 +27,97 @@ const initialCones: Cone[] = [
   { id: 's', name: 'S-Cone', sensitivity: '(azul)', color: 'hsl(var(--chart-3))', description: 'Sensível a ondas curtas' },
 ];
 
+const visionTypes: { [key: string]: string } = {
+    '100,100,100': 'Visão Normal (Tricromacia)',
+    '100,100,50': 'Tritanomalia (azul enfraquecido)',
+    '100,100,0': 'Tritanopia (sem azul)',
+    '100,50,100': 'Deuteranomalia (verde fraco)',
+    '100,50,50': 'Deuteranomalia + Tritanomalia leve',
+    '100,50,0': 'Deuteranomalia + Tritanopia',
+    '100,0,100': 'Deuteranopia (sem verde)',
+    '100,0,50': 'Deuteranopia + Tritanomalia',
+    '100,0,0': 'Deuteranopia + Tritanopia (dicromacia dupla)',
+    '50,100,100': 'Protanomalia (vermelho fraco)',
+    '50,100,50': 'Protanomalia + Tritanomalia',
+    '50,100,0': 'Protanomalia + Tritanopia',
+    '50,50,100': 'Tricromacia fraca (todas anômalas)',
+    '50,50,50': 'Anomalia tricromática grave',
+    '50,50,0': 'Anomalia dicromática complexa',
+    '50,0,100': 'Protanomalia + Deuteranopia',
+    '50,0,50': 'Protanomalia + Deuteranopia + Tritanomalia',
+    '50,0,0': 'Protanomalia + Deuteranopia + Tritanopia',
+    '0,100,100': 'Protanopia (sem vermelho)',
+    '0,100,50': 'Protanopia + Tritanomalia',
+    '0,100,0': 'Protanopia + Tritanopia',
+    '0,50,100': 'Protanopia + Deuteranomalia',
+    '0,50,50': 'Protanopia + Deuteranomalia + Tritanomalia',
+    '0,50,0': 'Protanopia + Deuteranomalia + Tritanopia',
+    '0,0,100': 'Dicromacia azul-verde (sem L e M cones)',
+    '0,0,50': 'Apenas azul fraco',
+    '0,0,0': 'Monocromacia (cegueira total para cores)',
+};
+
+const colorThemes: { [key: string]: { background: string; foreground: string; primary: string; accent: string; } } = {
+    '100,100,100': { background: '240 14% 12%', foreground: '220 14% 85%', primary: '197 71% 53%', accent: '161 79% 47%' },
+    '100,100,50': { background: '240 14% 13%', foreground: '220 14% 80%', primary: '197 65% 50%', accent: '161 70% 45%' },
+    '100,100,0': { background: '240 14% 14%', foreground: '60 5% 75%', primary: '180 50% 45%', accent: '150 60% 40%' },
+    '100,50,100': { background: '240 14% 12%', foreground: '220 12% 83%', primary: '205 68% 51%', accent: '170 75% 46%' },
+    '100,50,0': { background: '30 10% 15%', foreground: '45 8% 78%', primary: '120 30% 50%', accent: '90 40% 45%' },
+    '100,0,100': { background: '330 15% 12%', foreground: '300 10% 85%', primary: '210 65% 55%', accent: '240 70% 50%' },
+    '50,100,100': { background: '240 10% 13%', foreground: '210 12% 84%', primary: '190 70% 52%', accent: '155 80% 48%' },
+    '0,100,100': { background: '210 15% 12%', foreground: '180 10% 86%', primary: '185 68% 53%', accent: '150 78% 47%' },
+    '0,0,100': { background: '240 20% 11%', foreground: '240 15% 88%', primary: '220 75% 60%', accent: '200 85% 55%' },
+    '0,0,0': { background: '0 0% 10%', foreground: '0 0% 80%', primary: '0 0% 50%', accent: '0 0% 65%' },
+};
+
 export function ConeSimulator() {
-  const [coneLevels, setConeLevels] = useState<{ [key in ConeType]: number }>({
-    l: 100,
-    m: 100,
-    s: 100,
-  });
+  const [coneLevels, setConeLevels] = useState<{ [key in ConeType]: number }>({ l: 100, m: 100, s: 100 });
   const [visionType, setVisionType] = useState('Visão Normal (Tricromacia)');
+  const [imageFilter, setImageFilter] = useState('');
+  const [showTutorial, setShowTutorial] = useState(false);
+  const [tutorialStep, setTutorialStep] = useState(0);
+
+  useEffect(() => {
+    const firstVisit = localStorage.getItem('hasVisitedConeSimulator');
+    if (!firstVisit) {
+      setShowTutorial(true);
+      localStorage.setItem('hasVisitedConeSimulator', 'true');
+    }
+  }, []);
 
   const handleSliderChange = (id: ConeType, value: number[]) => {
     setConeLevels(prev => ({ ...prev, [id]: value[0] }));
   };
 
   useEffect(() => {
-    // A lógica de mudança de tema será adicionada aqui
+    const { l, m, s } = coneLevels;
+    const key = `${l},${m},${s}`;
+    
+    setVisionType(visionTypes[key] || 'Combinação personalizada');
+    
+    const theme = colorThemes[key] || {
+        background: `calc(240 * (${s}/100)) 14% 12%`,
+        foreground: `calc(220 * (${s}/100)) 14% 85%`,
+        primary: `calc(197 * (${l}/100)) 71% 53%`,
+        accent: `calc(161 * (${m}/100)) 79% 47%`
+    };
+
+    document.documentElement.style.setProperty('--background', theme.background);
+    document.documentElement.style.setProperty('--foreground', theme.foreground);
+    document.documentElement.style.setProperty('--primary', theme.primary);
+    document.documentElement.style.setProperty('--accent', theme.accent);
+
+    const lRatio = l / 100;
+    const mRatio = m / 100;
+    const sRatio = s / 100;
+
+    const grayscale = 1 - Math.max(lRatio, mRatio, sRatio);
+    const sepia = (1 - lRatio) * 0.5;
+    const brightness = 1 - (1 - (lRatio + mRatio + sRatio) / 3) * 0.3;
+    const hueRotate = (1 - sRatio) * -30;
+    
+    setImageFilter(`grayscale(${grayscale}) sepia(${sepia}) brightness(${brightness}) hue-rotate(${hueRotate}deg)`);
+
   }, [coneLevels]);
 
 
@@ -47,8 +127,50 @@ export function ConeSimulator() {
     return 1;
   };
 
+  const handleNextTutorialStep = () => {
+    if (tutorialStep < 2) {
+      setTutorialStep(prev => prev + 1);
+    } else {
+      setShowTutorial(false);
+    }
+  };
+
+  const tutorialContent = [
+    {
+      title: "Bem-vindo ao Simulador!",
+      description: "Esta é a sua janela para o mundo da percepção de cores. Vamos explorar como funciona.",
+      target: null
+    },
+    {
+      title: "Controle os Cones",
+      description: "Use estes sliders para ajustar a sensibilidade dos cones L (vermelho), M (verde) e S (azul). Veja como a imagem e as cores do site mudam em tempo real!",
+      target: ".sliders-card"
+    },
+    {
+      title: "Veja a Simulação",
+      description: "Aqui você vê a imagem original e a versão simulada lado a lado. A legenda informa o tipo de visão que você está experienciando. Pronto para explorar?",
+      target: ".image-panels"
+    }
+  ];
+
   return (
-    <section id="simulador" className="w-full py-12 md:py-24 lg:py-32 bg-background">
+    <section id="simulador" className="w-full py-12 md:py-24 lg:py-32 bg-background transition-colors duration-500">
+       <Dialog open={showTutorial} onOpenChange={setShowTutorial}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>{tutorialContent[tutorialStep].title}</DialogTitle>
+            <DialogDescription>
+              {tutorialContent[tutorialStep].description}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-end">
+            <Button onClick={handleNextTutorialStep}>
+              {tutorialStep < 2 ? "Próximo" : "Começar"}
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       <div className="container px-4 md:px-6">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
@@ -58,7 +180,7 @@ export function ConeSimulator() {
             </p>
           </div>
         </div>
-        <div className="mx-auto mt-12 grid max-w-6xl gap-8 lg:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-8 lg:grid-cols-2 image-panels">
             <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl">
                  <Image
                     src="https://placehold.co/600x400.png"
@@ -66,7 +188,7 @@ export function ConeSimulator() {
                     data-ai-hint="colorful landscape"
                     width={600}
                     height={400}
-                    className="h-auto w-full rounded-md object-cover transition-all duration-500"
+                    className="h-auto w-full rounded-md object-cover"
                   />
                 <div className="mt-4 w-full text-center">
                     <p className="text-sm text-muted-foreground">Original (Visão Comum)</p>
@@ -81,6 +203,7 @@ export function ConeSimulator() {
                     width={600}
                     height={400}
                     className="h-auto w-full rounded-md object-cover transition-all duration-500"
+                    style={{ filter: imageFilter }}
                   />
                 <div className="mt-4 w-full text-center">
                      <p className="text-sm text-muted-foreground">Simulada: <span className="font-bold text-primary">{visionType}</span></p>
@@ -88,46 +211,41 @@ export function ConeSimulator() {
             </div>
         </div>
 
-        <Card className="mt-12 max-w-6xl mx-auto bg-card/50">
+        <Card className="mt-12 max-w-6xl mx-auto bg-card/50 sliders-card">
             <CardContent className="p-6">
-                <div className="grid gap-8">
+                <div className="grid gap-6">
                 {initialCones.map((cone) => (
-                  <div key={cone.id} className="grid gap-3">
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <div className="flex cursor-help items-center gap-4">
-                            <ConeIcon
-                              className="h-10 w-10 shrink-0"
-                              style={{ color: cone.color, opacity: getOpacity(coneLevels[cone.id]) }}
-                            />
-                            <div className="text-left">
-                              <p className="font-bold">{cone.name} <span className="text-sm font-normal text-muted-foreground">{cone.sensitivity}</span></p>
-                              <p className="text-sm text-muted-foreground">{cone.description}</p>
-                            </div>
-                          </div>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>{cone.name} são responsáveis pela percepção da cor {cone.sensitivity.replace(/[()]/g, '')}.</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
+                    <div key={cone.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-4">
+                        <TooltipProvider>
+                            <Tooltip>
+                                <TooltipTrigger>
+                                    <ConeIcon
+                                        className="h-10 w-10 shrink-0 cursor-help"
+                                        style={{ color: cone.color, opacity: getOpacity(coneLevels[cone.id]), transition: 'opacity 0.3s, transform 0.3s', transform: `scale(${1 + (coneLevels[cone.id] / 1000)})` }}
+                                    />
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                    <p className="font-bold">{cone.name} {cone.sensitivity}</p>
+                                    <p>{cone.description}</p>
+                                </TooltipContent>
+                            </Tooltip>
+                        </TooltipProvider>
 
-                    <div className="flex items-center gap-4">
-                      <Slider
-                          value={[coneLevels[cone.id]]}
-                          onValueChange={(val) => handleSliderChange(cone.id, val)}
-                          step={50}
-                          max={100}
-                          min={0}
-                          className="w-full"
-                          aria-label={`${cone.name} sensitivity`}
-                      />
-                      <span className="w-12 text-right font-mono text-lg font-bold tabular-nums text-foreground">
-                        {(coneLevels[cone.id] / 100).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-                      </span>
+                        <div className="w-full">
+                            <Slider
+                                value={[coneLevels[cone.id]]}
+                                onValueChange={(val) => handleSliderChange(cone.id, val)}
+                                step={50}
+                                max={100}
+                                min={0}
+                                className="w-full"
+                                aria-label={`${cone.name} sensitivity`}
+                            />
+                        </div>
+                        <span className="w-12 text-right font-mono text-lg font-bold tabular-nums text-foreground">
+                            {(coneLevels[cone.id] / 100).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                        </span>
                     </div>
-                  </div>
                 ))}
                 </div>
             </CardContent>
@@ -136,3 +254,5 @@ export function ConeSimulator() {
     </section>
   );
 }
+
+    
