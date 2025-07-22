@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const timelineEvents = [
@@ -58,6 +58,14 @@ export function NeilHarbisson() {
         const newIndex = isLastSlide ? 0 : currentIndex + 1;
         setCurrentIndex(newIndex);
     };
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            goToNext();
+        }, 30000); // 30 segundos
+
+        return () => clearInterval(interval); // Limpa o intervalo quando o componente é desmontado
+    }, [currentIndex]);
 
 
     return (
