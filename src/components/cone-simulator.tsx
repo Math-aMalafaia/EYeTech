@@ -102,10 +102,12 @@ export function ConeSimulator() {
         accent: `calc(161 * (${m}/100)) 79% 47%`
     };
 
-    document.documentElement.style.setProperty('--background', `hsl(${theme.background})`);
-    document.documentElement.style.setProperty('--foreground', `hsl(${theme.foreground})`);
-    document.documentElement.style.setProperty('--primary', `hsl(${theme.primary})`);
-    document.documentElement.style.setProperty('--accent', `hsl(${theme.accent})`);
+    if (typeof window !== 'undefined') {
+        document.documentElement.style.setProperty('--background', theme.background);
+        document.documentElement.style.setProperty('--foreground', theme.foreground);
+        document.documentElement.style.setProperty('--primary', theme.primary);
+        document.documentElement.style.setProperty('--accent', theme.accent);
+    }
 
 
     const lRatio = l / 100;
@@ -255,3 +257,5 @@ export function ConeSimulator() {
     </section>
   );
 }
+
+    
