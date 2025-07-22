@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { Card, CardContent } from './ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Button } from './ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MinusCircle, PlusCircle } from 'lucide-react';
 
 type ConeType = 's' | 'm' | 'l';
 
@@ -89,6 +89,19 @@ export function ConeSimulator() {
     setConeLevels(prev => ({ ...prev, [id]: value[0] }));
   };
 
+  const handleButtonClick = (id: ConeType, direction: 'increase' | 'decrease') => {
+    setConeLevels(prev => {
+      const currentValue = prev[id];
+      let newValue;
+      if (direction === 'increase') {
+        newValue = Math.min(100, currentValue + 50);
+      } else {
+        newValue = Math.max(0, currentValue - 50);
+      }
+      return { ...prev, [id]: newValue };
+    });
+  };
+
   useEffect(() => {
     const { l, m, s } = coneLevels;
     const key = `${l},${m},${s}`;
@@ -103,12 +116,11 @@ export function ConeSimulator() {
     };
 
     if (typeof window !== 'undefined') {
-        document.documentElement.style.setProperty('--background', theme.background);
-        document.documentElement.style.setProperty('--foreground', theme.foreground);
-        document.documentElement.style.setProperty('--primary', theme.primary);
-        document.documentElement.style.setProperty('--accent', theme.accent);
+        document.documentElement.style.setProperty('--background', `hsl(${theme.background})`);
+        document.documentElement.style.setProperty('--foreground', `hsl(${theme.foreground})`);
+        document.documentElement.style.setProperty('--primary', `hsl(${theme.primary})`);
+        document.documentElement.style.setProperty('--accent', `hsl(${theme.accent})`);
     }
-
 
     const lRatio = l / 100;
     const mRatio = m / 100;
@@ -234,7 +246,10 @@ export function ConeSimulator() {
                             </Tooltip>
                         </TooltipProvider>
 
-                        <div className="w-full">
+                        <div className="flex w-full items-center gap-4">
+                            <Button variant="ghost" size="icon" onClick={() => handleButtonClick(cone.id, 'decrease')} disabled={coneLevels[cone.id] === 0}>
+                                <MinusCircle className="h-6 w-6" />
+                            </Button>
                             <Slider
                                 value={[coneLevels[cone.id]]}
                                 onValueChange={(val) => handleSliderChange(cone.id, val)}
@@ -244,6 +259,9 @@ export function ConeSimulator() {
                                 className="w-full"
                                 aria-label={`${cone.name} sensitivity`}
                             />
+                            <Button variant="ghost" size="icon" onClick={() => handleButtonClick(cone.id, 'increase')} disabled={coneLevels[cone.id] === 100}>
+                                <PlusCircle className="h-6 w-6" />
+                            </Button>
                         </div>
                         <span className="w-12 text-right font-mono text-lg font-bold tabular-nums text-foreground">
                             {(coneLevels[cone.id] / 100).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
@@ -257,5 +275,3 @@ export function ConeSimulator() {
     </section>
   );
 }
-
-    
