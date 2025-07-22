@@ -1,16 +1,15 @@
 
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
 import { MoveDown } from 'lucide-react';
 
 export function Introduction() {
   return (
-    <section id="inicio" className="w-full py-24 md:py-32 lg:py-40 xl:py-48 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/80 to-transparent z-0"></div>
+    <section id="inicio" className="w-full py-24 md:py-32 lg:py-40 xl:py-48 relative overflow-hidden bg-gradient-to-b from-background via-background/80 to-transparent">
         <div className="container px-4 md:px-6 relative z-10">
             <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
                 <div className="flex flex-col justify-center space-y-4">
                     <div className="space-y-2">
-                        <h1 className="font-headline text-4xl font-bold tracking-tighter text-white sm:text-5xl xl:text-7xl/none">
+                        <h1 className="font-headline text-4xl font-bold tracking-tighter text-foreground sm:text-5xl xl:text-7xl/none">
                             O que é a visão de cores?
                         </h1>
                         <p className="max-w-[600px] text-muted-foreground md:text-xl">
@@ -27,8 +26,7 @@ export function Introduction() {
                     </div>
                 </div>
                  <div className="hidden lg:block">
-                    {/* Placeholder for animated eye illustration */}
-                    <img src="https://placehold.co/600x400/1e1e2e/d1d5db?text=Olho+Animado" alt="Ilustração de olho" className="mx-auto aspect-video overflow-hidden rounded-xl object-cover" data-ai-hint="animated eye illustration" />
+                    <img src="https://placehold.co/600x400.png" alt="Ilustração de olho" className="mx-auto aspect-video overflow-hidden rounded-xl object-cover" data-ai-hint="animated eye illustration" />
                  </div>
             </div>
         </div>
