@@ -13,7 +13,7 @@ export function Introduction() {
                             O que é a visão de cores?
                         </h1>
                         <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                            Explore o fascinante mundo da percepção cromática. Entenda como nossos olhos, especialmente as células chamadas <span className="text-accent font-semibold">cones</span>, decodificam a luz em um espectro de cores vibrantes como <span className="text-destructive font-semibold">vermelho</span>, <span className="text-green-500 font-semibold">verde</span> e <span className="text-blue-500 font-semibold">azul</span>.
+                            Explore o fascinante mundo da percepção cromática. Entenda como nossos olhos, especialmente as células chamadas <span className="text-accent font-semibold">cones</span>, decodificam a luz em um espectro de cores vibrantes como <span className="text-chart-1 font-semibold">vermelho</span>, <span className="text-chart-2 font-semibold">verde</span> e <span className="text-chart-3 font-semibold">azul</span>.
                         </p>
                     </div>
                     <div className="flex flex-col gap-2 min-[400px]:flex-row">
