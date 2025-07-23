@@ -12,6 +12,8 @@ import { Button } from './ui/button';
 import { ArrowRight, MinusCircle, PlusCircle } from 'lucide-react';
 
 type ConeType = 's' | 'm' | 'l';
+type VisionPreset = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia';
+
 
 interface Cone {
   id: ConeType;
@@ -70,12 +72,21 @@ const colorThemes: { [key: string]: { background: string; foreground: string; pr
     '0,0,0': { background: '0 0% 90%', foreground: '0 0% 20%', primary: '0 0% 50%', accent: '0 0% 35%' },
 };
 
+const visionPresets: { [key in VisionPreset]: { l: number; m: number; s: number } } = {
+  normal: { l: 100, m: 100, s: 100 },
+  protanopia: { l: 0, m: 100, s: 100 },
+  deuteranopia: { l: 100, m: 0, s: 100 },
+  tritanopia: { l: 100, m: 100, s: 0 },
+};
+
 export function ConeSimulator() {
   const [coneLevels, setConeLevels] = useState<{ [key in ConeType]: number }>({ l: 100, m: 100, s: 100 });
   const [visionType, setVisionType] = useState('Visão Normal (Tricromacia)');
   const [imageFilter, setImageFilter] = useState('');
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialStep, setTutorialStep] = useState(0);
+  const [activePreset, setActivePreset] = useState<VisionPreset>('normal');
+
 
   useEffect(() => {
     const firstVisit = localStorage.getItem('hasVisitedConeSimulator');
@@ -87,6 +98,7 @@ export function ConeSimulator() {
 
   const handleSliderChange = (id: ConeType, value: number[]) => {
     setConeLevels(prev => ({ ...prev, [id]: value[0] }));
+    setActivePreset('normal'); 
   };
 
   const handleButtonClick = (id: ConeType, direction: 'increase' | 'decrease') => {
@@ -100,6 +112,12 @@ export function ConeSimulator() {
       }
       return { ...prev, [id]: newValue };
     });
+    setActivePreset('normal');
+  };
+
+  const handlePresetClick = (preset: VisionPreset) => {
+    setConeLevels(visionPresets[preset]);
+    setActivePreset(preset);
   };
 
   useEffect(() => {
@@ -191,9 +209,15 @@ export function ConeSimulator() {
           <div className="space-y-2">
             <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Como funciona sua percepção?</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Use os sliders para simular diferentes tipos de daltonismo e veja como a percepção das cores muda.
+              Clique nos botões para simular os tipos mais comuns de daltonismo ou use os sliders para uma simulação personalizada.
             </p>
           </div>
+            <div className="flex flex-wrap justify-center gap-2 mt-4">
+              <Button onClick={() => handlePresetClick('normal')} variant={activePreset === 'normal' ? 'default' : 'outline'}>Visão Normal</Button>
+              <Button onClick={() => handlePresetClick('protanopia')} variant={activePreset === 'protanopia' ? 'default' : 'outline'}>Protanopia</Button>
+              <Button onClick={() => handlePresetClick('deuteranopia')} variant={activePreset === 'deuteranopia' ? 'default' : 'outline'}>Deuteranopia</Button>
+              <Button onClick={() => handlePresetClick('tritanopia')} variant={activePreset === 'tritanopia' ? 'default' : 'outline'}>Tritanopia</Button>
+            </div>
         </div>
         <div className="mx-auto mt-12 grid max-w-6xl gap-8 lg:grid-cols-2 image-panels">
             <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl">
@@ -276,5 +300,3 @@ export function ConeSimulator() {
     </section>
   );
 }
-
-    
