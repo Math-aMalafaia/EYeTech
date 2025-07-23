@@ -1,0 +1,47 @@
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { VisionTypeDetails as VisionTypeDetailsProps } from "@/lib/types/vision-types";
+import Image from 'next/image';
+import { ScrollArea } from "./ui/scroll-area";
+
+export function VisionTypeDetails({ details }: { details: VisionTypeDetailsProps }) {
+    return (
+        <div className="flex flex-col h-full">
+            <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-4xl mb-4">{details.title}</h2>
+            <Tabs defaultValue="what-is" className="flex-grow flex flex-col">
+                <TabsList className="grid w-full grid-cols-4">
+                    <TabsTrigger value="what-is">O que é?</TabsTrigger>
+                    <TabsTrigger value="in-practice">Na Prática</TabsTrigger>
+                    <TabsTrigger value="simulation">Simulação</TabsTrigger>
+                    <TabsTrigger value="curiosities">Curiosidades</TabsTrigger>
+                </TabsList>
+                <ScrollArea className="flex-grow mt-4 pr-4">
+                    <TabsContent value="what-is">
+                        <p className="text-muted-foreground whitespace-pre-wrap">{details.whatIs}</p>
+                    </TabsContent>
+                    <TabsContent value="in-practice">
+                        <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                            {details.inPractice.map((item, index) => <li key={index}>{item}</li>)}
+                        </ul>
+                    </TabsContent>
+                    <TabsContent value="simulation">
+                         <Image
+                            src={details.simulation.image}
+                            alt={details.simulation.alt}
+                            data-ai-hint={details.simulation.dataAiHint}
+                            width={800}
+                            height={600}
+                            className="rounded-md object-cover aspect-video mx-auto"
+                        />
+                        <p className="text-center mt-2 text-sm text-muted-foreground">{details.simulation.caption}</p>
+                    </TabsContent>
+                    <TabsContent value="curiosities">
+                         <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                            {details.curiosities.map((item, index) => <li key={index}>{item}</li>)}
+                        </ul>
+                    </TabsContent>
+                </ScrollArea>
+            </Tabs>
+        </div>
+    );
+}

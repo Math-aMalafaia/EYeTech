@@ -1,27 +1,63 @@
 
+"use client";
+
+import { useState } from 'react';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MoveDown } from 'lucide-react';
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import Image from "next/image";
+import { visionTypesData } from '@/lib/data/vision-types';
+import type { VisionTypeData } from '@/lib/types/vision-types';
+import { VisionTypeDetails } from './vision-type-details';
 
 export function Introduction() {
-  return (
-    <section id="inicio" className="w-full py-24 md:py-32 lg:py-40 xl:py-48 relative overflow-hidden bg-gradient-to-b from-background via-background/80 to-transparent">
-        <div className="container px-4 md:px-6 relative z-10">
-            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-                <div className="flex flex-col justify-center space-y-4">
-                    <div className="space-y-2">
-                        <h1 className="font-headline text-4xl font-bold tracking-tighter text-foreground sm:text-5xl xl:text-7xl/none">
-                            O que é a visão de cores?
-                        </h1>
-                        <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                            Explore o fascinante mundo da percepção cromática. Entenda como nossos olhos, especialmente as células chamadas <span className="text-accent font-semibold">cones</span>, decodificam a luz em um espectro de cores vibrantes como <span className="text-chart-1 font-semibold">vermelho</span>, <span className="text-chart-2 font-semibold">verde</span> e <span className="text-chart-3 font-semibold">azul</span>.
-                        </p>
-                    </div>
+    const [selectedVisionType, setSelectedVisionType] = useState<VisionTypeData | null>(null);
+
+    return (
+        <section id="inicio" className="w-full py-12 md:py-24 lg:py-32">
+            <div className="container px-4 md:px-6">
+                <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center mb-12">
+                    <h1 className="font-headline text-4xl font-bold tracking-tighter text-foreground sm:text-5xl xl:text-6xl/none">
+                        O que é a Visão de Cores?
+                    </h1>
+                    <p className="max-w-[700px] text-muted-foreground md:text-xl">
+                        Explore o fascinante mundo da percepção cromática. Entenda como nossos olhos e cérebro decodificam a luz em um espectro de cores vibrantes e como isso pode variar de pessoa para pessoa.
+                    </p>
                 </div>
-                 <div className="hidden lg:block">
-                    <img src="https://placehold.co/600x400.png" alt="Ilustração de olho" className="mx-auto aspect-video overflow-hidden rounded-xl object-cover" data-ai-hint="animated eye illustration" />
-                 </div>
+
+                <Dialog>
+                    <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 md:grid-cols-4">
+                        {visionTypesData.map((visionType) => (
+                             <DialogTrigger key={visionType.id} asChild onClick={() => setSelectedVisionType(visionType)}>
+                                <Card className="flex flex-col cursor-pointer hover:scale-105 transition-transform duration-300">
+                                    <CardHeader>
+                                        <Image
+                                            src={visionType.image}
+                                            alt={visionType.name}
+                                            data-ai-hint={visionType.dataAiHint}
+                                            width={500}
+                                            height={300}
+                                            className="rounded-t-lg object-cover aspect-video"
+                                        />
+                                        <CardTitle className="pt-4">{visionType.name}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="flex-grow">
+                                        <p className="text-sm text-muted-foreground">{visionType.summary}</p>
+                                    </CardContent>
+                                    <CardFooter>
+                                        <Button variant="link" className="p-0">Saiba Mais &rarr;</Button>
+                                    </CardFooter>
+                                </Card>
+                            </DialogTrigger>
+                        ))}
+                    </div>
+                     {selectedVisionType && (
+                        <DialogContent className="max-w-4xl h-[90vh] flex flex-col">
+                           <VisionTypeDetails details={selectedVisionType.details} />
+                        </DialogContent>
+                    )}
+                </Dialog>
             </div>
-        </div>
-    </section>
-  );
+        </section>
+    );
 }
