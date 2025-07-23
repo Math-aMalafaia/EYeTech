@@ -1,5 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import Image from "next/image";
 
 export function Solutions() {
   return (
@@ -17,7 +18,7 @@ export function Solutions() {
                     <CardTitle>Óculos Especiais</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <img src="https://i.ibb.co/6g5zXYS/image.png" alt="Óculos EnChroma" data-ai-hint="specialized glasses" className="rounded-md" />
+                    <Image src="https://i.ibb.co/6g5zXYS/image.png" alt="Óculos EnChroma" data-ai-hint="specialized glasses" className="rounded-md" width={400} height={300} />
                     <p className="mt-4 text-sm text-muted-foreground">Óculos como os da EnChroma filtram comprimentos de onda de luz para aumentar o contraste entre as cores.</p>
                 </CardContent>
             </Card>
@@ -26,7 +27,7 @@ export function Solutions() {
                     <CardTitle>Aplicativos Assistivos</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <img src="https://placehold.co/400x300/1e1e2e/d1d5db?text=Apps" alt="Apps" data-ai-hint="mobile app interface" className="rounded-md" />
+                    <Image src="https://placehold.co/400x300.png" alt="Apps" data-ai-hint="mobile app interface" className="rounded-md" width={400} height={300} />
                     <p className="mt-4 text-sm text-muted-foreground">Apps como o Colorblind Pal usam a câmera do celular para identificar e nomear cores em tempo real.</p>
                 </CardContent>
             </Card>
@@ -35,7 +36,7 @@ export function Solutions() {
                     <CardTitle>Acessibilidade Web</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <img src="https://placehold.co/400x300/1e1e2e/d1d5db?text=Web" alt="Acessibilidade" data-ai-hint="web accessibility guide" className="rounded-md" />
+                    <Image src="https://placehold.co/400x300.png" alt="Acessibilidade" data-ai-hint="web accessibility guide" className="rounded-md" width={400} height={300} />
                      <p className="mt-4 text-sm text-muted-foreground">Designers e desenvolvedores podem usar alto contraste, padrões e rótulos para criar experiências inclusivas.</p>
                 </CardContent>
             </Card>
