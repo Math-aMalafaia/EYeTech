@@ -17,7 +17,7 @@ export function Solutions() {
                     <CardTitle>Óculos Especiais</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <img src="https://placehold.co/400x300/1e1e2e/d1d5db?text=Óculos" alt="Óculos EnChroma" data-ai-hint="specialized glasses" className="rounded-md" />
+                    <img src="https://i.ibb.co/6g5zXYS/image.png" alt="Óculos EnChroma" data-ai-hint="specialized glasses" className="rounded-md" />
                     <p className="mt-4 text-sm text-muted-foreground">Óculos como os da EnChroma filtram comprimentos de onda de luz para aumentar o contraste entre as cores.</p>
                 </CardContent>
             </Card>
