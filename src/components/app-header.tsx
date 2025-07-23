@@ -7,10 +7,10 @@ import { useToast } from "@/hooks/use-toast";
 const navItems = [
   { name: "Início", href: "#inicio" },
   { name: "Simulador", href: "#simulador" },
-  { name: "Explicação", href: "#explicacao" },
-  { name: "Tratamentos", href: "#tratamentos" },
-  { name: "Neil Harbisson", href: "#neil" },
-  { name: "Compartilhe", href: "#compartilhe" },
+  { name: "Como Funciona", href: "#explicacao" },
+  { name: "Soluções", href: "#tratamentos" },
+  { name: "O Ciborgue", href: "#neil" },
+  { name: "Participe", href: "#compartilhe" },
 ];
 
 const developers = [
@@ -33,7 +33,7 @@ export function AppHeader() {
           ))}
         </ul>
       ),
-      duration: 1000, 
+      duration: 500, 
     });
   };
 
@@ -46,7 +46,7 @@ export function AppHeader() {
         >
           <RetinaIcon className="h-8 w-8 text-accent" />
           <h1 className="font-headline text-2xl font-bold text-foreground hidden sm:block">
-            Color Vision
+            Color Vision Insights
           </h1>
         </button>
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
