@@ -46,7 +46,7 @@ export function AppHeader() {
         >
           <RetinaIcon className="h-8 w-8 text-accent" />
           <h1 className="font-headline text-2xl font-bold text-foreground hidden sm:block">
-            Color Vision Insights
+            EyeTech
           </h1>
         </button>
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">

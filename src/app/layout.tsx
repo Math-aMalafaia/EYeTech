@@ -15,8 +15,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'Color Vision Insights',
-  description: 'An informative website about color blindness',
+  title: 'EyeTech',
+  description: 'Explore a ciência por trás da percepção das cores.',
 };
 
 export default function RootLayout({
