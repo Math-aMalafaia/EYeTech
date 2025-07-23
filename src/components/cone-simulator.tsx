@@ -60,15 +60,15 @@ const visionTypes: { [key: string]: string } = {
 };
 
 const colorThemes: { [key: string]: { background: string; foreground: string; primary: string; accent: string; } } = {
-    '100,100,100': { background: '0 0% 98%', foreground: '240 10% 3.9%', primary: '197 71% 53%', accent: '161 79% 47%' },
-    '100,100,50': { background: '0 0% 97%', foreground: '240 10% 5%', primary: '197 65% 50%', accent: '161 70% 45%' },
-    '100,100,0': { background: '0 0% 96%', foreground: '60 5% 15%', primary: '180 50% 45%', accent: '150 60% 40%' },
-    '100,50,100': { background: '0 0% 98%', foreground: '220 12% 7%', primary: '205 68% 51%', accent: '170 75% 46%' },
-    '100,50,0': { background: '30 10% 95%', foreground: '45 8% 12%', primary: '120 30% 50%', accent: '90 40% 45%' },
-    '100,0,100': { background: '330 15% 98%', foreground: '300 10% 5%', primary: '210 65% 55%', accent: '240 70% 50%' },
-    '50,100,100': { background: '0 0% 97%', foreground: '210 12% 6%', primary: '190 70% 52%', accent: '155 80% 48%' },
-    '0,100,100': { background: '0 0% 98%', foreground: '180 10% 4%', primary: '185 68% 53%', accent: '150 78% 47%' },
-    '0,0,100': { background: '0 0% 99%', foreground: '240 15% 2%', primary: '220 75% 60%', accent: '200 85% 55%' },
+    '100,100,100': { background: '195 53% 96%', foreground: '220 13% 20%', primary: '206 60% 85%', accent: '271 25% 82%' },
+    '100,100,50': { background: '195 50% 95%', foreground: '220 12% 22%', primary: '206 55% 83%', accent: '271 22% 80%' },
+    '100,100,0': { background: '60 30% 95%', foreground: '60 5% 15%', primary: '180 50% 45%', accent: '150 60% 40%' },
+    '100,50,100': { background: '195 53% 96%', foreground: '220 13% 20%', primary: '206 60% 85%', accent: '271 25% 82%' },
+    '100,50,0': { background: '45 35% 94%', foreground: '45 8% 12%', primary: '120 30% 50%', accent: '90 40% 45%' },
+    '100,0,100': { background: '200 50% 96%', foreground: '300 10% 5%', primary: '210 65% 55%', accent: '240 70% 50%' },
+    '50,100,100': { background: '190 50% 96%', foreground: '210 12% 6%', primary: '190 70% 52%', accent: '155 80% 48%' },
+    '0,100,100': { background: '180 45% 96%', foreground: '180 10% 4%', primary: '185 68% 53%', accent: '150 78% 47%' },
+    '0,0,100': { background: '220 60% 97%', foreground: '240 15% 2%', primary: '220 75% 60%', accent: '200 85% 55%' },
     '0,0,0': { background: '0 0% 90%', foreground: '0 0% 20%', primary: '0 0% 50%', accent: '0 0% 35%' },
 };
 
@@ -127,17 +127,17 @@ export function ConeSimulator() {
     setVisionType(visionTypes[key] || 'Combinação personalizada');
     
     const theme = colorThemes[key] || {
-        background: '0 0% 98%',
-        foreground: '240 10% 3.9%',
-        primary: `calc(197 * (${l}/100)) 71% 53%`,
-        accent: `calc(161 * (${m}/100)) 79% 47%`
+        background: '195 53% 96%',
+        foreground: '220 13% 20%',
+        primary: `hsl(206, ${60 * (l / 120 + 0.2)}%, ${85 * (m / 150 + 0.4)}%)`,
+        accent: `hsl(271, ${25 * (s / 120 + 0.2)}%, ${82* (s / 150 + 0.4)}%)`
     };
 
     if (typeof window !== 'undefined') {
-        document.documentElement.style.setProperty('--background', `hsl(${theme.background})`);
-        document.documentElement.style.setProperty('--foreground', `hsl(${theme.foreground})`);
-        document.documentElement.style.setProperty('--primary', `hsl(${theme.primary})`);
-        document.documentElement.style.setProperty('--accent', `hsl(${theme.accent})`);
+        document.documentElement.style.setProperty('--background', theme.background);
+        document.documentElement.style.setProperty('--foreground', theme.foreground);
+        document.documentElement.style.setProperty('--primary', theme.primary);
+        document.documentElement.style.setProperty('--accent', theme.accent);
     }
 
     const lRatio = l / 100;
@@ -260,7 +260,12 @@ export function ConeSimulator() {
                                 <TooltipTrigger>
                                     <ConeIcon
                                         className="h-10 w-10 shrink-0 cursor-help"
-                                        style={{ color: cone.color, opacity: getOpacity(coneLevels[cone.id]), transition: 'opacity 0.3s, transform 0.3s', transform: `scale(${1 + (coneLevels[cone.id] / 1000)})` }}
+                                        style={{ 
+                                          color: cone.color, 
+                                          opacity: getOpacity(coneLevels[cone.id]), 
+                                          transition: 'opacity 0.4s ease, transform 0.4s ease', 
+                                          transform: `scale(${1 + (coneLevels[cone.id] / 250)})` 
+                                        }}
                                     />
                                 </TooltipTrigger>
                                 <TooltipContent>
