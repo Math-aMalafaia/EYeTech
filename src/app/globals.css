@@ -23,9 +23,9 @@
     --border: 210 16% 85%; /* #D0D7DE */
     --input: 210 16% 85%;
     --ring: 225 60% 50%;
-    --chart-1: 45 79% 52%; /* #E6B422 - L Cone (Red) */
-    --chart-2: 177 59% 40%; /* #2AA198 - M Cone (Green) */
-    --chart-3: 238 41% 60%; /* #6C71C4 - S Cone (Blue) */
+    --chart-1: 0 100% 50%; /* Red */
+    --chart-2: 120 100% 50%; /* Green */
+    --chart-3: 240 100% 50%; /* Blue */
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
@@ -51,9 +51,9 @@
     --border: 210 16% 35%;
     --input: 210 16% 35%;
     --ring: 225 60% 50%;
-    --chart-1: 45 79% 52%;
-    --chart-2: 177 59% 40%;
-    --chart-3: 238 41% 60%;
+    --chart-1: 0 100% 50%; /* Red */
+    --chart-2: 120 100% 50%; /* Green */
+    --chart-3: 240 100% 50%; /* Blue */
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
