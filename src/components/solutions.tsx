@@ -27,7 +27,7 @@ export function Solutions() {
                     <CardTitle>Aplicativos Assistivos</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://placehold.co/400x300.png" alt="Apps" data-ai-hint="mobile app interface" className="rounded-md" width={400} height={300} />
+                    <Image src="https://placehold.co/400x300/3366CC/ffffff?text=App+Identificador+de+Cor" alt="Interface de aplicativo assistivo" data-ai-hint="mobile app interface color identifier" className="rounded-md" width={400} height={300} />
                     <p className="mt-4 text-sm text-muted-foreground">Apps como o Colorblind Pal usam a câmera do celular para identificar e nomear cores em tempo real.</p>
                 </CardContent>
             </Card>
@@ -36,7 +36,7 @@ export function Solutions() {
                     <CardTitle>Acessibilidade Web</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://placehold.co/400x300.png" alt="Acessibilidade" data-ai-hint="web accessibility guide" className="rounded-md" width={400} height={300} />
+                    <Image src="https://placehold.co/400x300/F0F4F8/1C2D3A?text=WCAG+Guidelines" alt="Diretrizes de acessibilidade web com alto contraste" data-ai-hint="web accessibility guide high contrast" className="rounded-md" width={400} height={300} />
                      <p className="mt-4 text-sm text-muted-foreground">Designers e desenvolvedores podem usar alto contraste, padrões e rótulos para criar experiências inclusivas.</p>
                 </CardContent>
             </Card>

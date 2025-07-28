@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const timelineEvents = [
@@ -11,28 +11,28 @@ const timelineEvents = [
         year: "1984",
         title: "Nascimento",
         description: "Nasceu com acromatopsia, uma condição que o faz ver o mundo em tons de cinza.",
-        image: "https://placehold.co/400x300.png",
+        image: "https://placehold.co/400x300/777/ddd?text=Bebê+em+tons+de+cinza",
         dataAiHint: "grayscale baby photo"
     },
     {
         year: "2004",
         title: "O Eyeborg",
         description: "Desenvolveu o 'Eyeborg', um dispositivo que converte cores em frequências sonoras audíveis, permitindo-lhe 'ouvir' as cores.",
-        image: "https://placehold.co/400x300.png",
+        image: "https://placehold.co/400x300/333/eee?text=Protótipo+Eyeborg",
         dataAiHint: "early cyborg prototype"
     },
     {
         year: "2010",
         title: "Fundação Cyborg",
         description: "Co-fundou a Cyborg Foundation, uma organização que ajuda humanos a se tornarem ciborgues e defende os direitos dos ciborgues.",
-        image: "https://placehold.co/400x300.png",
+        image: "https://placehold.co/400x300/1c2d3a/e8eaed?text=Logo+Cyborg+Foundation",
         dataAiHint: "cyborg foundation logo"
     },
     {
         year: "2012",
         title: "Reconhecimento Oficial",
         description: "O governo do Reino Unido o reconheceu oficialmente como um ciborgue, permitindo que ele aparecesse em sua foto de passaporte com o Eyeborg.",
-        image: "https://placehold.co/400x300.png",
+        image: "https://placehold.co/400x300/d0d7de/1c2d3a?text=Passaporte+com+Eyeborg",
         dataAiHint: "passport photo with eyeborg"
     },
     {
@@ -46,6 +46,8 @@ const timelineEvents = [
 
 export function NeilHarbisson() {
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [isPaused, setIsPaused] = useState(false);
+    const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
     const goToPrevious = () => {
         const isFirstSlide = currentIndex === 0;
@@ -59,13 +61,26 @@ export function NeilHarbisson() {
         setCurrentIndex(newIndex);
     };
 
-    useEffect(() => {
-        const interval = setInterval(() => {
+    const startAutoPlay = () => {
+        intervalRef.current = setInterval(() => {
             goToNext();
-        }, 2000); 
+        }, 2000);
+    };
 
-        return () => clearInterval(interval);
-    }, [currentIndex]);
+    const stopAutoPlay = () => {
+        if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+        }
+    };
+
+    useEffect(() => {
+        if (!isPaused) {
+            startAutoPlay();
+        } else {
+            stopAutoPlay();
+        }
+        return () => stopAutoPlay();
+    }, [isPaused, currentIndex]);
 
 
     return (
@@ -78,7 +93,11 @@ export function NeilHarbisson() {
                     </p>
                 </div>
                 
-                <div className="relative mx-auto max-w-4xl">
+                <div 
+                    className="relative mx-auto max-w-4xl"
+                    onMouseEnter={() => setIsPaused(true)}
+                    onMouseLeave={() => setIsPaused(false)}
+                >
                     <div className="overflow-hidden relative h-[450px]">
                         {timelineEvents.map((event, index) => (
                              <div key={index} className={`absolute w-full h-full transition-opacity duration-700 ease-in-out ${index === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
