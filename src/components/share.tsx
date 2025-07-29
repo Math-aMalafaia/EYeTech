@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "./ui/button";
-import { Share2, BrainCircuit, TestTube, Sparkles } from 'lucide-react';
+import { Share2, TestTube, Sparkles, Loader2 } from 'lucide-react';
 import { useState } from "react";
 import { generateQuizQuestion } from "@/ai/flows/quiz-flow";
 import type { QuizQuestion } from "@/ai/flows/quiz-flow";
@@ -14,9 +14,11 @@ export function Share() {
     const [loading, setLoading] = useState(false);
     const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
     const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+    const [isQuizDialogOpen, setIsQuizDialogOpen] = useState(false);
 
     const handleGenerateQuiz = async () => {
         setLoading(true);
+        setIsQuizDialogOpen(true);
         setQuizQuestion(null);
         setSelectedAnswer(null);
         setIsCorrect(null);
@@ -25,6 +27,8 @@ export function Share() {
             setQuizQuestion(question);
         } catch (error) {
             console.error("Failed to generate quiz question:", error);
+            // Optionally close the dialog or show an error message
+            setIsQuizDialogOpen(false);
         } finally {
             setLoading(false);
         }
@@ -49,15 +53,19 @@ export function Share() {
                             <Share2 className="mr-2 h-5 w-5" />
                             Compartilhar Simulação
                         </Button>
-                        <Dialog>
+                        <Dialog open={isQuizDialogOpen} onOpenChange={setIsQuizDialogOpen}>
                             <DialogTrigger asChild>
                                 <Button size="lg" variant="default" onClick={handleGenerateQuiz}>
                                     <Sparkles className="mr-2 h-5 w-5" />
                                     Gerar Quiz com IA
                                 </Button>
                             </DialogTrigger>
-                             {quizQuestion && (
-                                <DialogContent>
+                             <DialogContent>
+                                {loading ? (
+                                    <div className="flex items-center justify-center p-12">
+                                        <Loader2 className="h-12 w-12 animate-spin text-accent" />
+                                    </div>
+                                ) : quizQuestion && (
                                     <Card className="border-0 shadow-none">
                                         <CardHeader>
                                             <CardTitle>Quiz de Percepção</CardTitle>
@@ -71,23 +79,29 @@ export function Share() {
                                                         variant={selectedAnswer === option ? (isCorrect ? 'default' : 'destructive') : 'outline'}
                                                         onClick={() => handleAnswerClick(option)}
                                                         disabled={selectedAnswer !== null}
-                                                        className="justify-start"
+                                                        className="justify-start h-auto min-h-10 py-2"
                                                     >
-                                                        {option}
+                                                        <span className="text-left whitespace-normal">{option}</span>
                                                     </Button>
                                                 ))}
                                             </div>
                                         </CardContent>
                                         <CardFooter>
-                                            {selectedAnswer && (
-                                                <p className={`text-sm font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}`}>
-                                                    {isCorrect ? 'Resposta Correta!' : `Incorreto. A resposta certa é: ${quizQuestion.answer}`}
-                                                </p>
+                                            {selectedAnswer !== null && (
+                                                isCorrect ? (
+                                                    <p className={'text-sm font-bold text-green-600'}>
+                                                        Resposta Correta!
+                                                    </p>
+                                                ) : (
+                                                    <p className={'text-sm font-bold text-red-600'}>
+                                                        Incorreto. A resposta certa é: {quizQuestion.answer}
+                                                    </p>
+                                                )
                                             )}
                                         </CardFooter>
                                     </Card>
-                                </DialogContent>
-                            )}
+                                )}
+                            </DialogContent>
                         </Dialog>
                          <Button size="lg" variant="outline" asChild>
                            <a href="https://www.colorlitelens.com/ishihara-test" target="_blank" rel="noopener noreferrer">
