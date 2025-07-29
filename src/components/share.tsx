@@ -7,7 +7,7 @@ import { useState } from "react";
 import { generateQuizQuestion } from "@/ai/flows/quiz-flow";
 import type { QuizQuestion } from "@/ai/flows/quiz-flow";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
-import { Dialog, DialogContent, DialogTrigger } from "./ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
 
 export function Share() {
     const [quizQuestion, setQuizQuestion] = useState<QuizQuestion | null>(null);
@@ -61,6 +61,12 @@ export function Share() {
                                 </Button>
                             </DialogTrigger>
                              <DialogContent>
+                                <DialogHeader>
+                                    <DialogTitle>Quiz de Percepção</DialogTitle>
+                                    <DialogDescription className="sr-only">
+                                        Uma pergunta gerada por IA para testar seus conhecimentos sobre visão de cores.
+                                    </DialogDescription>
+                                </DialogHeader>
                                 {loading ? (
                                     <div className="flex items-center justify-center p-12">
                                         <Loader2 className="h-12 w-12 animate-spin text-accent" />
@@ -68,10 +74,9 @@ export function Share() {
                                 ) : quizQuestion && (
                                     <Card className="border-0 shadow-none">
                                         <CardHeader>
-                                            <CardTitle>Quiz de Percepção</CardTitle>
+                                            <CardTitle>{quizQuestion.question}</CardTitle>
                                         </CardHeader>
                                         <CardContent className="space-y-4">
-                                            <p className="font-semibold">{quizQuestion.question}</p>
                                             <div className="flex flex-col space-y-2">
                                                 {quizQuestion.options.map((option) => (
                                                     <Button
