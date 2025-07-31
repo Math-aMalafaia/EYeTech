@@ -60,19 +60,6 @@ const visionTypes: { [key: string]: string } = {
     '0,0,0': 'Monocromacia (cegueira total para cores)',
 };
 
-const colorThemes: { [key: string]: { background: string; foreground: string; primary: string; accent: string; } } = {
-    '100,100,100': { background: '195 53% 96%', foreground: '220 13% 20%', primary: '206 60% 85%', accent: '271 25% 82%' },
-    '100,100,50': { background: '195 50% 95%', foreground: '220 12% 22%', primary: '206 55% 83%', accent: '271 22% 80%' },
-    '100,100,0': { background: '60 30% 95%', foreground: '60 5% 15%', primary: '180 50% 45%', accent: '150 60% 40%' },
-    '100,50,100': { background: '195 53% 96%', foreground: '220 13% 20%', primary: '206 60% 85%', accent: '271 25% 82%' },
-    '100,50,0': { background: '45 35% 94%', foreground: '45 8% 12%', primary: '120 30% 50%', accent: '90 40% 45%' },
-    '100,0,100': { background: '200 50% 96%', foreground: '300 10% 5%', primary: '210 65% 55%', accent: '240 70% 50%' },
-    '50,100,100': { background: '190 50% 96%', foreground: '210 12% 6%', primary: '190 70% 52%', accent: '155 80% 48%' },
-    '0,100,100': { background: '180 45% 96%', foreground: '180 10% 4%', primary: '185 68% 53%', accent: '150 78% 47%' },
-    '0,0,100': { background: '220 60% 97%', foreground: '240 15% 2%', primary: '220 75% 60%', accent: '200 85% 55%' },
-    '0,0,0': { background: '0 0% 90%', foreground: '0 0% 20%', primary: '0 0% 50%', accent: '0 0% 35%' },
-};
-
 const visionPresets: { [key in VisionPreset]: { l: number; m: number; s: number } } = {
   normal: { l: 100, m: 100, s: 100 },
   protanopia: { l: 0, m: 100, s: 100 },
@@ -140,39 +127,20 @@ export function ConeSimulator() {
 
   useEffect(() => {
     const { l, m, s } = coneLevels;
-    const key = `${l},${m},${s}`;
+    const key = `${Math.round(l / 50) * 50},${Math.round(m / 50) * 50},${Math.round(s / 50) * 50}`;
     
     setVisionType(visionTypes[key] || 'Combinação personalizada');
     
-    // Determine filter class based on preset or levels
-    if (activePreset === 'protanopia' || (l === 0 && m === 100 && s === 100)) {
+    if (l === 0 && m === 100 && s === 100) {
         setFilterClass('filter-protanopia');
-    } else if (activePreset === 'deuteranopia' || (l === 100 && m === 0 && s === 100)) {
+    } else if (l === 100 && m === 0 && s === 100) {
         setFilterClass('filter-deuteranopia');
-    } else if (activePreset === 'tritanopia' || (l === 100 && m === 100 && s === 0)) {
+    } else if (l === 100 && m === 100 && s === 0) {
         setFilterClass('filter-tritanopia');
     } else if (l === 0 && m === 0 && s === 0) {
         setFilterClass('filter-achromatopsia');
     } else {
         setFilterClass('');
-    }
-
-    const themeKey = (activePreset !== 'custom' && activePreset !== 'normal') 
-        ? `${visionPresets[activePreset].l},${visionPresets[activePreset].m},${visionPresets[activePreset].s}`
-        : key;
-
-    const theme = colorThemes[themeKey] || {
-        background: '195 53% 96%',
-        foreground: '220 13% 20%',
-        primary: `hsl(206, ${60 * (l / 120 + 0.2)}%, ${85 * (m / 150 + 0.4)}%)`,
-        accent: `hsl(271, ${25 * (s / 120 + 0.2)}%, ${82* (s / 150 + 0.4)}%)`
-    };
-
-    if (typeof window !== 'undefined') {
-        document.documentElement.style.setProperty('--background', theme.background);
-        document.documentElement.style.setProperty('--foreground', theme.foreground);
-        document.documentElement.style.setProperty('--primary', theme.primary);
-        document.documentElement.style.setProperty('--accent', theme.accent);
     }
 
   }, [coneLevels, activePreset]);
