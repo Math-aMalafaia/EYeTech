@@ -5,12 +5,10 @@ import { useState, useEffect, useRef } from 'react';
 import { Slider } from "@/components/ui/slider";
 import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { ConeIcon } from "@/components/icons/cone";
-import Image from 'next/image';
 import { Card, CardContent } from './ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Button } from './ui/button';
-import { ArrowRight, MinusCircle, PlusCircle, Upload } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ArrowRight, MinusCircle, PlusCircle } from 'lucide-react';
 
 type ConeType = 's' | 'm' | 'l';
 type VisionPreset = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'custom';
@@ -68,17 +66,12 @@ const visionPresets: { [key in VisionPreset]: { l: number; m: number; s: number 
   custom: { l: 100, m: 100, s: 100 },
 };
 
-const defaultImage = "https://i.ibb.co/jZGvJVf/teste.jpg";
-
 export function ConeSimulator() {
   const [coneLevels, setConeLevels] = useState<{ [key in ConeType]: number }>({ l: 100, m: 100, s: 100 });
   const [visionType, setVisionType] = useState('Visão Normal (Tricromacia)');
-  const [filterClass, setFilterClass] = useState('');
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [activePreset, setActivePreset] = useState<VisionPreset>('normal');
-  const [uploadedImage, setUploadedImage] = useState<string>(defaultImage);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const firstVisit = localStorage.getItem('hasVisitedConeSimulator');
@@ -114,36 +107,12 @@ export function ConeSimulator() {
     }
   };
 
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setUploadedImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
   useEffect(() => {
     const { l, m, s } = coneLevels;
     const key = `${Math.round(l / 50) * 50},${Math.round(m / 50) * 50},${Math.round(s / 50) * 50}`;
     
     setVisionType(visionTypes[key] || 'Combinação personalizada');
     
-    // Logic to apply the correct CSS filter class
-    if (activePreset === 'protanopia' || (l === 0 && m === 100 && s === 100)) {
-        setFilterClass('filter-protanopia');
-    } else if (activePreset === 'deuteranopia' || (l === 100 && m === 0 && s === 100)) {
-        setFilterClass('filter-deuteranopia');
-    } else if (activePreset === 'tritanopia' || (l === 100 && m === 100 && s === 0)) {
-        setFilterClass('filter-tritanopia');
-    } else if (l === 0 && m === 0 && s === 0) {
-        setFilterClass('filter-achromatopsia');
-    } else {
-        setFilterClass('');
-    }
-
   }, [coneLevels, activePreset]);
 
 
@@ -169,31 +138,18 @@ export function ConeSimulator() {
     },
     {
       title: "Controle os Cones",
-      description: "Use estes sliders para ajustar a sensibilidade dos cones L (vermelho), M (verde) e S (azul). Veja como a imagem e as cores do site mudam em tempo real!",
+      description: "Use estes sliders para ajustar a sensibilidade dos cones L (vermelho), M (verde) e S (azul). Veja como as cores do site mudam em tempo real!",
       target: ".sliders-card"
     },
     {
-      title: "Veja a Simulação",
-      description: "Aqui você vê a imagem original e a versão simulada lado a lado. A legenda informa o tipo de visão que você está experienciando. Pronto para explorar?",
-      target: ".image-panels"
+      title: "Entenda o Tipo de Visão",
+      description: "A legenda abaixo dos controles informa o tipo de visão que você está experienciando. Pronto para explorar?",
+      target: ".vision-type-display"
     }
   ];
 
   return (
     <section id="simulador" className="w-full py-12 md:py-24 lg:py-32 bg-background transition-colors duration-500">
-       <svg width="0" height="0" className="absolute">
-        <defs>
-          <filter id="protanopia">
-            <feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0, 0.558, 0.442, 0, 0, 0, 0, 0.242, 0.758, 0, 0, 0, 0, 0, 1, 0" />
-          </filter>
-          <filter id="deuteranopia">
-            <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0, 0.7, 0.3, 0, 0, 0, 0, 0.3, 0.7, 0, 0, 0, 0, 0, 1, 0" />
-          </filter>
-          <filter id="tritanopia">
-            <feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0, 0, 0.433, 0.567, 0, 0, 0, 0.475, 0.525, 0, 0, 0, 0, 0, 1, 0" />
-          </filter>
-        </defs>
-      </svg>
        <Dialog open={showTutorial} onOpenChange={setShowTutorial}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
@@ -215,7 +171,7 @@ export function ConeSimulator() {
           <div className="space-y-2">
             <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Como funciona sua percepção?</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Use os botões para simular tipos comuns de daltonismo, ajuste os sliders para uma experiência personalizada, ou clique abaixo para enviar sua própria imagem e ver como ela é percebida.
+              Use os botões para simular tipos comuns de daltonismo ou ajuste os sliders para uma experiência personalizada. Observe como os ícones dos cones e outros elementos da página mudam de cor.
             </p>
           </div>
             <div className="flex flex-wrap justify-center gap-2 mt-4">
@@ -223,49 +179,6 @@ export function ConeSimulator() {
               <Button onClick={() => handlePresetClick('protanopia')} variant={activePreset === 'protanopia' ? 'default' : 'outline'}>Protanopia</Button>
               <Button onClick={() => handlePresetClick('deuteranopia')} variant={activePreset === 'deuteranopia' ? 'default' : 'outline'}>Deuteranopia</Button>
               <Button onClick={() => handlePresetClick('tritanopia')} variant={activePreset === 'tritanopia' ? 'default' : 'outline'}>Tritanopia</Button>
-               <input
-                type="file"
-                ref={fileInputRef}
-                onChange={handleImageUpload}
-                className="hidden"
-                accept="image/png, image/jpeg, image/webp"
-              />
-              <Button onClick={() => fileInputRef.current?.click()} variant="outline">
-                <Upload className="mr-2 h-4 w-4" />
-                Enviar Imagem
-              </Button>
-            </div>
-        </div>
-        <div className="mx-auto mt-12 grid max-w-6xl gap-8 lg:grid-cols-2 image-panels">
-            <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl">
-                 <Image
-                    src={uploadedImage}
-                    alt="Paisagem colorida original"
-                    data-ai-hint="colorful landscape"
-                    width={600}
-                    height={400}
-                    className="h-auto w-full rounded-md object-cover"
-                  />
-                <div className="mt-4 w-full text-center">
-                    <p className="text-sm text-muted-foreground">Original (Visão Comum)</p>
-                </div>
-            </div>
-
-            <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl">
-                 <Image
-                    src={uploadedImage}
-                    alt="Paisagem colorida simulada"
-                    data-ai-hint="colorful landscape"
-                    width={600}
-                    height={400}
-                    className={cn(
-                        "h-auto w-full rounded-md object-cover transition-all duration-500",
-                        filterClass
-                    )}
-                  />
-                <div className="mt-4 w-full text-center">
-                     <p className="text-sm text-muted-foreground">Simulada: <span className="font-bold text-primary">{visionType}</span></p>
-                </div>
             </div>
         </div>
 
@@ -320,7 +233,12 @@ export function ConeSimulator() {
                 </div>
             </CardContent>
         </Card>
+        <div className="mt-4 w-full text-center vision-type-display">
+            <p className="text-sm text-muted-foreground">Tipo de Visão Simulada: <span className="font-bold text-primary">{visionType}</span></p>
+        </div>
       </div>
     </section>
   );
 }
+
+  
