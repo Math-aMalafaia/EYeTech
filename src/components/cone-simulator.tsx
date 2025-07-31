@@ -68,7 +68,7 @@ const visionPresets: { [key in VisionPreset]: { l: number; m: number; s: number 
   custom: { l: 100, m: 100, s: 100 },
 };
 
-const defaultImage = "https://placehold.co/600x400.png";
+const defaultImage = "https://i.ibb.co/jZGvJVf/teste.jpg";
 
 export function ConeSimulator() {
   const [coneLevels, setConeLevels] = useState<{ [key in ConeType]: number }>({ l: 100, m: 100, s: 100 });
