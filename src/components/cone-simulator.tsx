@@ -141,8 +141,6 @@ export function ConeSimulator() {
     } else if (l === 0 && m === 0 && s === 0) {
         setFilterClass('filter-achromatopsia');
     } else {
-        // For custom or normal vision, we don't apply a specific class filter
-        // The color perception will be handled by the cone opacity visualization
         setFilterClass('');
     }
 
@@ -217,7 +215,7 @@ export function ConeSimulator() {
           <div className="space-y-2">
             <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Como funciona sua percepção?</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Clique nos botões para simular os tipos mais comuns de daltonismo, use os sliders para uma simulação personalizada ou envie sua própria imagem.
+              Use os botões para simular tipos comuns de daltonismo, ajuste os sliders para uma experiência personalizada, ou clique abaixo para enviar sua própria imagem e ver como ela é percebida.
             </p>
           </div>
             <div className="flex flex-wrap justify-center gap-2 mt-4">
@@ -326,5 +324,3 @@ export function ConeSimulator() {
     </section>
   );
 }
-
-    
