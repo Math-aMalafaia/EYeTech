@@ -6,8 +6,8 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'normal',
     name: 'Visão Tricromata',
     summary: 'A visão de cores considerada normal, utilizando três tipos de cones (vermelho, verde, azul) para perceber um amplo espectro de cores.',
-    image: 'https://placehold.co/500x300.png',
-    dataAiHint: 'vibrant rainbow colors',
+    image: 'https://i.ibb.co/6yV5W8B/golden-retriever.jpg',
+    dataAiHint: 'golden retriever',
     details: {
       title: 'Visão Tricromata (Normal)',
       whatIs: `A visão tricromata é a forma mais comum de visão de cores em humanos. Ela depende de três tipos de células fotorreceptoras na retina, conhecidas como cones:
@@ -23,8 +23,8 @@ O cérebro combina os sinais desses três tipos de cones para interpretar e dist
         'Escolher roupas que combinam em cor sem dificuldade.',
       ],
       simulation: {
-        image: 'https://placehold.co/800x600.png',
-        dataAiHint: 'colorful landscape',
+        image: 'https://i.ibb.co/6yV5W8B/golden-retriever.jpg',
+        dataAiHint: 'golden retriever park',
         caption: 'Uma paisagem vista por um tricromata, com todas as cores vibrantes.',
         alt: 'Simulação de visão tricromata',
       },
