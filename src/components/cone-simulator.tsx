@@ -131,15 +131,18 @@ export function ConeSimulator() {
     
     setVisionType(visionTypes[key] || 'Combinação personalizada');
     
-    if (l === 0 && m === 100 && s === 100) {
+    // Logic to apply the correct CSS filter class
+    if (activePreset === 'protanopia' || (l === 0 && m === 100 && s === 100)) {
         setFilterClass('filter-protanopia');
-    } else if (l === 100 && m === 0 && s === 100) {
+    } else if (activePreset === 'deuteranopia' || (l === 100 && m === 0 && s === 100)) {
         setFilterClass('filter-deuteranopia');
-    } else if (l === 100 && m === 100 && s === 0) {
+    } else if (activePreset === 'tritanopia' || (l === 100 && m === 100 && s === 0)) {
         setFilterClass('filter-tritanopia');
     } else if (l === 0 && m === 0 && s === 0) {
         setFilterClass('filter-achromatopsia');
     } else {
+        // For custom or normal vision, we don't apply a specific class filter
+        // The color perception will be handled by the cone opacity visualization
         setFilterClass('');
     }
 
@@ -323,3 +326,5 @@ export function ConeSimulator() {
     </section>
   );
 }
+
+    
