@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Slider } from "@/components/ui/slider";
 import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { ConeIcon } from "@/components/icons/cone";
@@ -9,10 +9,11 @@ import Image from 'next/image';
 import { Card, CardContent } from './ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Button } from './ui/button';
-import { ArrowRight, MinusCircle, PlusCircle } from 'lucide-react';
+import { ArrowRight, MinusCircle, PlusCircle, Upload } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type ConeType = 's' | 'm' | 'l';
-type VisionPreset = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia';
+type VisionPreset = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'custom';
 
 
 interface Cone {
@@ -77,16 +78,20 @@ const visionPresets: { [key in VisionPreset]: { l: number; m: number; s: number 
   protanopia: { l: 0, m: 100, s: 100 },
   deuteranopia: { l: 100, m: 0, s: 100 },
   tritanopia: { l: 100, m: 100, s: 0 },
+  custom: { l: 100, m: 100, s: 100 },
 };
+
+const defaultImage = "https://placehold.co/600x400.png";
 
 export function ConeSimulator() {
   const [coneLevels, setConeLevels] = useState<{ [key in ConeType]: number }>({ l: 100, m: 100, s: 100 });
   const [visionType, setVisionType] = useState('Visão Normal (Tricromacia)');
-  const [imageFilter, setImageFilter] = useState('');
+  const [filterClass, setFilterClass] = useState('');
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [activePreset, setActivePreset] = useState<VisionPreset>('normal');
-
+  const [uploadedImage, setUploadedImage] = useState<string>(defaultImage);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const firstVisit = localStorage.getItem('hasVisitedConeSimulator');
@@ -98,7 +103,7 @@ export function ConeSimulator() {
 
   const handleSliderChange = (id: ConeType, value: number[]) => {
     setConeLevels(prev => ({ ...prev, [id]: value[0] }));
-    setActivePreset('normal'); 
+    setActivePreset('custom'); 
   };
 
   const handleButtonClick = (id: ConeType, direction: 'increase' | 'decrease') => {
@@ -112,12 +117,25 @@ export function ConeSimulator() {
       }
       return { ...prev, [id]: newValue };
     });
-    setActivePreset('normal');
+    setActivePreset('custom');
   };
 
   const handlePresetClick = (preset: VisionPreset) => {
-    setConeLevels(visionPresets[preset]);
-    setActivePreset(preset);
+    if (preset !== 'custom') {
+      setConeLevels(visionPresets[preset]);
+      setActivePreset(preset);
+    }
+  };
+
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setUploadedImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   useEffect(() => {
@@ -126,7 +144,24 @@ export function ConeSimulator() {
     
     setVisionType(visionTypes[key] || 'Combinação personalizada');
     
-    const theme = colorThemes[key] || {
+    // Determine filter class based on preset or levels
+    if (activePreset === 'protanopia' || (l === 0 && m === 100 && s === 100)) {
+        setFilterClass('filter-protanopia');
+    } else if (activePreset === 'deuteranopia' || (l === 100 && m === 0 && s === 100)) {
+        setFilterClass('filter-deuteranopia');
+    } else if (activePreset === 'tritanopia' || (l === 100 && m === 100 && s === 0)) {
+        setFilterClass('filter-tritanopia');
+    } else if (l === 0 && m === 0 && s === 0) {
+        setFilterClass('filter-achromatopsia');
+    } else {
+        setFilterClass('');
+    }
+
+    const themeKey = (activePreset !== 'custom' && activePreset !== 'normal') 
+        ? `${visionPresets[activePreset].l},${visionPresets[activePreset].m},${visionPresets[activePreset].s}`
+        : key;
+
+    const theme = colorThemes[themeKey] || {
         background: '195 53% 96%',
         foreground: '220 13% 20%',
         primary: `hsl(206, ${60 * (l / 120 + 0.2)}%, ${85 * (m / 150 + 0.4)}%)`,
@@ -140,18 +175,7 @@ export function ConeSimulator() {
         document.documentElement.style.setProperty('--accent', theme.accent);
     }
 
-    const lRatio = l / 100;
-    const mRatio = m / 100;
-    const sRatio = s / 100;
-
-    const grayscale = 1 - Math.max(lRatio, mRatio, sRatio);
-    const sepia = (1 - lRatio) * 0.5;
-    const brightness = 1 - (1 - (lRatio + mRatio + sRatio) / 3) * 0.3;
-    const hueRotate = (1 - sRatio) * -30;
-    
-    setImageFilter(`grayscale(${grayscale}) sepia(${sepia}) brightness(${brightness}) hue-rotate(${hueRotate}deg)`);
-
-  }, [coneLevels]);
+  }, [coneLevels, activePreset]);
 
 
   const getOpacity = (level: number) => {
@@ -188,6 +212,19 @@ export function ConeSimulator() {
 
   return (
     <section id="simulador" className="w-full py-12 md:py-24 lg:py-32 bg-background transition-colors duration-500">
+       <svg width="0" height="0" className="absolute">
+        <defs>
+          <filter id="protanopia">
+            <feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0, 0.558, 0.442, 0, 0, 0, 0, 0.242, 0.758, 0, 0, 0, 0, 0, 1, 0" />
+          </filter>
+          <filter id="deuteranopia">
+            <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0, 0.7, 0.3, 0, 0, 0, 0, 0.3, 0.7, 0, 0, 0, 0, 0, 1, 0" />
+          </filter>
+          <filter id="tritanopia">
+            <feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0, 0, 0.433, 0.567, 0, 0, 0, 0.475, 0.525, 0, 0, 0, 0, 0, 1, 0" />
+          </filter>
+        </defs>
+      </svg>
        <Dialog open={showTutorial} onOpenChange={setShowTutorial}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
@@ -209,7 +246,7 @@ export function ConeSimulator() {
           <div className="space-y-2">
             <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Como funciona sua percepção?</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Clique nos botões para simular os tipos mais comuns de daltonismo ou use os sliders para uma simulação personalizada.
+              Clique nos botões para simular os tipos mais comuns de daltonismo, use os sliders para uma simulação personalizada ou envie sua própria imagem.
             </p>
           </div>
             <div className="flex flex-wrap justify-center gap-2 mt-4">
@@ -217,12 +254,23 @@ export function ConeSimulator() {
               <Button onClick={() => handlePresetClick('protanopia')} variant={activePreset === 'protanopia' ? 'default' : 'outline'}>Protanopia</Button>
               <Button onClick={() => handlePresetClick('deuteranopia')} variant={activePreset === 'deuteranopia' ? 'default' : 'outline'}>Deuteranopia</Button>
               <Button onClick={() => handlePresetClick('tritanopia')} variant={activePreset === 'tritanopia' ? 'default' : 'outline'}>Tritanopia</Button>
+               <input
+                type="file"
+                ref={fileInputRef}
+                onChange={handleImageUpload}
+                className="hidden"
+                accept="image/png, image/jpeg, image/webp"
+              />
+              <Button onClick={() => fileInputRef.current?.click()} variant="outline">
+                <Upload className="mr-2 h-4 w-4" />
+                Enviar Imagem
+              </Button>
             </div>
         </div>
         <div className="mx-auto mt-12 grid max-w-6xl gap-8 lg:grid-cols-2 image-panels">
             <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl">
                  <Image
-                    src="https://placehold.co/600x400.png"
+                    src={uploadedImage}
                     alt="Paisagem colorida original"
                     data-ai-hint="colorful landscape"
                     width={600}
@@ -236,13 +284,15 @@ export function ConeSimulator() {
 
             <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-xl">
                  <Image
-                    src="https://placehold.co/600x400.png"
+                    src={uploadedImage}
                     alt="Paisagem colorida simulada"
                     data-ai-hint="colorful landscape"
                     width={600}
                     height={400}
-                    className="h-auto w-full rounded-md object-cover transition-all duration-500"
-                    style={{ filter: imageFilter }}
+                    className={cn(
+                        "h-auto w-full rounded-md object-cover transition-all duration-500",
+                        filterClass
+                    )}
                   />
                 <div className="mt-4 w-full text-center">
                      <p className="text-sm text-muted-foreground">Simulada: <span className="font-bold text-primary">{visionType}</span></p>
@@ -305,5 +355,3 @@ export function ConeSimulator() {
     </section>
   );
 }
-
-    
