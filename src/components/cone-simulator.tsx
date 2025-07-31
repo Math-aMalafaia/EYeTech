@@ -5,13 +5,14 @@ import { useState, useEffect, useRef } from 'react';
 import { Slider } from "@/components/ui/slider";
 import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { ConeIcon } from "@/components/icons/cone";
-import { Card, CardContent } from './ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Button } from './ui/button';
-import { ArrowRight, MinusCircle, PlusCircle } from 'lucide-react';
+import { ArrowRight, MinusCircle, PlusCircle, Upload } from 'lucide-react';
+import Image from 'next/image';
 
 type ConeType = 's' | 'm' | 'l';
-type VisionPreset = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'custom';
+type VisionPreset = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'achromatopsia' | 'custom';
 
 
 interface Cone {
@@ -63,7 +64,16 @@ const visionPresets: { [key in VisionPreset]: { l: number; m: number; s: number 
   protanopia: { l: 0, m: 100, s: 100 },
   deuteranopia: { l: 100, m: 0, s: 100 },
   tritanopia: { l: 100, m: 100, s: 0 },
+  achromatopsia: { l: 0, m: 0, s: 0 },
   custom: { l: 100, m: 100, s: 100 },
+};
+
+const filterClasses: { [key in VisionPreset]?: string } = {
+  protanopia: 'filter-protanopia',
+  deuteranopia: 'filter-deuteranopia',
+  tritanopia: 'filter-tritanopia',
+  achromatopsia: 'filter-achromatopsia',
+  normal: '',
 };
 
 export function ConeSimulator() {
@@ -72,6 +82,8 @@ export function ConeSimulator() {
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [activePreset, setActivePreset] = useState<VisionPreset>('normal');
+  const [uploadedImage, setUploadedImage] = useState<string | null>('https://i.ibb.co/jZGvJVf/teste.jpg');
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const firstVisit = localStorage.getItem('hasVisitedConeSimulator');
@@ -82,11 +94,12 @@ export function ConeSimulator() {
   }, []);
 
   const handleSliderChange = (id: ConeType, value: number[]) => {
+    setActivePreset('custom');
     setConeLevels(prev => ({ ...prev, [id]: value[0] }));
-    setActivePreset('custom'); 
   };
 
   const handleButtonClick = (id: ConeType, direction: 'increase' | 'decrease') => {
+    setActivePreset('custom');
     setConeLevels(prev => {
       const currentValue = prev[id];
       let newValue;
@@ -97,7 +110,6 @@ export function ConeSimulator() {
       }
       return { ...prev, [id]: newValue };
     });
-    setActivePreset('custom');
   };
 
   const handlePresetClick = (preset: VisionPreset) => {
@@ -110,10 +122,20 @@ export function ConeSimulator() {
   useEffect(() => {
     const { l, m, s } = coneLevels;
     const key = `${Math.round(l / 50) * 50},${Math.round(m / 50) * 50},${Math.round(s / 50) * 50}`;
+    const calculatedPreset = Object.keys(visionPresets).find(p => {
+        const presetValues = visionPresets[p as VisionPreset];
+        return presetValues.l === l && presetValues.m === m && presetValues.s === s;
+    }) as VisionPreset | undefined;
     
+    if (calculatedPreset && calculatedPreset !== 'custom') {
+        setActivePreset(calculatedPreset);
+    } else {
+        setActivePreset('custom');
+    }
+
     setVisionType(visionTypes[key] || 'Combinação personalizada');
     
-  }, [coneLevels, activePreset]);
+  }, [coneLevels]);
 
 
   const getOpacity = (level: number) => {
@@ -128,6 +150,21 @@ export function ConeSimulator() {
     } else {
       setShowTutorial(false);
     }
+  };
+  
+    const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setUploadedImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const triggerFileUpload = () => {
+    fileInputRef.current?.click();
   };
 
   const tutorialContent = [
@@ -148,6 +185,13 @@ export function ConeSimulator() {
     }
   ];
 
+  const getFilterClass = () => {
+    if (activePreset !== 'custom') {
+      return filterClasses[activePreset] || '';
+    }
+    return '';
+  };
+  
   return (
     <section id="simulador" className="w-full py-12 md:py-24 lg:py-32 bg-background transition-colors duration-500">
        <Dialog open={showTutorial} onOpenChange={setShowTutorial}>
@@ -171,7 +215,7 @@ export function ConeSimulator() {
           <div className="space-y-2">
             <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Como funciona sua percepção?</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Use os botões para simular tipos comuns de daltonismo ou ajuste os sliders para uma experiência personalizada. Observe como os ícones dos cones e outros elementos da página mudam de cor.
+              Use os botões para simular tipos comuns de daltonismo ou ajuste os sliders para uma experiência personalizada. Envie sua própria imagem e veja como ela se transforma!
             </p>
           </div>
             <div className="flex flex-wrap justify-center gap-2 mt-4">
@@ -179,8 +223,41 @@ export function ConeSimulator() {
               <Button onClick={() => handlePresetClick('protanopia')} variant={activePreset === 'protanopia' ? 'default' : 'outline'}>Protanopia</Button>
               <Button onClick={() => handlePresetClick('deuteranopia')} variant={activePreset === 'deuteranopia' ? 'default' : 'outline'}>Deuteranopia</Button>
               <Button onClick={() => handlePresetClick('tritanopia')} variant={activePreset === 'tritanopia' ? 'default' : 'outline'}>Tritanopia</Button>
+              <Button onClick={() => handlePresetClick('achromatopsia')} variant={activePreset === 'achromatopsia' ? 'default' : 'outline'}>Acromatopsia</Button>
+              <Button onClick={triggerFileUpload} variant="secondary">
+                <Upload className="mr-2 h-4 w-4" />
+                Enviar Imagem
+              </Button>
+              <input
+                type="file"
+                ref={fileInputRef}
+                onChange={handleImageUpload}
+                className="hidden"
+                accept="image/*"
+              />
             </div>
         </div>
+
+        {uploadedImage && (
+          <div className="mt-12 grid gap-8 md:grid-cols-2 max-w-6xl mx-auto">
+            <Card>
+              <CardHeader>
+                <CardTitle>Original</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Image src={uploadedImage} alt="Imagem original enviada pelo usuário" width={800} height={600} className="rounded-md object-contain aspect-video" />
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Simulada</CardTitle>
+              </CardHeader>
+              <CardContent>
+                 <Image src={uploadedImage} alt="Imagem com simulação de daltonismo" width={800} height={600} className={`rounded-md object-contain aspect-video ${getFilterClass()}`} />
+              </CardContent>
+            </Card>
+          </div>
+        )}
 
         <Card className="mt-12 max-w-6xl mx-auto bg-card/50 sliders-card">
             <CardContent className="p-6">
@@ -240,5 +317,3 @@ export function ConeSimulator() {
     </section>
   );
 }
-
-  
