@@ -88,13 +88,17 @@ export function Share() {
         setCurrentSlide(carouselApi.selectedScrollSnap());
 
         const handleSelect = () => {
-            setCurrentSlide(carouselApi.selectedScrollSnap());
+            if (carouselApi) {
+                setCurrentSlide(carouselApi.selectedScrollSnap());
+            }
         };
 
         carouselApi.on("select", handleSelect);
 
         return () => {
-            carouselApi.off("select", handleSelect);
+            if (carouselApi) {
+                carouselApi.off("select", handleSelect);
+            }
         };
     }, [carouselApi]);
 
@@ -171,9 +175,11 @@ export function Share() {
                                         <CarouselContent>
                                             {currentBatch.map((question, index) => (
                                                 <CarouselItem key={index}>
-                                                     <QuizCard question={question} onAnswer={(correct) => {
-                                                         // Could add scoring logic here
-                                                     }} />
+                                                     <div className="p-1">
+                                                         <QuizCard question={question} onAnswer={(correct) => {
+                                                             // Could add scoring logic here
+                                                         }} />
+                                                     </div>
                                                 </CarouselItem>
                                             ))}
                                         </CarouselContent>
