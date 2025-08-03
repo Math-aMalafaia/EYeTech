@@ -144,7 +144,7 @@ export function ConeSimulator() {
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [activePreset, setActivePreset] = useState<VisionPreset>('normal');
-  const [uploadedImage, setUploadedImage] = useState<string | null>('https://i.ibb.co/hRHm9nh/Cabe-a-de-le-o-pop-art-vibrante.png');
+  const [uploadedImage, setUploadedImage] = useState<string | null>('https://images.unsplash.com/photo-1464820453369-31d2c0b651af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xvcmZ1bHxlbnwwfHx8fDE3NTQyMjY1ODd8MA&ixlib=rb-4.1.0&q=80&w=1080');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -300,7 +300,7 @@ export function ConeSimulator() {
                 <CardTitle>Original</CardTitle>
               </CardHeader>
               <CardContent>
-                <Image src={uploadedImage} alt="Imagem original enviada pelo usuário" width={800} height={600} className="rounded-md object-contain aspect-video" data-ai-hint="colorful lion" />
+                <Image src={uploadedImage} alt="Imagem original enviada pelo usuário" width={800} height={600} className="rounded-md object-contain aspect-video" data-ai-hint="colorful landscape" />
               </CardContent>
             </Card>
             <Card>
@@ -372,5 +372,3 @@ export function ConeSimulator() {
     </section>
   );
 }
-
-    
