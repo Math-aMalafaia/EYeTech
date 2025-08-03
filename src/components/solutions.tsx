@@ -27,7 +27,7 @@ export function Solutions() {
                     <CardTitle>Aplicativos Assistivos</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://placehold.co/400x300.png" alt="Interface de aplicativo assistivo" data-ai-hint="mobile app interface color identifier" className="rounded-md" width={400} height={300} />
+                    <Image src="https://i.ibb.co/6cSGkzDZ/Colorblind-Pal.jpg" alt="Aplicativo Colorblind Pal em um smartphone" data-ai-hint="colorblindness app" className="rounded-md" width={400} height={300} />
                     <p className="mt-4 text-sm text-muted-foreground">Apps como o <strong className="font-semibold text-foreground">Colorblind Pal</strong> usam a câmera do celular para identificar e nomear cores em tempo real.</p>
                 </CardContent>
             </Card>
