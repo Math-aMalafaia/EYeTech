@@ -51,8 +51,8 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'protanopia',
     name: 'Protanopia',
     summary: 'Um tipo de daltonismo onde os cones do tipo L (vermelho) são ausentes, dificultando a distinção entre vermelho e verde.',
-    image: 'https://i.ibb.co/kMVx6h9/Morangos-verdes-e-vermelhos-em-uma-cesta.png',
-    dataAiHint: 'red green strawberries',
+    image: 'https://i.ibb.co/YBDWxRp0/Protanopia.jpg',
+    dataAiHint: 'protanopia landscape',
     details: {
       title: 'Protanopia (Ausência do Vermelho)',
       whatIs: `
@@ -129,7 +129,7 @@ export const visionTypesData: VisionTypeData[] = [
       title: 'Tritanopia (Ausência do Azul)',
       whatIs: `
         <p>A <strong>Tritanopia</strong> é uma forma muito rara de daltonismo onde os cones do tipo <strong>S</strong> (azul) estão ausentes. Sem os receptores para ondas curtas, a capacidade de distinguir o eixo de cores azul-amarelo é perdida.</p>
-        <p>O mundo de um tritanope é pintado em uma paleta visualmente impressionante de <em>vermelhos, cianos, rosas e cinzas</em>. O azul do céu pode parecer um verde-azulado pálido, e o amarelo de uma banana pode se assemelhar a um rosa claro. A cor violeta, que é uma mistura de vermelho e azul, torna-se indistinguível do vermelho puro.</p>
+        <p>O mundo de um tritanope é pintado em uma paleta visualmente impressionante de <em>vermelhos, cianos, rosas e cinzas</em>. O azul do céu pode parecer um verde-azulado pálido, e o amarelo de uma banana pode se assemelhar a um rosa claro. A cor violeta, que é uma mistura de vermelho e azul, se torna indistinguível do vermelho puro.</p>
       `,
       inPractice: `
         <ul>
