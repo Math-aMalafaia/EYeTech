@@ -121,7 +121,7 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
         <div className="flex flex-col items-center gap-4">
             <Progress value={progress} className="w-full" />
             <p className="text-sm text-muted-foreground">Placa {currentPlateIndex + 1} de {ishiharaPlates.length}</p>
-            <div className="relative w-full aspect-square rounded-full overflow-hidden border">
+            <div className="relative w-72 h-72 mx-auto aspect-square rounded-full overflow-hidden border">
                 <Image
                     src={currentPlate.image}
                     alt={`Placa de teste de Ishihara ${currentPlate.id}`}
