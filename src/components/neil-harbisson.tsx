@@ -87,9 +87,9 @@ export function NeilHarbisson() {
         <section id="neil" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/50">
             <div className="container px-4 md:px-6">
                 <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center mb-12">
-                    <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Neil Harbisson: "Ver com os ouvidos"</h2>
+                    <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Neil Harbisson: "Ouvindo" as Cores</h2>
                     <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                        Conheça o <strong className="font-semibold text-foreground">primeiro ciborgue reconhecido do mundo</strong>, que usa um sensor implantado para "ouvir" as cores.
+                        Conheça o <strong className="font-semibold text-foreground">primeiro ciborgue reconhecido do mundo</strong>, que usa um sensor implantado para "ouvir" as cores que não pode ver.
                     </p>
                 </div>
                 
