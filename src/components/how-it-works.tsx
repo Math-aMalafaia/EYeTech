@@ -32,7 +32,7 @@ export function HowItWorks() {
                     <CardTitle>A Retina e os Cones</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <img src="https://placehold.co/400x300.png" alt="Diagrama da Retina com cones e bastonetes" data-ai-hint="retina diagram eye" className="rounded-md w-full" />
+                    <img src="https://i.ibb.co/TSkV6C0/Vis-o-do-Olho-Humano-e-Cones.png" alt="Diagrama da Retina com cones e bastonetes" data-ai-hint="retina diagram eye" className="rounded-md w-full" />
                     <p className="mt-4 text-sm text-muted-foreground">Nossos olhos possuem três tipos de cones: <strong className="text-foreground">S (azul)</strong>, <strong className="text-foreground">M (verde)</strong> e <strong className="text-foreground">L (vermelho)</strong>. O cérebro interpreta as cores com base na intensidade do sinal vindo de cada um deles. Uma falha em qualquer um desses cones causa o daltonismo.</p>
                 </CardContent>
             </Card>
