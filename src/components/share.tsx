@@ -202,7 +202,7 @@ export function Share() {
                                     Teste de Ishihara
                                 </Button>
                             </DialogTrigger>
-                            <DialogContent className="max-w-md">
+                            <DialogContent className="max-w-sm">
                                  <DialogHeader>
                                     <DialogTitle>Teste de Ishihara</DialogTitle>
                                     <DialogDescription>
