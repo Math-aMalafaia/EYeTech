@@ -13,7 +13,7 @@ export function Solutions() {
             </p>
         </div>
         <div className="mx-auto grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
-            <Card className="transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+            <Card className="transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
                 <CardHeader>
                     <CardTitle>Óculos Especiais</CardTitle>
                 </CardHeader>
@@ -22,7 +22,7 @@ export function Solutions() {
                     <p className="mt-4 text-sm text-muted-foreground">Óculos como os da EnChroma filtram comprimentos de onda de luz para aumentar o contraste entre as cores.</p>
                 </CardContent>
             </Card>
-            <Card className="transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+            <Card className="transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
                 <CardHeader>
                     <CardTitle>Aplicativos Assistivos</CardTitle>
                 </CardHeader>
@@ -31,7 +31,7 @@ export function Solutions() {
                     <p className="mt-4 text-sm text-muted-foreground">Apps como o Colorblind Pal usam a câmera do celular para identificar e nomear cores em tempo real.</p>
                 </CardContent>
             </Card>
-             <Card className="transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+             <Card className="transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
                 <CardHeader>
                     <CardTitle>Acessibilidade Web</CardTitle>
                 </CardHeader>

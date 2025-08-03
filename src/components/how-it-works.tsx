@@ -26,7 +26,7 @@ export function HowItWorks() {
             </p>
         </div>
         <div className="mx-auto grid gap-8 md:grid-cols-1 lg:grid-cols-3 mt-12">
-            <Card className="transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+            <Card className="transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
                 <CardHeader className="flex-row items-center gap-4">
                     <Eye className="w-8 h-8 text-accent"/>
                     <CardTitle>A Retina e os Cones</CardTitle>
@@ -36,7 +36,7 @@ export function HowItWorks() {
                     <p className="mt-4 text-sm text-muted-foreground">Nossos olhos possuem três tipos de cones: S (azul), M (verde) e L (vermelho). O cérebro interpreta as cores com base na intensidade do sinal vindo de cada um deles. Uma falha em qualquer um desses cones causa o daltonismo.</p>
                 </CardContent>
             </Card>
-            <Card className="lg:col-span-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+            <Card className="lg:col-span-2 transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
                 <CardHeader className="flex-row items-center gap-4">
                     <Lightbulb className="w-8 h-8 text-accent"/>
                     <CardTitle>Sensibilidade ao Espectro de Luz</CardTitle>
@@ -50,15 +50,15 @@ export function HowItWorks() {
                                 <YAxis label={{ value: 'Sensibilidade', angle: -90, position: 'insideLeft' }} />
                                 <Tooltip labelFormatter={(w) => `${w}nm`} formatter={(value, name) => [value.toFixed(2), `Cone ${name}`]} />
                                 <Legend />
-                                <Line type="monotone" dataKey="S" stroke="hsl(var(--chart-3))" name="S (Azul)" strokeWidth={3} dot={false} />
-                                <Line type="monotone" dataKey="M" stroke="hsl(var(--chart-2))" name="M (Verde)" strokeWidth={3} dot={false} />
-                                <Line type="monotone" dataKey="L" stroke="hsl(var(--chart-1))" name="L (Vermelho)" strokeWidth={3} dot={false} />
+                                <Line type="monotone" dataKey="S" stroke="hsl(var(--chart-3))" name="S (Azul)" strokeWidth={3} dot={false} animationEasing="ease-in-out" />
+                                <Line type="monotone" dataKey="M" stroke="hsl(var(--chart-2))" name="M (Verde)" strokeWidth={3} dot={false} animationEasing="ease-in-out" />
+                                <Line type="monotone" dataKey="L" stroke="hsl(var(--chart-1))" name="L (Vermelho)" strokeWidth={3} dot={false} animationEasing="ease-in-out" />
                             </LineChart>
                         </ResponsiveContainer>
                     </div>
                 </CardContent>
             </Card>
-             <Card className="lg:col-span-3 transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+             <Card className="lg:col-span-3 transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
                 <CardHeader className="flex-row items-center gap-4">
                     <Dna className="w-8 h-8 text-accent"/>
                     <CardTitle>O Fator Genético</CardTitle>

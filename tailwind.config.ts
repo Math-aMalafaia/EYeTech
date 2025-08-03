@@ -89,6 +89,9 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
+      transitionTimingFunction: {
+        'in-out-custom': 'cubic-bezier(0.42, 0, 0.58, 1)',
+      }
     },
   },
   plugins: [require('tailwindcss-animate')],
