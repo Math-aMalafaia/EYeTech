@@ -8,6 +8,7 @@ import { generateQuizQuestion } from "@/ai/flows/quiz-flow";
 import type { QuizQuestion } from "@/ai/flows/quiz-flow";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
+import { IshiharaTest } from "./ishihara-test";
 
 export function Share() {
     const [quizQuestion, setQuizQuestion] = useState<QuizQuestion | null>(null);
@@ -15,6 +16,7 @@ export function Share() {
     const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
     const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
     const [isQuizDialogOpen, setIsQuizDialogOpen] = useState(false);
+    const [isIshiharaDialogOpen, setIsIshiharaDialogOpen] = useState(false);
 
     const handleGenerateQuiz = async () => {
         setLoading(true);
@@ -27,7 +29,6 @@ export function Share() {
             setQuizQuestion(question);
         } catch (error) {
             console.error("Failed to generate quiz question:", error);
-            // Optionally close the dialog or show an error message
             setIsQuizDialogOpen(false);
         } finally {
             setLoading(false);
@@ -108,12 +109,23 @@ export function Share() {
                                 )}
                             </DialogContent>
                         </Dialog>
-                         <Button size="lg" variant="outline" asChild>
-                           <a href="https://www.colorlitelens.com/ishihara-test" target="_blank" rel="noopener noreferrer">
-                             <TestTube className="mr-2 h-5 w-5" />
-                             Teste de Ishihara
-                           </a>
-                        </Button>
+                         <Dialog open={isIshiharaDialogOpen} onOpenChange={setIsIshiharaDialogOpen}>
+                            <DialogTrigger asChild>
+                                <Button size="lg" variant="outline">
+                                    <TestTube className="mr-2 h-5 w-5" />
+                                    Teste de Ishihara
+                                </Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-md">
+                                 <DialogHeader>
+                                    <DialogTitle>Teste de Ishihara</DialogTitle>
+                                    <DialogDescription>
+                                        Este teste não substitui um diagnóstico profissional.
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <IshiharaTest onTestComplete={() => setIsIshiharaDialogOpen(false)} />
+                            </DialogContent>
+                        </Dialog>
                     </div>
                 </div>
             </div>
