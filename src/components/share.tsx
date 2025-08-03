@@ -139,7 +139,7 @@ export function Share() {
     };
 
     return (
-        <section id="compartilhe" className="w-full py-12 md:py-24 lg:py-32">
+        <section id="compartilhe" className="w-full py-12 md:py-24 lg:py-32 relative z-10">
             <div className="container px-4 md:px-6">
                 <div className="mx-auto flex max-w-3xl flex-col items-center justify-center space-y-6 text-center">
                     <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl"><span className="text-accent">Compartilhe</span>, <span className="text-accent">Teste</span> e <span className="text-accent">Reflita</span></h2>

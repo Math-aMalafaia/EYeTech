@@ -14,7 +14,7 @@ export function Introduction() {
     const [selectedVisionType, setSelectedVisionType] = useState<VisionTypeData | null>(null);
 
     return (
-        <section id="inicio" className="w-full py-12 md:py-24 lg:py-32">
+        <section id="inicio" className="w-full py-12 md:py-24 lg:py-32 relative z-10">
             <div className="container px-4 md:px-6">
                 <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center mb-12">
                     <h1 className="font-headline text-4xl font-bold tracking-tighter text-foreground sm:text-5xl xl:text-6xl/none">
