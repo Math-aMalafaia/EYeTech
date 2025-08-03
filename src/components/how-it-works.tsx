@@ -64,7 +64,7 @@ export function HowItWorks() {
                     <CardTitle>O Fator Genético</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col md:flex-row items-center gap-6">
-                    <img src="https://i.ibb.co/yN1QdD7/Ilustra-o-estilizada-de-um-cromossomo-X-com-cores-vibrantes.png" alt="Cromossomo X" data-ai-hint="dna chromosome illustration" className="rounded-md w-full md:w-1/3" />
+                    <img src="https://i.ibb.co/KcgLJrWN/Chat-GPT-Image-3-de-ago-de-2025-11-06-06.png" alt="Cromossomo X" data-ai-hint="dna chromosome illustration" className="rounded-md w-full md:w-1/3" />
                      <p className="text-sm text-muted-foreground">A maioria dos casos de daltonismo (tipos vermelho-verde) é genética e ligada ao <strong className="text-foreground">cromossomo X</strong>. Como os homens (XY) têm apenas um cromossomo X, um único gene recessivo é suficiente para causar a condição. As mulheres (XX) precisariam herdar o gene de ambos os pais, tornando a condição muito mais rara nelas. Cerca de <strong className="text-foreground">8% dos homens</strong> e <strong className="text-foreground">0.5% das mulheres</strong> têm alguma forma de daltonismo.</p>
                 </CardContent>
             </Card>
