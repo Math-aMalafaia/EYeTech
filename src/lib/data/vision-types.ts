@@ -13,19 +13,19 @@ export const visionTypesData: VisionTypeData[] = [
     dataAiHint: 'golden retriever',
     details: {
       title: 'Visão Tricromata (Visão Normal)',
-      whatIs: `A visão tricromata representa o padrão ouro da percepção de cores humana. Imagine que seus olhos são como uma tela de TV de alta definição, e os cones são os pixels de cor. Você tem três tipos:
+      whatIs: `A visão tricromata é a referência para a percepção de cores humana. Pense na sua retina como uma orquestra sinfônica, onde três "instrumentistas" principais — os cones — tocam as notas fundamentais da cor.
 
-- **Cones L (Longo):** Sintonizados para a luz vermelha.
-- **Cones M (Médio):** Sintonizados para a luz verde.
-- **Cones S (Curto):** Sintonizados para a luz azul.
+- **Cones L (Longo):** Especialistas nos tons de vermelho.
+- **Cones M (Médio):** Maestros dos tons de verde.
+- **Cones S (Curto):** Virtuosos dos tons de azul.
 
-Quando a luz atinge sua retina, cada tipo de cone responde com uma intensidade diferente. Seu cérebro age como um artista, misturando esses três sinais primários (vermelho, verde e azul) em tempo real para criar cada cor que você vê. É essa combinação sofisticada que permite a um tricromata distinguir milhões de matizes, desde o rosa mais sutil de uma flor até o azul profundo do oceano.`,
+Quando a luz de um objeto atinge seus olhos, cada um desses cones responde com uma intensidade diferente, como músicos tocando em volumes variados. O cérebro, agindo como o maestro, interpreta essa complexa harmonia de sinais para compor a melodia final: a cor que você percebe. É essa colaboração que permite a um tricromata distinguir milhões de matizes, desde a sutileza de um pêssego maduro até a intensidade de um céu violeta ao entardecer.`,
       inPractice: [
-        'Apreciar todas as nuances de uma pintura, um filme ou um pôr do sol.',
-        'Escolher roupas e ter certeza de que as cores combinam como esperado.',
-        'Identificar facilmente se uma carne está crua ou bem passada pela cor.',
-        'Trabalhar em campos que exigem precisão de cores, como design gráfico, sem a necessidade de ferramentas assistivas.',
-        'Ver um arco-íris e conseguir distinguir claramente todas as suas sete cores.',
+        'Diferenciar facilmente entre o vermelho de "parar" e o verde de "seguir" em um semáforo, mesmo à distância.',
+        'Escolher o tom exato de base ou batom que combina com seu tom de pele.',
+        'Saber se uma fruta, como uma banana, está verde, madura ou passada apenas pela sua cor.',
+        'Identificar instantaneamente o seu time em um campo de futebol, distinguindo uniformes de cores próximas como vermelho e laranja.',
+        'Apreciar a arte em sua plenitude, percebendo as transições sutis de cor que um artista usou para criar profundidade e emoção.',
       ],
       simulation: {
         image: defaultSimulationImage,
@@ -34,9 +34,9 @@ Quando a luz atinge sua retina, cada tipo de cone responde com uma intensidade d
         alt: 'Simulação de visão tricromata',
       },
       curiosities: [
-        'A condição oposta ao daltonismo é a tetracromacia. Algumas mulheres possuem um quarto tipo de cone, que as permite ver até 100 milhões de cores — 100 vezes mais que um tricromata!',
-        'Muitos animais, incluindo a maioria dos primatas do "Novo Mundo", são dicromatas, como os cães.',
-        'Pássaros, abelhas e alguns peixes são tetracromatas e podem ver luz ultravioleta, um espectro de cores que para nós é completamente invisível.',
+        'A condição oposta, a Tetracromacia, é a posse de um quarto tipo de cone. Especula-se que mulheres com essa condição possam ver até 100 milhões de cores, percebendo nuances em um pôr do sol que são completamente invisíveis para a maioria.',
+        'Cães e gatos são dicromatas, vendo o mundo em tons de azul e amarelo, semelhante a um humano com daltonismo vermelho-verde.',
+        'A lagosta-boxeadora (mantis shrimp) possui até 16 tipos de cones, percebendo cores e luz polarizada de uma forma que mal conseguimos imaginar, possivelmente usando sua visão para comunicação secreta.',
       ],
     },
   },
@@ -48,15 +48,15 @@ Quando a luz atinge sua retina, cada tipo de cone responde com uma intensidade d
     dataAiHint: 'red green strawberries',
     details: {
       title: 'Protanopia (Ausência do Vermelho)',
-      whatIs: `A protanopia ocorre quando os cones L, responsáveis por captar a luz vermelha, não existem na retina. Sem eles, o cérebro perde um dos seus três "pixels" de cor primária. O resultado é que o espectro vermelho-verde entra em colapso.
+      whatIs: `Na protanopia, a orquestra da sua retina está sem o "instrumentista" do vermelho (o cone L). Sem ele, o cérebro não recebe os sinais para os tons de longa onda. O resultado é que todo o espectro vermelho-verde desmorona em tons de marrom, amarelo e cinza.
 
-Uma característica fundamental da protanopia é que os comprimentos de onda vermelhos não apenas se confundem com o verde, mas também são percebidos como muito mais escuros. Isso significa que uma rosa vermelha vibrante pode parecer marrom-escura ou até preta. A visão de mundo se resume a uma paleta de amarelos, azuis e tons de cinza.`,
+Uma característica crucial é que as cores vermelhas não apenas mudam de matiz, mas também perdem drasticamente seu brilho. Um letreiro de néon vermelho vibrante pode parecer uma lâmpada marrom-escura e fraca. O mundo se torna uma paleta onde o azul e o amarelo se destacam, enquanto o vermelho e o verde se fundem em um fundo indistinto e, muitas vezes, escurecido.`,
       inPractice: [
-        'Uma luz de freio vermelha de um carro pode parecer apagada e demorar mais para ser notada.',
-        'Confundir um indicador de bateria vermelho (vazia) com um verde (cheia).',
-        'Dificuldade em seguir mapas de metrô que usam linhas vermelhas e verdes.',
-        'Escolher um tomate verde achando que está maduro.',
-        'Ver tons de roxo (vermelho + azul) como sendo simplesmente azul.',
+        'Um laser pointer vermelho pode ser quase invisível, tornando apresentações difíceis de seguir.',
+        'Olhar para um mapa de calor e não conseguir distinguir as áreas "quentes" (vermelhas) das "mornas" (amarelas/verdes).',
+        'Cozinhar carne e não conseguir dizer se está mal passada (vermelha) ou ao ponto (marrom) pela cor.',
+        'Ver um campo de papoulas vermelhas e, em vez de um contraste vibrante, enxergar flores escuras e sem vida contra um fundo verde-amarronzado.',
+        'Confundir um emoji de coração vermelho ❤️ com um emoji de coração partido 💔 ou marrom 🤎.',
       ],
       simulation: {
         image: defaultSimulationImage,
@@ -65,9 +65,9 @@ Uma característica fundamental da protanopia é que os comprimentos de onda ver
         alt: 'Simulação de visão com protanopia',
       },
       curiosities: [
-        'É uma condição genética recessiva ligada ao cromossomo X, afetando cerca de 1% da população masculina.',
-        'A forma mais branda, Protanomalia, ocorre quando os cones L existem, mas são defeituosos. A pessoa vê o vermelho, mas de forma mais "fraca" e dessaturada.',
-        'Historicamente, caçadores com essa condição poderiam ter uma vantagem, já que a falta de "distração" das cores poderia facilitar a detecção de movimento e camuflagem na vegetação.',
+        'É uma condição genética que afeta cerca de 1% dos homens e é muito rara em mulheres.',
+        'Na Segunda Guerra Mundial, alguns militares com deficiência vermelho-verde foram usados para detectar camuflagem. Sua incapacidade de serem "distraídos" por certas cores os tornava melhores em perceber texturas e contornos artificiais na vegetação.',
+        'A forma mais leve, Protanomalia, é quando o cone L existe, mas é "desafinado". O vermelho é percebido, mas parece mais fraco, dessaturado e puxado para o verde.',
       ],
     },
   },
@@ -79,14 +79,15 @@ Uma característica fundamental da protanopia é que os comprimentos de onda ver
     dataAiHint: 'red green parrots',
     details: {
       title: 'Deuteranopia (Ausência do Verde)',
-      whatIs: `Sendo o tipo mais comum de daltonismo, a deuteranopia é a ausência dos cones M, responsáveis por captar a luz verde. Como as faixas de sensibilidade dos cones vermelhos e verdes se sobrepõem significativamente na visão normal, a falta do verde também leva a uma grande confusão entre os dois.
+      whatIs: `Sendo a forma mais comum de daltonismo, a deuteranopia ocorre quando o "instrumentista" do verde (o cone M) está ausente. Como as faixas de sensibilidade dos cones vermelho e verde são muito próximas, a falta do verde também causa um colapso na distinção entre eles.
 
-A principal diferença para a protanopia é que, na deuteranopia, os tons de vermelho não perdem seu brilho. O mundo é percebido em tons muito semelhantes aos de um protanope — dominado por azuis, amarelos e cinzas — mas com uma luminosidade diferente para os objetos vermelhos.`,
+A principal diferença em relação à protanopia é que na deuteranopia, os tons vermelhos mantêm seu brilho. O mundo é igualmente pintado em tons de azul e amarelo, mas um caminhão de bombeiros vermelho brilhante ainda parecerá luminoso, embora seu matiz seja percebido como um amarelo-acastanhado. A percepção de cores é "achatada", com verdes, amarelos, laranjas e vermelhos se tornando uma família de tons semelhantes.`,
       inPractice: [
         'Dificuldade em distinguir a cor de um gramado (verde) de um campo de terra batida (marrom).',
-        'Ver o logotipo do Google com cores muito diferentes do original, com o verde e o vermelho parecendo tons de marrom/amarelo.',
-        'Problemas para diferenciar tons de verde, amarelo e laranja, especialmente em roupas ou gráficos.',
-        'Um semáforo pode parecer uma série de luzes brancas ou amareladas, sendo a posição a única pista confiável.',
+        'Olhar para o logotipo de empresas como o Google ou a bandeira da Itália e ver uma sequência de cores confusa, com o verde e o vermelho parecendo variações do mesmo tom de marrom.',
+        'Em um jogo de sinuca, ter dificuldade para diferenciar a bola vermelha da marrom.',
+        'Escolher um abacate no supermercado e não saber se está verde (bom para guardar) ou escuro (maduro) pela casca.',
+        'Um semáforo pode parecer uma série de luzes amareladas ou brancas, tornando a posição da luz o único indicador confiável.',
       ],
       simulation: {
         image: defaultSimulationImage,
@@ -95,9 +96,9 @@ A principal diferença para a protanopia é que, na deuteranopia, os tons de ver
         alt: 'Simulação de visão com deuteranopia',
       },
       curiosities: [
-        'A forma mais comum de daltonismo no geral é a Deuteranomalia (cones M defeituosos, mas presentes), afetando até 6% dos homens. A condição é geralmente mais branda.',
-        'Mark Zuckerberg, fundador do Facebook, tem deuteranopia. Ele escolheu o azul como cor dominante da plataforma porque é a cor que ele consegue ver com mais clareza.',
-        'Durante a Segunda Guerra Mundial, daltônicos foram usados para identificar alvos camuflados, pois sua percepção de cor diferente os ajudava a notar padrões que passariam despercebidos por tricromatas.',
+        'A forma mais branda, a Deuteranomalia, afeta até 6% dos homens e é geralmente mais sutil. A pessoa pode passar a vida inteira sem saber que tem a condição, apenas achando que tem um "senso de cor ruim".',
+        'Mark Zuckerberg, o fundador do Facebook, tem deuteranopia. A cor primária do Facebook é azul porque, segundo ele, "azul é a cor mais rica para mim; eu consigo ver todos os tons de azul".',
+        'Não há desvantagem na percepção de detalhes ou acuidade visual; a condição afeta estritamente a percepção dos matizes.',
       ],
     },
   },
@@ -109,14 +110,15 @@ A principal diferença para a protanopia é que, na deuteranopia, os tons de ver
     dataAiHint: 'yellow sky lavender',
     details: {
       title: 'Tritanopia (Ausência do Azul)',
-      whatIs: `A tritanopia é uma forma muito rara de daltonismo onde os cones S, responsáveis pela percepção da luz azul, não funcionam. Sem este terceiro "pixel" de cor, a capacidade de distinguir entre azul e verde é perdida.
+      whatIs: `A tritanopia é uma forma rara de daltonismo onde o "virtuoso do azul" (o cone S) está ausente. Sem este componente, a capacidade de distinguir entre os espectros azul-amarelo é perdida.
 
-Além disso, o amarelo é frequentemente confundido com tons de rosa pálido ou violeta. O mundo de um tritanope é uma paleta composta principalmente por tons de vermelho, ciano (verde-azulado) e cinza.`,
+O mundo de um tritanope é pintado em uma paleta única de vermelhos, cianos (verde-azulados), rosas e cinzas. O azul do céu pode parecer um verde pálido, enquanto o amarelo de uma banana pode se assemelhar a um rosa claro. A cor violeta (vermelho + azul) é indistinguível do vermelho puro.`,
       inPractice: [
-        'Ver o céu azul como um tom de verde-água ou cinza.',
-        'Olhar para o logotipo do IKEA (azul e amarelo) e ver verde e rosa.',
-        'Dificuldade em distinguir um limão amarelo de uma lima verde.',
-        'Confundir a cor de uma calça jeans azul com uma calça verde-escura.',
+        'Ver o céu e o mar como tons de verde-azulado ou cinza, em vez de azul.',
+        'Olhar para o logotipo do IKEA (azul e amarelo) e enxergar verde e rosa.',
+        'Ter dificuldade em dizer se uma calça jeans é azul ou verde escura.',
+        'Confundir tons de roxo e rosa com tons de vermelho e marrom.',
+        'Um campo de girassóis amarelos sob um céu azul pode parecer um campo de flores rosadas sob um céu esverdeado.',
       ],
       simulation: {
         image: defaultSimulationImage,
@@ -125,9 +127,9 @@ Além disso, o amarelo é frequentemente confundido com tons de rosa pálido ou 
         alt: 'Simulação de visão com tritanopia',
       },
       curiosities: [
-        'Diferente dos daltonismos vermelho-verde, a tritanopia não está ligada ao sexo e afeta homens e mulheres na mesma proporção (cerca de 1 em 10.000 pessoas).',
-        'É causada por uma mutação genética no cromossomo 7.',
-        'A tritanopia pode ser adquirida ao longo da vida devido a glaucoma, envelhecimento da lente do olho (catarata), ou até mesmo após uma forte pancada na cabeça. Nestes casos, ela pode piorar com o tempo.',
+        'Diferente dos tipos mais comuns, a tritanopia não é ligada ao cromossomo X, afetando homens e mulheres igualmente. É causada por uma mutação no cromossomo 7.',
+        'A tritanopia pode, em alguns casos, ser adquirida ao longo da vida devido a condições como glaucoma, catarata, ou até mesmo exposição a certos produtos químicos e medicamentos.',
+        'Como o azul é uma cor menos comum em alimentos naturais (comparado a vermelhos e verdes que indicam maturação ou veneno), argumenta-se que a deficiência na visão azul-amarelo teve menos pressão evolutiva para ser corrigida.',
       ],
     },
   },
