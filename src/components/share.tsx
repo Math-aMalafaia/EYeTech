@@ -80,15 +80,10 @@ export function Share() {
     const [isQuizDialogOpen, setIsQuizDialogOpen] = useState(false);
     const [isIshiharaDialogOpen, setIsIshiharaDialogOpen] = useState(false);
     const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
-    const [pageUrl, setPageUrl] = useState('');
+    const pageUrl = 'https://9000-firebase-studio-1753130167792.cluster-ve345ymguzcd6qqzuko2qbxtfe.cloudworkstations.dev';
     const [carouselApi, setCarouselApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
     const { toast } = useToast();
-    
-    useEffect(() => {
-        // Ensure this runs only on the client
-        setPageUrl(window.location.href);
-    }, []);
 
     useEffect(() => {
         if (!carouselApi) {
