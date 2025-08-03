@@ -10,6 +10,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card"
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
 import { IshiharaTest } from "./ishihara-test";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "./ui/carousel";
+import { useToast } from "@/hooks/use-toast";
 
 const QUIZ_BATCH_SIZE = 10;
 const QUIZ_HISTORY_SIZE = 50;
@@ -79,6 +80,7 @@ export function Share() {
     const [isIshiharaDialogOpen, setIsIshiharaDialogOpen] = useState(false);
     const [carouselApi, setCarouselApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
+    const { toast } = useToast();
 
     useEffect(() => {
         if (!carouselApi) {
@@ -124,7 +126,11 @@ export function Share() {
 
         } catch (error) {
             console.error("Failed to generate quiz questions:", error);
-            // TODO: Show an error toast
+            toast({
+                title: "Erro ao gerar quiz",
+                description: "Não foi possível buscar novas perguntas. Tente novamente mais tarde.",
+                variant: "destructive"
+            });
             setIsQuizDialogOpen(false);
         } finally {
             setLoading(false);
@@ -138,6 +144,38 @@ export function Share() {
       }, 5000);
     };
 
+    const handleShare = async () => {
+        const shareData = {
+            title: 'EyeTech - Simulador de Daltonismo',
+            text: 'Veja o mundo com outros olhos! Testei minha percepção de cores neste incrível simulador.',
+            url: window.location.href,
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (error) {
+                console.error('Erro ao compartilhar:', error);
+            }
+        } else {
+            // Fallback para copiar para a área de transferência
+            try {
+                await navigator.clipboard.writeText(shareData.url);
+                toast({
+                    title: 'Link copiado!',
+                    description: 'O link da simulação foi copiado para a sua área de transferência.',
+                });
+            } catch (error) {
+                console.error('Erro ao copiar o link:', error);
+                 toast({
+                    title: 'Erro ao copiar',
+                    description: 'Não foi possível copiar o link. Por favor, copie a URL manualmente.',
+                    variant: 'destructive',
+                });
+            }
+        }
+    };
+
     return (
         <section id="compartilhe" className="w-full py-12 md:py-24 lg:py-32 relative z-10">
             <div className="container px-4 md:px-6">
@@ -147,7 +185,7 @@ export function Share() {
                         A <strong className="font-semibold text-foreground">conscientização</strong> é o primeiro passo para um mundo mais inclusivo.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 mt-6">
-                        <Button size="lg" variant="outline">
+                        <Button size="lg" variant="outline" onClick={handleShare}>
                             <Share2 className="mr-2 h-5 w-5" />
                             Compartilhar Simulação
                         </Button>
