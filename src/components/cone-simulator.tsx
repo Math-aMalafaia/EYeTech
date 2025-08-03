@@ -65,51 +65,73 @@ const getDynamicFilter = (levels: { l: number, m: number, s: number }): React.CS
     const m = levels.m / 100;
     const s = levels.s / 100;
 
-    // Based on https://github.com/daltonize/daltonize
-    const protan_l = 0.0;
-    const protan_m = 2.02344;
-    const protan_s = -2.52581;
-    const protan_lm = 0.0;
-    const protan_ml = 0.0;
-    const protan_sm = 0.0;
-    const protan_lms = 0.0;
-    const protan_msl = 0.0;
-    const protan_slm = 0.0;
+    // Based on https://github.com/daltonize/daltonize and other color blindness simulation matrices
+    // These matrices are simplified for this simulation.
+    // The values represent how much of the original R, G, B channels contribute to the new R, G, B channels.
+    // Normal vision matrix would be an identity matrix.
+    
+    // Matrix for Protanopia (L cone absent)
+    const protanMatrix = [
+        0.567, 0.433, 0,     0, 0,
+        0.558, 0.442, 0,     0, 0,
+        0,     0.242, 0.758, 0, 0,
+        0,     0,     0,     1, 0,
+    ];
 
-    const deutan_l = 0.992052;
-    const deutan_m = 0.0;
-    const deutan_s = -0.52581;
-    const deutan_lm = 0.0;
-    const deutan_ml = 0.0;
-    const deutan_sm = 0.0;
-    const deutan_lms = 0.0;
-    const deutan_msl = 0.0;
-    const deutan_slm = 0.0;
+    // Matrix for Deuteranopia (M cone absent)
+    const deutanMatrix = [
+        0.625, 0.375, 0,   0, 0,
+        0.7,   0.3,   0,   0, 0,
+        0,     0.3,   0.7, 0, 0,
+        0,     0,     0,   1, 0,
+    ];
 
-    const tritan_l = 0.96781;
-    const tritan_m = 0.0;
-    const tritan_s = 0.0;
-    const tritan_lm = 0.0;
-    const tritan_ml = 0.0;
-    const tritan_sm = 0.0;
-    const tritan_lms = 0.0;
-    const tritan_msl = 0.0;
-    const tritan_slm = 0.0;
+    // Matrix for Tritanopia (S cone absent)
+    const tritanMatrix = [
+        0.95, 0.05,  0,     0, 0,
+        0,    0.433, 0.567, 0, 0,
+        0,    0.475, 0.525, 0, 0,
+        0,    0,     0,     1, 0,
+    ];
 
-    const l_m = (1 - m) * deutan_l;
-    const l_s = (1 - s) * tritan_l;
-    const m_l = (1 - l) * protan_m;
-    const m_s = (1 - s) * tritan_m;
-    const s_l = (1 - l) * protan_s;
-    const s_m = (1 - m) * deutan_s;
-
-    const matrix = [
-        l * 1, l_m, l_s, 0, 0,
-        m_l, m * 1, m_s, 0, 0,
-        s_l, s_m, s * 1, 0, 0,
+    // Identity matrix for normal vision
+    const identityMatrix = [
+        1, 0, 0, 0, 0,
+        0, 1, 0, 0, 0,
+        0, 0, 1, 0, 0,
         0, 0, 0, 1, 0,
-    ].join(' ');
+    ];
 
+    // Interpolate between identity and deficiency matrices based on cone levels
+    const finalMatrix = identityMatrix.map((val, i) => {
+        let protanVal = (1 - l) * (protanMatrix[i] - val);
+        let deutanVal = (1 - m) * (deutanMatrix[i] - val);
+        let tritanVal = (1 - s) * (tritanMatrix[i] - val);
+        // This combination logic is a simplification.
+        // A more accurate model would involve more complex matrix multiplication.
+        // For this use case, we average the effects.
+        if (l < 1 && m < 1 && s < 1) {
+             return val + (protanVal + deutanVal + tritanVal)/3;
+        }
+        if (l < 1 && m < 1) {
+             return val + (protanVal + deutanVal)/2;
+        }
+        if (l < 1 && s < 1) {
+             return val + (protanVal + tritanVal)/2;
+        }
+        if (m < 1 && s < 1) {
+             return val + (deutanVal + tritanVal)/2;
+        }
+        return val + protanVal + deutanVal + tritanVal;
+    });
+
+    const matrix = finalMatrix.join(' ');
+    
+    // Grayscale for achromatopsia
+    if (l === 0 && m === 0 && s === 0) {
+        return { filter: 'grayscale(100%)' };
+    }
+    
     const filterValue = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='daltonize'><feColorMatrix type='matrix' values='${matrix}' /></filter></svg>#daltonize")`;
 
     return { filter: filterValue };
@@ -122,7 +144,7 @@ export function ConeSimulator() {
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [activePreset, setActivePreset] = useState<VisionPreset>('normal');
-  const [uploadedImage, setUploadedImage] = useState<string | null>('https://i.ibb.co/hRHm9nhL/Cabe-a-de-le-o-pop-art-vibrante.png');
+  const [uploadedImage, setUploadedImage] = useState<string | null>('https://i.ibb.co/hRHm9nh/Cabe-a-de-le-o-pop-art-vibrante.png');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
