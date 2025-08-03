@@ -118,11 +118,11 @@ export function NeilHarbisson() {
                             </div>
                         ))}
                     </div>
-                     <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between px-2">
-                        <Button variant="outline" size="icon" onClick={goToPrevious}>
+                     <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between -left-12 -right-12">
+                        <Button variant="outline" size="icon" onClick={goToPrevious} className="absolute -left-4">
                             <ArrowLeft className="h-4 w-4" />
                         </Button>
-                        <Button variant="outline" size="icon" onClick={goToNext}>
+                        <Button variant="outline" size="icon" onClick={goToNext} className="absolute -right-4">
                             <ArrowRight className="h-4 w-4" />
                         </Button>
                     </div>
