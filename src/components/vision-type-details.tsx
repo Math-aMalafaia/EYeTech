@@ -3,12 +3,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { VisionTypeDetails as VisionTypeDetailsProps } from "@/lib/types/vision-types";
 import Image from 'next/image';
 import { ScrollArea } from "./ui/scroll-area";
+import { DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
 
 export function VisionTypeDetails({ details }: { details: VisionTypeDetailsProps }) {
     return (
         <div className="flex flex-col h-full">
-            <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-4xl mb-4">{details.title}</h2>
-            <Tabs defaultValue="what-is" className="flex-grow flex flex-col">
+            <DialogHeader>
+                <DialogTitle className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-4xl mb-2">{details.title}</DialogTitle>
+                <DialogDescription className="sr-only">Detalhes sobre {details.title}</DialogDescription>
+            </DialogHeader>
+            <Tabs defaultValue="what-is" className="flex-grow flex flex-col mt-4">
                 <TabsList className="grid w-full grid-cols-4">
                     <TabsTrigger value="what-is">O que é?</TabsTrigger>
                     <TabsTrigger value="in-practice">Na Prática</TabsTrigger>
