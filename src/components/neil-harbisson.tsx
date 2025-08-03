@@ -62,9 +62,10 @@ export function NeilHarbisson() {
     };
 
     const startAutoPlay = () => {
+        stopAutoPlay(); 
         intervalRef.current = setInterval(() => {
             goToNext();
-        }, 2000);
+        }, 1000);
     };
 
     const stopAutoPlay = () => {
