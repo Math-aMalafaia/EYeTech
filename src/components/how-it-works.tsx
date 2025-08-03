@@ -26,7 +26,7 @@ export function HowItWorks() {
             </p>
         </div>
         <div className="mx-auto grid gap-8 md:grid-cols-1 lg:grid-cols-3 mt-12">
-            <Card className="transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
+            <Card className="transform transition-transform duration-300 hover:shadow-lg hover:-translate-y-1">
                 <CardHeader className="flex-row items-center gap-4">
                     <Eye className="w-8 h-8 text-accent"/>
                     <CardTitle>A Retina e os Cones</CardTitle>
@@ -36,7 +36,7 @@ export function HowItWorks() {
                     <p className="mt-4 text-sm text-muted-foreground">Nossos olhos possuem três tipos de cones: <strong className="text-foreground">S (azul)</strong>, <strong className="text-foreground">M (verde)</strong> e <strong className="text-foreground">L (vermelho)</strong>. O cérebro interpreta as cores com base na intensidade do sinal vindo de cada um deles. Uma falha em qualquer um desses cones causa o daltonismo.</p>
                 </CardContent>
             </Card>
-            <Card className="lg:col-span-2 transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
+            <Card className="lg:col-span-2 transform transition-transform duration-300 hover:shadow-lg hover:-translate-y-1">
                 <CardHeader className="flex-row items-center gap-4">
                     <Lightbulb className="w-8 h-8 text-accent"/>
                     <CardTitle>Sensibilidade ao Espectro de Luz</CardTitle>
@@ -58,7 +58,7 @@ export function HowItWorks() {
                     </div>
                 </CardContent>
             </Card>
-             <Card className="lg:col-span-3 transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
+             <Card className="lg:col-span-3 transform transition-transform duration-300 hover:shadow-lg hover:-translate-y-1">
                 <CardHeader className="flex-row items-center gap-4">
                     <Dna className="w-8 h-8 text-accent"/>
                     <CardTitle>O Fator Genético</CardTitle>

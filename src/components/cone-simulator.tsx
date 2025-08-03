@@ -324,11 +324,10 @@ export function ConeSimulator() {
                             <Tooltip>
                                 <TooltipTrigger>
                                     <ConeIcon
-                                        className="h-10 w-10 shrink-0 cursor-help"
+                                        className="h-10 w-10 shrink-0 cursor-help transition-all duration-300 ease-in-out"
                                         style={{ 
                                           color: cone.color, 
                                           opacity: getOpacity(coneLevels[cone.id]), 
-                                          transition: 'opacity 0.4s ease, transform 0.4s ease', 
                                           transform: `scale(${1 + (coneLevels[cone.id] / 250)})` 
                                         }}
                                     />

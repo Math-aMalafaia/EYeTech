@@ -29,7 +29,7 @@ export function Introduction() {
                     <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 md:grid-cols-4">
                         {visionTypesData.map((visionType) => (
                              <DialogTrigger key={visionType.id} asChild onClick={() => setSelectedVisionType(visionType)}>
-                                <Card className="flex flex-col cursor-pointer transform transition-transform duration-300 ease-in-out-custom hover:scale-105">
+                                <Card className="flex flex-col cursor-pointer transform transition-transform duration-300 hover:shadow-lg hover:-translate-y-1">
                                     <CardHeader>
                                         <Image
                                             src={visionType.image}

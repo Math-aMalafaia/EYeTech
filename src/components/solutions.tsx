@@ -13,30 +13,30 @@ export function Solutions() {
             </p>
         </div>
         <div className="mx-auto grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
-            <Card className="transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
+            <Card className="transform transition-transform duration-300 hover:shadow-lg hover:-translate-y-1">
                 <CardHeader>
                     <CardTitle>Óculos Especiais</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://i.ibb.co/pnvXXfb/culos-modernos-com-lentes-coloridas-em-fundo-minimalista.png" alt="Óculos EnChroma" data-ai-hint="modern glasses colored lenses" className="rounded-md" width={400} height={300} />
+                    <Image src="https://placehold.co/400x300.png" alt="Óculos EnChroma" data-ai-hint="modern glasses colored lenses" className="rounded-md" width={400} height={300} />
                     <p className="mt-4 text-sm text-muted-foreground">Óculos como os da <strong className="font-semibold text-foreground">EnChroma</strong> filtram comprimentos de onda de luz para aumentar o contraste entre as cores.</p>
                 </CardContent>
             </Card>
-            <Card className="transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
+            <Card className="transform transition-transform duration-300 hover:shadow-lg hover:-translate-y-1">
                 <CardHeader>
                     <CardTitle>Aplicativos Assistivos</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://i.ibb.co/G03VwMB/Interface-de-aplicativo-de-celular-mostrando-identificador-de-cores.png" alt="Interface de aplicativo assistivo" data-ai-hint="mobile app interface color identifier" className="rounded-md" width={400} height={300} />
+                    <Image src="https://placehold.co/400x300.png" alt="Interface de aplicativo assistivo" data-ai-hint="mobile app interface color identifier" className="rounded-md" width={400} height={300} />
                     <p className="mt-4 text-sm text-muted-foreground">Apps como o <strong className="font-semibold text-foreground">Colorblind Pal</strong> usam a câmera do celular para identificar e nomear cores em tempo real.</p>
                 </CardContent>
             </Card>
-             <Card className="transform transition-transform duration-300 ease-in-out-custom hover:shadow-xl hover:-translate-y-2">
+             <Card className="transform transition-transform duration-300 hover:shadow-lg hover:-translate-y-1">
                 <CardHeader>
                     <CardTitle>Acessibilidade Web</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://i.ibb.co/JqKz3d4/Exemplo-de-site-com-design-de-alto-contraste-para-acessibilidade.png" alt="Diretrizes de acessibilidade web com alto contraste" data-ai-hint="web accessibility high contrast" className="rounded-md" width={400} height={300} />
+                    <Image src="https://placehold.co/400x300.png" alt="Diretrizes de acessibilidade web com alto contraste" data-ai-hint="web accessibility high contrast" className="rounded-md" width={400} height={300} />
                      <p className="mt-4 text-sm text-muted-foreground">Designers e desenvolvedores podem usar <strong className="font-semibold text-foreground">alto contraste, padrões e rótulos</strong> para criar experiências inclusivas.</p>
                 </CardContent>
             </Card>
