@@ -3,8 +3,9 @@
 /**
  * @fileOverview Um fluxo de IA para gerar perguntas de quiz sobre daltonismo.
  *
- * - generateQuizQuestion - Gera uma única pergunta de múltipla escolha.
- * - QuizQuestion - O tipo de retorno para a função.
+ * - generateQuizQuestions - Gera um lote de perguntas de múltipla escolha.
+ * - QuizQuestion - O tipo para uma única pergunta do quiz.
+ * - GenerateQuizInput - O tipo de entrada para a função de geração.
  */
 
 import {ai} from '@/ai/genkit';
@@ -18,23 +19,44 @@ const QuizQuestionSchema = z.object({
 
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
 
-export async function generateQuizQuestion(): Promise<QuizQuestion> {
-  return quizFlow();
+const GenerateQuizInputSchema = z.object({
+    count: z.number().min(1).max(10).describe("O número de perguntas a serem geradas."),
+    existingQuestions: z.array(z.string()).describe("Uma lista de perguntas existentes para evitar duplicação.")
+});
+
+export type GenerateQuizInput = z.infer<typeof GenerateQuizInputSchema>;
+
+const QuizOutputSchema = z.object({
+    questions: z.array(QuizQuestionSchema)
+});
+
+export async function generateQuizQuestions(input: GenerateQuizInput): Promise<QuizQuestion[]> {
+  const result = await quizFlow(input);
+  return result.questions;
 }
 
 const prompt = ai.definePrompt({
   name: 'quizPrompt',
-  output: {schema: QuizQuestionSchema},
-  prompt: `Você é um especialista em oftalmologia e percepção de cores. Gere uma pergunta de quiz de múltipla escolha sobre daltonismo, percepção de cores ou a biologia do olho. A pergunta deve ser interessante e educativa. Forneça quatro opções e indique a resposta correta.`,
+  input: {schema: GenerateQuizInputSchema},
+  output: {schema: QuizOutputSchema},
+  prompt: `Você é um especialista em oftalmologia e percepção de cores. Gere um conjunto de {{count}} perguntas de quiz de múltipla escolha sobre daltonismo, percepção de cores ou a biologia do olho. As perguntas devem ser interessantes, educativas e únicas.
+
+Evite gerar perguntas sobre os seguintes tópicos, pois eles já foram usados:
+{{#each existingQuestions}}
+- {{{this}}}
+{{/each}}
+
+Para cada pergunta, forneça quatro opções e indique a resposta correta.`,
 });
 
 const quizFlow = ai.defineFlow(
   {
     name: 'quizFlow',
-    outputSchema: QuizQuestionSchema,
+    inputSchema: GenerateQuizInputSchema,
+    outputSchema: QuizOutputSchema,
   },
-  async () => {
-    const {output} = await prompt();
+  async (input) => {
+    const {output} = await prompt(input);
     return output!;
   }
 );
