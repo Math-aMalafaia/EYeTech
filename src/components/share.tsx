@@ -37,7 +37,7 @@ function QuizCard({ question, onAnswer }: { question: QuizQuestion; onAnswer: (c
     return (
         <Card className="border-0 shadow-none">
             <CardHeader>
-                <CardTitle>{question.question}</CardTitle>
+                <CardTitle className="whitespace-normal text-balance">{question.question}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
                 <div className="flex flex-col space-y-2">
@@ -102,9 +102,7 @@ export function Share() {
     const handleGenerateQuiz = async () => {
         setLoading(true);
         setIsQuizDialogOpen(true);
-        if (currentBatch.length > 0) {
-            setCurrentBatch([]);
-        }
+        // We don't reset the batch here to avoid flicker. It will be reset after fetching.
 
         try {
             const existingQuestionTitles = allQuestions.map(q => q.question).slice(-QUIZ_HISTORY_SIZE);
@@ -112,8 +110,13 @@ export function Share() {
             
             setAllQuestions(prev => [...prev, ...newQuestions]);
             setCurrentBatch(newQuestions);
-            carouselApi?.scrollTo(0, true);
-            setCurrentSlide(0);
+            
+            // Wait a tick for the new questions to render before resetting the carousel
+            setTimeout(() => {
+                carouselApi?.scrollTo(0, true);
+                setCurrentSlide(0);
+            }, 0);
+
 
         } catch (error) {
             console.error("Failed to generate quiz questions:", error);
@@ -135,7 +138,7 @@ export function Share() {
         <section id="compartilhe" className="w-full py-12 md:py-24 lg:py-32">
             <div className="container px-4 md:px-6">
                 <div className="mx-auto flex max-w-3xl flex-col items-center justify-center space-y-6 text-center">
-                    <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Compartilhe, Teste e Reflita</h2>
+                    <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl"><span className="text-accent">Compartilhe</span>, <span className="text-accent">Teste</span> e <span className="text-accent">Reflita</span></h2>
                     <p className="text-muted-foreground md:text-xl/relaxed">
                         A <strong className="font-semibold text-foreground">conscientização</strong> é o primeiro passo para um mundo mais inclusivo.
                     </p>
