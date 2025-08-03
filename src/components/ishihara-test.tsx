@@ -9,7 +9,7 @@ import { ishiharaPlates } from '@/lib/data/ishihara-plates';
 import { IshiharaResult } from './ishihara-result';
 import type { Answer, Diagnosis, VisionDeficiency } from '@/lib/types/ishihara';
 import { Progress } from './ui/progress';
-import { ArrowRight, RotateCw } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void }) {
     const [currentPlateIndex, setCurrentPlateIndex] = useState(0);
@@ -22,12 +22,18 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
     const progress = ((currentPlateIndex + 1) / ishiharaPlates.length) * 100;
 
     const handleNext = () => {
-        const userAnswer = inputValue.trim();
+        const userAnswer = inputValue.trim().toLowerCase() || 'nada';
+        
+        const plateResponse = currentPlate.responses[userAnswer];
+        const isCorrect = plateResponse === 'normal';
+
         const newAnswer: Answer = {
             plateId: currentPlate.id,
             answer: userAnswer,
-            deficiency: currentPlate.responses[userAnswer] || 'unknown',
+            deficiency: isCorrect ? 'normal' : plateResponse || 'unknown',
+            isCorrect: isCorrect,
         };
+
         const newAnswers = [...answers, newAnswer];
         setAnswers(newAnswers);
         setInputValue('');
@@ -40,45 +46,47 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
     };
 
     const calculateDiagnosis = (finalAnswers: Answer[]) => {
-        const deficiencyCounts: Record<VisionDeficiency, number> = {
-            normal: 0,
-            protanopia: 0,
-            deuteranopia: 0,
-            unknown: 0,
-        };
-
-        finalAnswers.forEach(answer => {
-            if(answer.deficiency) {
-                deficiencyCounts[answer.deficiency]++;
-            }
-        });
+        const errors = finalAnswers.filter(a => !a.isCorrect);
+        const errorCount = errors.length;
 
         let result: Diagnosis;
-        const totalPlates = finalAnswers.length;
 
-        if (deficiencyCounts.normal > totalPlates * 0.7) {
+        if (errorCount <= 2) {
             result = {
                 type: 'Visão Normal',
-                description: 'Você parece ter uma visão de cores normal, acertando a maioria das placas.'
-            };
-        } else if (deficiencyCounts.protanopia > deficiencyCounts.deuteranopia && deficiencyCounts.protanopia > 2) {
-             result = {
-                type: 'Possível Protanopia',
-                description: 'Suas respostas sugerem uma dificuldade em perceber a cor vermelha. Recomenda-se consultar um oftalmologista.'
-            };
-        } else if (deficiencyCounts.deuteranopia > deficiencyCounts.protanopia && deficiencyCounts.deuteranopia > 2) {
-            result = {
-                type: 'Possível Deuteranopia',
-                description: 'Suas respostas sugerem uma dificuldade em perceber a cor verde. Recomenda-se consultar um oftalmologista.'
+                description: 'Suas respostas indicam uma visão de cores normal. Você acertou a grande maioria das placas.'
             };
         } else {
-            result = {
-                type: 'Resultado Inconclusivo',
-                description: 'Não foi possível determinar um padrão claro. Isso pode ocorrer por vários motivos. Um oftalmologista pode fornecer um diagnóstico preciso.'
-            };
+            const protanErrors = errors.filter(e => e.deficiency === 'protanopia').length;
+            const deutanErrors = errors.filter(e => e.deficiency === 'deuteranopia').length;
+
+            if (protanErrors > deutanErrors) {
+                 result = {
+                    type: 'Possível Protanopia',
+                    description: 'Suas respostas sugerem uma dificuldade em perceber a cor vermelha. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
+                };
+            } else if (deutanErrors > protanErrors) {
+                result = {
+                    type: 'Possível Deuteranopia',
+                    description: 'Suas respostas sugerem uma dificuldade em perceber a cor verde. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
+                };
+            } else if (errorCount > 2) {
+                 result = {
+                    type: 'Possível Deficiência de Cor',
+                    description: 'Suas respostas sugerem alguma dificuldade na percepção de cores. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
+                };
+            }
+            else {
+                result = {
+                    type: 'Resultado Inconclusivo',
+                    description: 'Não foi possível determinar um padrão claro. Para uma avaliação precisa, por favor, consulte um oftalmologista.'
+                };
+            }
         }
         setDiagnosis(result);
+        onTestComplete();
     };
+
 
     const handleRestart = () => {
         setCurrentPlateIndex(0);
