@@ -24,13 +24,29 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
     const handleNext = () => {
         const userAnswer = inputValue.trim().toLowerCase() || 'nada';
         
-        const plateResponse = currentPlate.responses[userAnswer] || currentPlate.responses['nada'];
-        const isCorrect = plateResponse === 'normal';
+        let plateResponse: any = 'unknown';
+        let isCorrect = false;
+
+        // Find the correct response category for the user's answer
+        for (const key in currentPlate.responses) {
+            if (key.split('/').includes(userAnswer)) {
+                plateResponse = currentPlate.responses[key];
+                break;
+            }
+        }
+        
+        // The first plate is a control, so any valid number is "correct" for all.
+        // For other plates, "normal" is the correct response.
+        if (currentPlate.id === 1) {
+            isCorrect = plateResponse === 'normal';
+        } else {
+            isCorrect = plateResponse === 'normal';
+        }
 
         const newAnswer: Answer = {
             plateId: currentPlate.id,
             answer: userAnswer,
-            deficiency: isCorrect ? 'normal' : plateResponse || 'unknown',
+            deficiency: plateResponse,
             isCorrect: isCorrect,
         };
 
@@ -51,7 +67,7 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
 
         let result: Diagnosis;
 
-        if (errorCount <= 1) { // Allow for one mistake
+        if (errorCount <= 2) { // Allow for a couple of mistakes
             result = {
                 type: 'Visão Normal',
                 description: 'Suas respostas indicam uma visão de cores normal. Você acertou a grande maioria das placas.'
@@ -60,18 +76,19 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
             const protanErrors = errors.filter(e => e.deficiency === 'protanopia').length;
             const deutanErrors = errors.filter(e => e.deficiency === 'deuteranopia').length;
             const redGreenErrors = errors.filter(e => e.deficiency === 'red-green').length;
-
-            if (protanErrors > deutanErrors) {
+            
+            // Simple logic: more errors of one type suggest that deficiency.
+            if (protanErrors > deutanErrors && protanErrors > redGreenErrors) {
                  result = {
                     type: 'Possível Protanopia',
                     description: 'Suas respostas sugerem uma dificuldade em perceber a cor vermelha. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
                 };
-            } else if (deutanErrors > protanErrors) {
+            } else if (deutanErrors > protanErrors && deutanErrors > redGreenErrors) {
                 result = {
                     type: 'Possível Deuteranopia',
                     description: 'Suas respostas sugerem uma dificuldade em perceber a cor verde. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
                 };
-            } else if (redGreenErrors > 2) {
+            } else if (errorCount > 2) { // If there are many mixed or red-green errors
                  result = {
                     type: 'Possível Deficiência Vermelho-Verde',
                     description: 'Suas respostas sugerem alguma dificuldade na percepção das cores vermelho e verde. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
@@ -128,7 +145,11 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
                 </Button>
             </div>
              <Button variant="link" size="sm" onClick={() => {
-                setInputValue('nada');
+                const input = document.querySelector('input[placeholder="Digite o número ou \'nada\'"]') as HTMLInputElement;
+                if(input) {
+                    input.value = 'nada';
+                    setInputValue('nada');
+                }
                 handleNext();
              }}>
                 Não vejo nada
@@ -136,4 +157,3 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
         </div>
     );
 }
-

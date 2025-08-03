@@ -135,7 +135,7 @@ export function Share() {
       // Small delay to allow the user to see the result before closing
       setTimeout(() => {
         setIsIshiharaDialogOpen(false);
-      }, 3000);
+      }, 5000);
     };
 
     return (
