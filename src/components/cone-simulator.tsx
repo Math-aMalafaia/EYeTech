@@ -11,7 +11,7 @@ import { Button } from './ui/button';
 import { ArrowRight, MinusCircle, PlusCircle, Upload } from 'lucide-react';
 import Image from 'next/image';
 
-type ConeType = 's' | 'm' | 'l';
+type ConeType = 'l' | 'm' | 's';
 type VisionPreset = 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'achromatopsia' | 'custom';
 
 
@@ -29,36 +29,6 @@ const initialCones: Cone[] = [
   { id: 's', name: 'S-Cone', sensitivity: '(azul)', color: 'hsl(var(--chart-3))', description: 'Sensível a ondas curtas' },
 ];
 
-const visionTypes: { [key: string]: string } = {
-    '100,100,100': 'Visão Normal (Tricromacia)',
-    '100,100,50': 'Tritanomalia (azul enfraquecido)',
-    '100,100,0': 'Tritanopia (sem azul)',
-    '100,50,100': 'Deuteranomalia (verde fraco)',
-    '100,50,50': 'Deuteranomalia + Tritanomalia leve',
-    '100,50,0': 'Deuteranomalia + Tritanopia',
-    '100,0,100': 'Deuteranopia (sem verde)',
-    '100,0,50': 'Deuteranopia + Tritanomalia',
-    '100,0,0': 'Deuteranopia + Tritanopia (dicromacia dupla)',
-    '50,100,100': 'Protanomalia (vermelho fraco)',
-    '50,100,50': 'Protanomalia + Tritanomalia',
-    '50,100,0': 'Protanomalia + Tritanopia',
-    '50,50,100': 'Tricromacia fraca (todas anômalas)',
-    '50,50,50': 'Anomalia tricromática grave',
-    '50,50,0': 'Anomalia dicromática complexa',
-    '50,0,100': 'Protanomalia + Deuteranopia',
-    '50,0,50': 'Protanomalia + Deuteranopia + Tritanomalia',
-    '50,0,0': 'Protanomalia + Deuteranopia + Tritanopia',
-    '0,100,100': 'Protanopia (sem vermelho)',
-    '0,100,50': 'Protanopia + Tritanomalia',
-    '0,100,0': 'Protanopia + Tritanopia',
-    '0,50,100': 'Protanopia + Deuteranomalia',
-    '0,50,50': 'Protanopia + Deuteranomalia + Tritanomalia',
-    '0,50,0': 'Protanopia + Deuteranomalia + Tritanopia',
-    '0,0,100': 'Dicromacia azul-verde (sem L e M cones)',
-    '0,0,50': 'Apenas azul fraco',
-    '0,0,0': 'Monocromacia (cegueira total para cores)',
-};
-
 const visionPresets: { [key in VisionPreset]: { l: number; m: number; s: number } } = {
   normal: { l: 100, m: 100, s: 100 },
   protanopia: { l: 0, m: 100, s: 100 },
@@ -68,13 +38,83 @@ const visionPresets: { [key in VisionPreset]: { l: number; m: number; s: number 
   custom: { l: 100, m: 100, s: 100 },
 };
 
-const filterClasses: { [key in VisionPreset]?: string } = {
-  protanopia: 'filter-protanopia',
-  deuteranopia: 'filter-deuteranopia',
-  tritanopia: 'filter-tritanopia',
-  achromatopsia: 'filter-achromatopsia',
-  normal: '',
+const getDynamicVisionType = (levels: { l: number, m: number, s: number }): string => {
+    const { l, m, s } = levels;
+    if (l === 100 && m === 100 && s === 100) return 'Visão Normal (Tricromacia)';
+    if (l === 0 && m === 0 && s === 0) return 'Acromatopsia (Monocromacia)';
+
+    const deficiencies: string[] = [];
+    if (l === 0) deficiencies.push('Protanopia (sem vermelho)');
+    else if (l === 50) deficiencies.push('Protanomalia (vermelho fraco)');
+
+    if (m === 0) deficiencies.push('Deuteranopia (sem verde)');
+    else if (m === 50) deficiencies.push('Deuteranomalia (verde fraco)');
+
+    if (s === 0) deficiencies.push('Tritanopia (sem azul)');
+    else if (s === 50) deficiencies.push('Tritanomalia (azul fraco)');
+
+    if (deficiencies.length === 0) {
+        return 'Combinação personalizada';
+    }
+
+    return deficiencies.join(' + ');
 };
+
+const getDynamicFilter = (levels: { l: number, m: number, s: number }): React.CSSProperties => {
+    const l = levels.l / 100;
+    const m = levels.m / 100;
+    const s = levels.s / 100;
+
+    // Based on https://github.com/daltonize/daltonize
+    const protan_l = 0.0;
+    const protan_m = 2.02344;
+    const protan_s = -2.52581;
+    const protan_lm = 0.0;
+    const protan_ml = 0.0;
+    const protan_sm = 0.0;
+    const protan_lms = 0.0;
+    const protan_msl = 0.0;
+    const protan_slm = 0.0;
+
+    const deutan_l = 0.992052;
+    const deutan_m = 0.0;
+    const deutan_s = -0.52581;
+    const deutan_lm = 0.0;
+    const deutan_ml = 0.0;
+    const deutan_sm = 0.0;
+    const deutan_lms = 0.0;
+    const deutan_msl = 0.0;
+    const deutan_slm = 0.0;
+
+    const tritan_l = 0.96781;
+    const tritan_m = 0.0;
+    const tritan_s = 0.0;
+    const tritan_lm = 0.0;
+    const tritan_ml = 0.0;
+    const tritan_sm = 0.0;
+    const tritan_lms = 0.0;
+    const tritan_msl = 0.0;
+    const tritan_slm = 0.0;
+
+    const l_m = (1 - m) * deutan_l;
+    const l_s = (1 - s) * tritan_l;
+    const m_l = (1 - l) * protan_m;
+    const m_s = (1 - s) * tritan_m;
+    const s_l = (1 - l) * protan_s;
+    const s_m = (1 - m) * deutan_s;
+
+    const matrix = [
+        l * 1, l_m, l_s, 0, 0,
+        m_l, m * 1, m_s, 0, 0,
+        s_l, s_m, s * 1, 0, 0,
+        0, 0, 0, 1, 0,
+    ].join(' ');
+
+    const filterValue = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='daltonize'><feColorMatrix type='matrix' values='${matrix}' /></filter></svg>#daltonize")`;
+
+    return { filter: filterValue };
+};
+
 
 export function ConeSimulator() {
   const [coneLevels, setConeLevels] = useState<{ [key in ConeType]: number }>({ l: 100, m: 100, s: 100 });
@@ -121,7 +161,7 @@ export function ConeSimulator() {
 
   useEffect(() => {
     const { l, m, s } = coneLevels;
-    const key = `${Math.round(l / 50) * 50},${Math.round(m / 50) * 50},${Math.round(s / 50) * 50}`;
+    
     const calculatedPreset = Object.keys(visionPresets).find(p => {
         const presetValues = visionPresets[p as VisionPreset];
         return presetValues.l === l && presetValues.m === m && presetValues.s === s;
@@ -133,7 +173,7 @@ export function ConeSimulator() {
         setActivePreset('custom');
     }
 
-    setVisionType(visionTypes[key] || 'Combinação personalizada');
+    setVisionType(getDynamicVisionType(coneLevels));
     
   }, [coneLevels]);
 
@@ -184,13 +224,6 @@ export function ConeSimulator() {
       target: ".vision-type-display"
     }
   ];
-
-  const getFilterClass = () => {
-    if (activePreset !== 'custom') {
-      return filterClasses[activePreset] || '';
-    }
-    return '';
-  };
   
   return (
     <section id="simulador" className="w-full py-12 md:py-24 lg:py-32 bg-background transition-colors duration-500">
@@ -253,7 +286,7 @@ export function ConeSimulator() {
                 <CardTitle>Simulada</CardTitle>
               </CardHeader>
               <CardContent>
-                 <Image src={uploadedImage} alt="Imagem com simulação de daltonismo" width={800} height={600} className={`rounded-md object-contain aspect-video ${getFilterClass()}`} />
+                 <Image src={uploadedImage} alt="Imagem com simulação de daltonismo" width={800} height={600} className="rounded-md object-contain aspect-video" style={getDynamicFilter(coneLevels)} />
               </CardContent>
             </Card>
           </div>
@@ -317,7 +350,5 @@ export function ConeSimulator() {
     </section>
   );
 }
-
-    
 
     
