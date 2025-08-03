@@ -271,7 +271,7 @@ export function ConeSimulator() {
           <div className="space-y-2">
             <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Como funciona sua percepção?</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Use os botões para simular tipos comuns de daltonismo ou ajuste os sliders para uma experiência personalizada. Envie sua própria imagem e veja como ela se transforma!
+              Use os botões para simular tipos comuns de daltonismo ou ajuste os sliders para uma experiência personalizada. <strong className="font-semibold text-foreground">Envie sua própria imagem</strong> e veja como ela se transforma!
             </p>
           </div>
             <div className="flex flex-wrap justify-center gap-2 mt-4">

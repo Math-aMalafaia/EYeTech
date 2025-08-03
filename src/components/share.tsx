@@ -47,7 +47,7 @@ export function Share() {
                 <div className="mx-auto flex max-w-3xl flex-col items-center justify-center space-y-6 text-center">
                     <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Compartilhe, Teste e Reflita</h2>
                     <p className="text-muted-foreground md:text-xl/relaxed">
-                        A conscientização é o primeiro passo para um mundo mais inclusivo.
+                        A <strong className="font-semibold text-foreground">conscientização</strong> é o primeiro passo para um mundo mais inclusivo.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 mt-6">
                         <Button size="lg" variant="outline">
@@ -120,7 +120,7 @@ export function Share() {
                                  <DialogHeader>
                                     <DialogTitle>Teste de Ishihara</DialogTitle>
                                     <DialogDescription>
-                                        Este teste não substitui um diagnóstico profissional.
+                                        Este teste <strong className="font-semibold">não substitui</strong> um diagnóstico profissional.
                                     </DialogDescription>
                                 </DialogHeader>
                                 <IshiharaTest onTestComplete={() => setIsIshiharaDialogOpen(false)} />

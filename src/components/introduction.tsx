@@ -18,10 +18,10 @@ export function Introduction() {
             <div className="container px-4 md:px-6">
                 <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center mb-12">
                     <h1 className="font-headline text-4xl font-bold tracking-tighter text-foreground sm:text-5xl xl:text-6xl/none">
-                        O que é a Visão de Cores?
+                        O que é a <span className="text-accent">Visão de Cores?</span>
                     </h1>
                     <p className="max-w-[700px] text-muted-foreground md:text-xl">
-                        Explore o fascinante mundo da percepção cromática. Entenda como nossos olhos e cérebro decodificam a luz em um espectro de cores vibrantes e como isso pode variar de pessoa para pessoa.
+                        Explore o fascinante mundo da <strong className="font-semibold text-foreground">percepção cromática</strong>. Entenda como nossos olhos e cérebro decodificam a luz em um espectro de cores vibrantes e como isso pode variar de pessoa para pessoa.
                     </p>
                 </div>
 

@@ -11,35 +11,35 @@ const timelineEvents = [
         year: "1984",
         title: "Nascimento",
         description: "Nasceu com acromatopsia, uma condição que o faz ver o mundo em tons de cinza.",
-        image: "https://placehold.co/600x400.png",
+        image: "https://i.ibb.co/2vVzZzB/Beb-rec-m-nascido-em-preto-e-branco-com-olhos-expressivos.png",
         dataAiHint: "grayscale baby photo"
     },
     {
         year: "2004",
         title: "O Eyeborg",
         description: "Desenvolveu o 'Eyeborg', um dispositivo que converte cores em frequências sonoras audíveis, permitindo-lhe 'ouvir' as cores.",
-        image: "https://placehold.co/600x400.png",
+        image: "https://i.ibb.co/8YjGz53/Prot-tipo-inicial-de-um-dispositivo-cibern-tico-antigo.png",
         dataAiHint: "early cyborg prototype"
     },
     {
         year: "2010",
         title: "Fundação Cyborg",
         description: "Co-fundou a Cyborg Foundation, uma organização que ajuda humanos a se tornarem ciborgues e defende os direitos dos ciborgues.",
-        image: "https://placehold.co/600x400.png",
+        image: "https://i.ibb.co/1Mj6Tq2/Logo-da-Funda-o-Cyborg-com-design-futurista.png",
         dataAiHint: "cyborg foundation logo"
     },
     {
         year: "2012",
         title: "Reconhecimento Oficial",
         description: "O governo do Reino Unido o reconheceu oficialmente como um ciborgue, permitindo que ele aparecesse em sua foto de passaporte com o Eyeborg.",
-        image: "https://placehold.co/600x400.png",
+        image: "https://i.ibb.co/k5p8q5M/Foto-de-passaporte-de-Neil-Harbisson-com-o-Eyeborg-vis-vel.png",
         dataAiHint: "passport photo eyeborg"
     },
     {
         year: "Hoje",
         title: "Arte Sonora e Percepção Estendida",
         description: "Cria 'retratos sonoros' e 'concertos de cores', e seu dispositivo agora pode detectar cores infravermelhas e ultravioletas, invisíveis ao olho humano.",
-        image: "https://placehold.co/600x400.png",
+        image: "https://i.ibb.co/ZKBmH4Y/Obra-de-arte-abstrata-representando-ondas-sonoras-coloridas.png",
         dataAiHint: "sound waves art"
     }
 ];
@@ -89,7 +89,7 @@ export function NeilHarbisson() {
                 <div className="mx-auto flex max-w-5xl flex-col items-center justify-center space-y-4 text-center mb-12">
                     <h2 className="font-headline text-3xl font-bold tracking-tighter text-accent sm:text-5xl">Neil Harbisson: "Ver com os ouvidos"</h2>
                     <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                        Conheça o primeiro ciborgue reconhecido do mundo, que usa um sensor implantado para "ouvir" as cores.
+                        Conheça o <strong className="font-semibold text-foreground">primeiro ciborgue reconhecido do mundo</strong>, que usa um sensor implantado para "ouvir" as cores.
                     </p>
                 </div>
                 
