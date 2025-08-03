@@ -18,7 +18,7 @@ export function Solutions() {
                     <CardTitle>Óculos Especiais</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://i.ibb.co/pnvXXfb/culos-modernos-com-lentes-coloridas-em-fundo-minimalista.png" alt="Óculos EnChroma" data-ai-hint="modern glasses colored lenses" className="rounded-md" width={400} height={300} />
+                    <Image src="https://placehold.co/400x300.png" alt="Óculos EnChroma" data-ai-hint="modern glasses colored lenses" className="rounded-md" width={400} height={300} />
                     <p className="mt-4 text-sm text-muted-foreground">Óculos como os da EnChroma filtram comprimentos de onda de luz para aumentar o contraste entre as cores.</p>
                 </CardContent>
             </Card>
@@ -27,7 +27,7 @@ export function Solutions() {
                     <CardTitle>Aplicativos Assistivos</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://i.ibb.co/G03VwMB/Interface-de-aplicativo-de-celular-mostrando-identificador-de-cores.png" alt="Interface de aplicativo assistivo" data-ai-hint="mobile app interface color identifier" className="rounded-md" width={400} height={300} />
+                    <Image src="https://placehold.co/400x300.png" alt="Interface de aplicativo assistivo" data-ai-hint="mobile app interface color identifier" className="rounded-md" width={400} height={300} />
                     <p className="mt-4 text-sm text-muted-foreground">Apps como o Colorblind Pal usam a câmera do celular para identificar e nomear cores em tempo real.</p>
                 </CardContent>
             </Card>
@@ -36,7 +36,7 @@ export function Solutions() {
                     <CardTitle>Acessibilidade Web</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://i.ibb.co/JqKz3d4/Exemplo-de-site-com-design-de-alto-contraste-para-acessibilidade.png" alt="Diretrizes de acessibilidade web com alto contraste" data-ai-hint="web accessibility high contrast" className="rounded-md" width={400} height={300} />
+                    <Image src="https://placehold.co/400x300.png" alt="Diretrizes de acessibilidade web com alto contraste" data-ai-hint="web accessibility high contrast" className="rounded-md" width={400} height={300} />
                      <p className="mt-4 text-sm text-muted-foreground">Designers e desenvolvedores podem usar alto contraste, padrões e rótulos para criar experiências inclusivas.</p>
                 </CardContent>
             </Card>

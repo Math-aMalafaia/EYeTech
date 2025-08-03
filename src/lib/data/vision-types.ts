@@ -6,7 +6,7 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'normal',
     name: 'Visão Tricromata',
     summary: 'A visão de cores considerada normal, utilizando três tipos de cones (vermelho, verde, azul) para perceber um amplo espectro de cores.',
-    image: 'https://i.ibb.co/6yV5W8B/golden-retriever.jpg',
+    image: 'https://placehold.co/500x300.png',
     dataAiHint: 'golden retriever',
     details: {
       title: 'Visão Tricromata (Normal)',
@@ -23,7 +23,7 @@ O cérebro combina os sinais desses três tipos de cones para interpretar e dist
         'Escolher roupas que combinam em cor sem dificuldade.',
       ],
       simulation: {
-        image: 'https://i.ibb.co/6yV5W8B/golden-retriever.jpg',
+        image: 'https://placehold.co/800x600.png',
         dataAiHint: 'golden retriever park',
         caption: 'Uma paisagem vista por um tricromata, com todas as cores vibrantes.',
         alt: 'Simulação de visão tricromata',
@@ -38,7 +38,7 @@ O cérebro combina os sinais desses três tipos de cones para interpretar e dist
     id: 'protanopia',
     name: 'Protanopia',
     summary: 'Um tipo de daltonismo onde os cones do tipo L (vermelho) são ausentes, dificultando a distinção entre vermelho e verde.',
-    image: 'https://i.ibb.co/kMVx6h9/Morangos-verdes-e-vermelhos-em-uma-cesta.png',
+    image: 'https://placehold.co/500x300.png',
     dataAiHint: 'red green strawberries',
     details: {
       title: 'Protanopia (Dicromacia Vermelho-Verde)',
@@ -52,7 +52,7 @@ As cores que contêm vermelho parecem mais escuras e menos saturadas. O mundo é
         'Certas tonalidades de roxo podem parecer simplesmente azul.',
       ],
       simulation: {
-        image: 'https://i.ibb.co/kMVx6h9/Morangos-verdes-e-vermelhos-em-uma-cesta.png',
+        image: 'https://placehold.co/800x600.png',
         dataAiHint: 'muted color landscape',
         caption: 'Simulação de paisagem para um protanope. Vermelhos e verdes perdem sua distinção.',
         alt: 'Simulação de visão com protanopia',
@@ -67,7 +67,7 @@ As cores que contêm vermelho parecem mais escuras e menos saturadas. O mundo é
     id: 'deuteranopia',
     name: 'Deuteranopia',
     summary: 'Daltonismo causado pela ausência de cones do tipo M (verde). Assim como a protanopia, causa confusão entre vermelho e verde.',
-    image: 'https://i.ibb.co/b6PjHZH/Papagaios-verdes-e-vermelhos.png',
+    image: 'https://placehold.co/500x300.png',
     dataAiHint: 'red green parrots',
     details: {
       title: 'Deuteranopia (Dicromacia Vermelho-Verde)',
@@ -81,7 +81,7 @@ Assim como na protanopia, isso leva à dificuldade em diferenciar o vermelho do 
         'Dificuldade em ler gráficos ou mapas que usam vermelho e verde para codificar informações.',
       ],
       simulation: {
-        image: 'https://i.ibb.co/b6PjHZH/Papagaios-verdes-e-vermelhos.png',
+        image: 'https://placehold.co/800x600.png',
         dataAiHint: 'yellowish landscape',
         caption: 'Simulação para um deuteranope. A percepção de verdes é fraca, levando a tons amarelados/acastanhados.',
         alt: 'Simulação de visão com deuteranopia',
@@ -96,7 +96,7 @@ Assim como na protanopia, isso leva à dificuldade em diferenciar o vermelho do 
     id: 'tritanopia',
     name: 'Tritanopia',
     summary: 'Um tipo raro de daltonismo onde os cones do tipo S (azul) são ausentes, resultando em confusão entre azul e verde, e amarelo e violeta.',
-    image: 'https://i.ibb.co/z5pB4L8/Ceu-amarelo-e-campo-de-lavanda.png',
+    image: 'https://placehold.co/500x300.png',
     dataAiHint: 'yellow sky lavender',
     details: {
       title: 'Tritanopia (Dicromacia Azul-Amarelo)',
@@ -110,7 +110,7 @@ Isso leva à dificuldade em distinguir entre azul e verde, bem como entre amarel
         'Logotipos famosos, como o do Facebook (azul), podem ser percebidos como uma cor diferente, talvez cinza ou verde.',
       ],
       simulation: {
-        image: 'https://i.ibb.co/z5pB4L8/Ceu-amarelo-e-campo-de-lavanda.png',
+        image: 'https://placehold.co/800x600.png',
         dataAiHint: 'reddish green landscape',
         caption: 'Simulação para um tritanope. Azuis e amarelos são difíceis de distinguir, criando uma paleta rosa e verde.',
         alt: 'Simulação de visão com tritanopia',

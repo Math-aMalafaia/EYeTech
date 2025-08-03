@@ -32,7 +32,7 @@ export function HowItWorks() {
                     <CardTitle>A Retina e os Cones</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <img src="https://i.ibb.co/TSkV6C0/Vis-o-do-Olho-Humano-e-Cones.png" alt="Diagrama da Retina com cones e bastonetes" data-ai-hint="retina diagram eye" className="rounded-md w-full" />
+                    <img src="https://placehold.co/400x300.png" alt="Diagrama da Retina com cones e bastonetes" data-ai-hint="retina diagram eye" className="rounded-md w-full" />
                     <p className="mt-4 text-sm text-muted-foreground">Nossos olhos possuem três tipos de cones: S (azul), M (verde) e L (vermelho). O cérebro interpreta as cores com base na intensidade do sinal vindo de cada um deles. Uma falha em qualquer um desses cones causa o daltonismo.</p>
                 </CardContent>
             </Card>
@@ -64,7 +64,7 @@ export function HowItWorks() {
                     <CardTitle>O Fator Genético</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-col md:flex-row items-center gap-6">
-                    <img src="https://i.ibb.co/NWYLLgS/Ilustra-o-estilizada-do-cromossomo-X-com-cores-vibrantes.png" alt="Cromossomo X" data-ai-hint="dna chromosome illustration" className="rounded-md w-full md:w-1/3" />
+                    <img src="https://placehold.co/400x300.png" alt="Cromossomo X" data-ai-hint="dna chromosome illustration" className="rounded-md w-full md:w-1/3" />
                      <p className="text-sm text-muted-foreground">A maioria dos casos de daltonismo (tipos vermelho-verde) é genética e ligada ao cromossomo X. Como os homens (XY) têm apenas um cromossomo X, um único gene recessivo é suficiente para causar a condição. As mulheres (XX) precisariam herdar o gene de ambos os pais, tornando a condição muito mais rara nelas. Cerca de 8% dos homens e 0.5% das mulheres têm alguma forma de daltonismo.</p>
                 </CardContent>
             </Card>

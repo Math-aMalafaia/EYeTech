@@ -11,35 +11,35 @@ const timelineEvents = [
         year: "1984",
         title: "Nascimento",
         description: "Nasceu com acromatopsia, uma condição que o faz ver o mundo em tons de cinza.",
-        image: "https://i.ibb.co/3s8G1gq/Foto-de-beb-em-preto-e-branco-com-um-olhar-sonhador.png",
+        image: "https://placehold.co/600x400.png",
         dataAiHint: "grayscale baby photo"
     },
     {
         year: "2004",
         title: "O Eyeborg",
         description: "Desenvolveu o 'Eyeborg', um dispositivo que converte cores em frequências sonoras audíveis, permitindo-lhe 'ouvir' as cores.",
-        image: "https://i.ibb.co/9G8W514/Prot-tipo-de-dispositivo-cibern-tico-antigo-em-uma-mesa-de-trabalho.png",
+        image: "https://placehold.co/600x400.png",
         dataAiHint: "early cyborg prototype"
     },
     {
         year: "2010",
         title: "Fundação Cyborg",
         description: "Co-fundou a Cyborg Foundation, uma organização que ajuda humanos a se tornarem ciborgues e defende os direitos dos ciborgues.",
-        image: "https://i.ibb.co/F8tW02C/Logo-minimalista-com-um-olho-cibern-tico.png",
+        image: "https://placehold.co/600x400.png",
         dataAiHint: "cyborg foundation logo"
     },
     {
         year: "2012",
         title: "Reconhecimento Oficial",
         description: "O governo do Reino Unido o reconheceu oficialmente como um ciborgue, permitindo que ele aparecesse em sua foto de passaporte com o Eyeborg.",
-        image: "https://i.ibb.co/YyYGFsS/Foto-de-passaporte-estilizada-com-um-homem-usando-um-dispositivo-na-cabe-a.png",
+        image: "https://placehold.co/600x400.png",
         dataAiHint: "passport photo eyeborg"
     },
     {
         year: "Hoje",
         title: "Arte Sonora e Percepção Estendida",
         description: "Cria 'retratos sonoros' e 'concertos de cores', e seu dispositivo agora pode detectar cores infravermelhas e ultravioletas, invisíveis ao olho humano.",
-        image: "https://i.ibb.co/k5J0g06/Visualiza-o-abstrata-de-ondas-sonoras-coloridas.png",
+        image: "https://placehold.co/600x400.png",
         dataAiHint: "sound waves art"
     }
 ];
