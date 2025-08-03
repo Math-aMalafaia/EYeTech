@@ -82,7 +82,7 @@ export function ConeSimulator() {
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [activePreset, setActivePreset] = useState<VisionPreset>('normal');
-  const [uploadedImage, setUploadedImage] = useState<string | null>('https://i.ibb.co/VvzJ0Z4/lion.jpg');
+  const [uploadedImage, setUploadedImage] = useState<string | null>('https://i.ibb.co/jZGvJVf/teste.jpg');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -245,7 +245,7 @@ export function ConeSimulator() {
                 <CardTitle>Original</CardTitle>
               </CardHeader>
               <CardContent>
-                <Image src={uploadedImage} alt="Imagem original enviada pelo usuário" width={800} height={600} className="rounded-md object-contain aspect-video" data-ai-hint="colorful lion" />
+                <Image src={uploadedImage} alt="Imagem original enviada pelo usuário" width={800} height={600} className="rounded-md object-contain aspect-video" data-ai-hint="colorful vegetables" />
               </CardContent>
             </Card>
             <Card>
@@ -317,3 +317,5 @@ export function ConeSimulator() {
     </section>
   );
 }
+
+    
