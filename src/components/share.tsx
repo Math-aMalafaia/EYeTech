@@ -2,8 +2,8 @@
 "use client";
 
 import { Button } from "./ui/button";
-import { Share2, TestTube, Sparkles, Loader2, ArrowLeft, ArrowRight } from 'lucide-react';
-import { useState } from "react";
+import { Share2, TestTube, Sparkles, Loader2 } from 'lucide-react';
+import { useState, useEffect } from "react";
 import { generateQuizQuestions } from "@/ai/flows/quiz-flow";
 import type { QuizQuestion } from "@/ai/flows/quiz-flow";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
@@ -26,6 +26,13 @@ function QuizCard({ question, onAnswer }: { question: QuizQuestion; onAnswer: (c
         setIsCorrect(correct);
         onAnswer(correct);
     };
+    
+    // Reset state when question changes
+    useEffect(() => {
+        setSelectedAnswer(null);
+        setIsCorrect(null);
+    }, [question]);
+
 
     return (
         <Card className="border-0 shadow-none">
@@ -70,20 +77,44 @@ export function Share() {
     const [loading, setLoading] = useState(false);
     const [isQuizDialogOpen, setIsQuizDialogOpen] = useState(false);
     const [isIshiharaDialogOpen, setIsIshiharaDialogOpen] = useState(false);
-    const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+    const [carouselApi, setCarouselApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
+
+    useEffect(() => {
+        if (!carouselApi) {
+            return;
+        }
+
+        setCurrentSlide(carouselApi.selectedScrollSnap());
+
+        const handleSelect = () => {
+            setCurrentSlide(carouselApi.selectedScrollSnap());
+        };
+
+        carouselApi.on("select", handleSelect);
+
+        return () => {
+            carouselApi.off("select", handleSelect);
+        };
+    }, [carouselApi]);
+
 
     const handleGenerateQuiz = async () => {
         setLoading(true);
         setIsQuizDialogOpen(true);
-        setCurrentBatch([]);
+        if (currentBatch.length > 0) {
+            setCurrentBatch([]);
+        }
+
         try {
             const existingQuestionTitles = allQuestions.map(q => q.question).slice(-QUIZ_HISTORY_SIZE);
             const newQuestions = await generateQuizQuestions({ count: QUIZ_BATCH_SIZE, existingQuestions: existingQuestionTitles });
+            
             setAllQuestions(prev => [...prev, ...newQuestions]);
             setCurrentBatch(newQuestions);
+            carouselApi?.scrollTo(0, true);
             setCurrentSlide(0);
-            carouselApi?.scrollTo(0);
+
         } catch (error) {
             console.error("Failed to generate quiz questions:", error);
             // TODO: Show an error toast
@@ -93,6 +124,13 @@ export function Share() {
         }
     };
     
+    const handleTestComplete = () => {
+      // Small delay to allow the user to see the result before closing
+      setTimeout(() => {
+        setIsIshiharaDialogOpen(false);
+      }, 3000);
+    };
+
     return (
         <section id="compartilhe" className="w-full py-12 md:py-24 lg:py-32">
             <div className="container px-4 md:px-6">
@@ -125,6 +163,7 @@ export function Share() {
                                         <Loader2 className="h-12 w-12 animate-spin text-accent" />
                                     </div>
                                 ) : (
+                                   currentBatch.length > 0 && (
                                     <Carousel setApi={setCarouselApi} className="w-full">
                                         <CarouselContent>
                                             {currentBatch.map((question, index) => (
@@ -137,12 +176,13 @@ export function Share() {
                                         </CarouselContent>
                                         <div className="flex justify-center items-center gap-4 mt-4">
                                             <CarouselPrevious />
-                                            <p className="text-sm text-muted-foreground">
+                                            <p className="text-sm text-muted-foreground w-28 text-center">
                                                 Questão {currentSlide + 1} de {currentBatch.length}
                                             </p>
                                             <CarouselNext />
                                         </div>
                                     </Carousel>
+                                   )
                                 )}
                             </DialogContent>
                         </Dialog>
@@ -160,7 +200,7 @@ export function Share() {
                                         Este teste <strong className="font-semibold">não substitui</strong> um diagnóstico profissional.
                                     </DialogDescription>
                                 </DialogHeader>
-                                <IshiharaTest onTestComplete={() => setIsIshiharaDialogOpen(false)} />
+                                <IshiharaTest onTestComplete={handleTestComplete} />
                             </DialogContent>
                         </Dialog>
                     </div>

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ishiharaPlates } from '@/lib/data/ishihara-plates';
 import { IshiharaResult } from './ishihara-result';
-import type { Answer, Diagnosis, VisionDeficiency } from '@/lib/types/ishihara';
+import type { Answer, Diagnosis } from '@/lib/types/ishihara';
 import { Progress } from './ui/progress';
 import { ArrowRight } from 'lucide-react';
 
@@ -24,7 +24,7 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
     const handleNext = () => {
         const userAnswer = inputValue.trim().toLowerCase() || 'nada';
         
-        const plateResponse = currentPlate.responses[userAnswer];
+        const plateResponse = currentPlate.responses[userAnswer] || currentPlate.responses['nada'];
         const isCorrect = plateResponse === 'normal';
 
         const newAnswer: Answer = {
@@ -51,7 +51,7 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
 
         let result: Diagnosis;
 
-        if (errorCount <= 2) {
+        if (errorCount <= 1) { // Allow for one mistake
             result = {
                 type: 'Visão Normal',
                 description: 'Suas respostas indicam uma visão de cores normal. Você acertou a grande maioria das placas.'
@@ -59,6 +59,7 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
         } else {
             const protanErrors = errors.filter(e => e.deficiency === 'protanopia').length;
             const deutanErrors = errors.filter(e => e.deficiency === 'deuteranopia').length;
+            const redGreenErrors = errors.filter(e => e.deficiency === 'red-green').length;
 
             if (protanErrors > deutanErrors) {
                  result = {
@@ -70,10 +71,10 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
                     type: 'Possível Deuteranopia',
                     description: 'Suas respostas sugerem uma dificuldade em perceber a cor verde. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
                 };
-            } else if (errorCount > 2) {
+            } else if (redGreenErrors > 2) {
                  result = {
-                    type: 'Possível Deficiência de Cor',
-                    description: 'Suas respostas sugerem alguma dificuldade na percepção de cores. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
+                    type: 'Possível Deficiência Vermelho-Verde',
+                    description: 'Suas respostas sugerem alguma dificuldade na percepção das cores vermelho e verde. Recomenda-se consultar um oftalmologista para um diagnóstico preciso.'
                 };
             }
             else {
@@ -126,9 +127,13 @@ export function IshiharaTest({ onTestComplete }: { onTestComplete: () => void })
                    {isLastPlate ? 'Ver Resultado' : 'Próxima'} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
             </div>
-             <Button variant="link" size="sm" onClick={() => setInputValue('nada')}>
+             <Button variant="link" size="sm" onClick={() => {
+                setInputValue('nada');
+                handleNext();
+             }}>
                 Não vejo nada
             </Button>
         </div>
     );
 }
+
