@@ -9,7 +9,7 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'normal',
     name: 'Visão Tricromata',
     summary: 'A visão de cores considerada normal, utilizando três tipos de cones (vermelho, verde, azul) para perceber um amplo espectro de cores.',
-    image: 'https://i.ibb.co/6yV5W8B/golden-retriever.jpg',
+    image: 'https://i.ibb.co/3yfBvP56/Vis-o-Tricromata.jpg',
     dataAiHint: 'golden retriever',
     details: {
       title: 'Visão Tricromata (Visão Normal)',
