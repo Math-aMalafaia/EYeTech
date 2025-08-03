@@ -151,28 +151,34 @@ export function Share() {
             url: window.location.href,
         };
 
-        if (navigator.share) {
-            try {
-                await navigator.share(shareData);
-            } catch (error) {
-                console.error('Erro ao compartilhar:', error);
-            }
-        } else {
-            // Fallback para copiar para a área de transferência
+        const fallbackCopy = async () => {
             try {
                 await navigator.clipboard.writeText(shareData.url);
                 toast({
                     title: 'Link copiado!',
                     description: 'O link da simulação foi copiado para a sua área de transferência.',
                 });
-            } catch (error) {
-                console.error('Erro ao copiar o link:', error);
+            } catch (copyError) {
+                console.error('Erro ao copiar o link:', copyError);
                  toast({
                     title: 'Erro ao copiar',
                     description: 'Não foi possível copiar o link. Por favor, copie a URL manualmente.',
                     variant: 'destructive',
                 });
             }
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (error) {
+                console.error('Erro ao compartilhar, usando fallback:', error);
+                // If sharing fails (e.g., permission denied or user cancellation), use the fallback.
+                await fallbackCopy();
+            }
+        } else {
+            // If the share API is not available, use the fallback.
+            await fallbackCopy();
         }
     };
 
