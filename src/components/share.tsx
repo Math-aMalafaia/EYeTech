@@ -35,7 +35,7 @@ function QuizCard({ question, onAnswer }: { question: QuizQuestion; onAnswer: (c
 
 
     return (
-        <Card className="border-0 shadow-none">
+        <Card>
             <CardHeader>
                 <CardTitle className="whitespace-normal text-balance">{question.question}</CardTitle>
             </CardHeader>
