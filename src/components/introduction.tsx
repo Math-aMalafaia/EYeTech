@@ -53,7 +53,7 @@ export function Introduction() {
                     </div>
                      {selectedVisionType && (
                         <DialogContent className="max-w-4xl h-[90vh] flex flex-col">
-                           <VisionTypeDetails details={selectedVisionType.details} />
+                           <VisionTypeDetails details={selectedVisionType.details} visionTypeId={selectedVisionType.id} />
                         </DialogContent>
                     )}
                 </Dialog>

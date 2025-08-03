@@ -1,11 +1,29 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { VisionTypeDetails as VisionTypeDetailsProps } from "@/lib/types/vision-types";
+import type { VisionTypeDetails as VisionTypeDetailsProps, VisionTypeData } from "@/lib/types/vision-types";
 import Image from 'next/image';
 import { ScrollArea } from "./ui/scroll-area";
 import { DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
+import { getDynamicFilter } from "./cone-simulator"; // Import the filter function
 
-export function VisionTypeDetails({ details }: { details: VisionTypeDetailsProps }) {
+export function VisionTypeDetails({ details, visionTypeId }: { details: VisionTypeDetailsProps, visionTypeId: VisionTypeData['id'] }) {
+
+    const getConeLevelsForPreset = (preset: VisionTypeData['id']) => {
+        switch (preset) {
+            case 'protanopia':
+                return { l: 0, m: 100, s: 100 };
+            case 'deuteranopia':
+                return { l: 100, m: 0, s: 100 };
+            case 'tritanopia':
+                return { l: 100, m: 100, s: 0 };
+            case 'normal':
+            default:
+                return { l: 100, m: 100, s: 100 };
+        }
+    };
+
+    const filterStyle = getDynamicFilter(getConeLevelsForPreset(visionTypeId));
+
     return (
         <div className="flex flex-col h-full">
             <DialogHeader>
@@ -36,6 +54,7 @@ export function VisionTypeDetails({ details }: { details: VisionTypeDetailsProps
                             width={800}
                             height={600}
                             className="rounded-md object-cover aspect-video mx-auto"
+                            style={filterStyle} // Apply the filter style here
                         />
                         <p className="text-center mt-2 text-sm text-muted-foreground">{details.simulation.caption}</p>
                     </TabsContent>

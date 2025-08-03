@@ -1,6 +1,9 @@
 
 import type { VisionTypeData } from '@/lib/types/vision-types';
 
+const defaultSimulationImage = "https://images.unsplash.com/photo-1464820453369-31d2c0b651af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xvcmZ1bHxlbnwwfHx8fDE3NTQyMjY1ODd8MA&ixlib=rb-4.1.0&q=80&w=1080";
+const defaultDataAiHint = "colorful landscape";
+
 export const visionTypesData: VisionTypeData[] = [
   {
     id: 'normal',
@@ -23,8 +26,8 @@ O cérebro combina os sinais desses três tipos de cones para interpretar e dist
         'Escolher roupas que combinam em cor sem dificuldade.',
       ],
       simulation: {
-        image: 'https://placehold.co/800x600.png',
-        dataAiHint: 'golden retriever park',
+        image: defaultSimulationImage,
+        dataAiHint: defaultDataAiHint,
         caption: 'Uma paisagem vista por um tricromata, com todas as cores vibrantes.',
         alt: 'Simulação de visão tricromata',
       },
@@ -52,8 +55,8 @@ As cores que contêm vermelho parecem mais escuras e menos saturadas. O mundo é
         'Certas tonalidades de roxo podem parecer simplesmente azul.',
       ],
       simulation: {
-        image: 'https://placehold.co/800x600.png',
-        dataAiHint: 'muted color landscape',
+        image: defaultSimulationImage,
+        dataAiHint: defaultDataAiHint,
         caption: 'Simulação de paisagem para um protanope. Vermelhos e verdes perdem sua distinção.',
         alt: 'Simulação de visão com protanopia',
       },
@@ -81,8 +84,8 @@ Assim como na protanopia, isso leva à dificuldade em diferenciar o vermelho do 
         'Dificuldade em ler gráficos ou mapas que usam vermelho e verde para codificar informações.',
       ],
       simulation: {
-        image: 'https://placehold.co/800x600.png',
-        dataAiHint: 'yellowish landscape',
+        image: defaultSimulationImage,
+        dataAiHint: defaultDataAiHint,
         caption: 'Simulação para um deuteranope. A percepção de verdes é fraca, levando a tons amarelados/acastanhados.',
         alt: 'Simulação de visão com deuteranopia',
       },
@@ -110,8 +113,8 @@ Isso leva à dificuldade em distinguir entre azul e verde, bem como entre amarel
         'Logotipos famosos, como o do Facebook (azul), podem ser percebidos como uma cor diferente, talvez cinza ou verde.',
       ],
       simulation: {
-        image: 'https://placehold.co/800x600.png',
-        dataAiHint: 'reddish green landscape',
+        image: defaultSimulationImage,
+        dataAiHint: defaultDataAiHint,
         caption: 'Simulação para um tritanope. Azuis e amarelos são difíceis de distinguir, criando uma paleta rosa e verde.',
         alt: 'Simulação de visão com tritanopia',
       },

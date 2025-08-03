@@ -54,13 +54,14 @@ const getDynamicVisionType = (levels: { l: number, m: number, s: number }): stri
     else if (s === 50) deficiencies.push('Tritanomalia (azul fraco)');
 
     if (deficiencies.length === 0) {
-        return 'Combinação personalizada';
+        if (l < 100 || m < 100 || s < 100) return 'Combinação personalizada';
+        return 'Visão Normal (Tricromacia)';
     }
 
     return deficiencies.join(' + ');
 };
 
-const getDynamicFilter = (levels: { l: number, m: number, s: number }): React.CSSProperties => {
+export const getDynamicFilter = (levels: { l: number, m: number, s: number }): React.CSSProperties => {
     const l = levels.l / 100;
     const m = levels.m / 100;
     const s = levels.s / 100;
