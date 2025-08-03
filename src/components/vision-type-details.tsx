@@ -4,7 +4,7 @@ import type { VisionTypeDetails as VisionTypeDetailsProps, VisionTypeData } from
 import Image from 'next/image';
 import { ScrollArea } from "./ui/scroll-area";
 import { DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
-import { getDynamicFilter } from "./cone-simulator"; // Import the filter function
+import { getDynamicFilter } from "./cone-simulator";
 
 export function VisionTypeDetails({ details, visionTypeId }: { details: VisionTypeDetailsProps, visionTypeId: VisionTypeData['id'] }) {
 
@@ -24,6 +24,11 @@ export function VisionTypeDetails({ details, visionTypeId }: { details: VisionTy
 
     const filterStyle = getDynamicFilter(getConeLevelsForPreset(visionTypeId));
 
+    // Helper to render HTML content safely
+    const createMarkup = (htmlContent: string) => {
+        return { __html: htmlContent };
+    };
+
     return (
         <div className="flex flex-col h-full">
             <DialogHeader>
@@ -39,12 +44,10 @@ export function VisionTypeDetails({ details, visionTypeId }: { details: VisionTy
                 </TabsList>
                 <ScrollArea className="flex-grow mt-4 pr-4">
                     <TabsContent value="what-is">
-                        <p className="text-muted-foreground whitespace-pre-wrap">{details.whatIs}</p>
+                        <div className="text-muted-foreground prose prose-sm" dangerouslySetInnerHTML={createMarkup(details.whatIs)} />
                     </TabsContent>
                     <TabsContent value="in-practice">
-                        <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-                            {details.inPractice.map((item, index) => <li key={index}>{item}</li>)}
-                        </ul>
+                         <div className="text-muted-foreground prose prose-sm" dangerouslySetInnerHTML={createMarkup(details.inPractice)} />
                     </TabsContent>
                     <TabsContent value="simulation">
                          <Image
@@ -54,14 +57,12 @@ export function VisionTypeDetails({ details, visionTypeId }: { details: VisionTy
                             width={500}
                             height={375}
                             className="rounded-md object-cover aspect-video mx-auto"
-                            style={filterStyle} // Apply the filter style here
+                            style={filterStyle}
                         />
                         <p className="text-center mt-2 text-sm text-muted-foreground">{details.simulation.caption}</p>
                     </TabsContent>
                     <TabsContent value="curiosities">
-                         <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
-                            {details.curiosities.map((item, index) => <li key={index}>{item}</li>)}
-                        </ul>
+                         <div className="text-muted-foreground prose prose-sm" dangerouslySetInnerHTML={createMarkup(details.curiosities)} />
                     </TabsContent>
                 </ScrollArea>
             </Tabs>
