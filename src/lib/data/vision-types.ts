@@ -87,8 +87,8 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'deuteranopia',
     name: 'Deuteranopia',
     summary: 'Daltonismo causado pela ausência de cones do tipo M (verde). Assim como a protanopia, causa confusão entre vermelho e verde.',
-    image: 'https://i.ibb.co/b6PjHZH/Papagaios-verdes-e-vermelhos.png',
-    dataAiHint: 'red green parrots',
+    image: 'https://i.ibb.co/nNxwZ0K/Deuteranopia.jpg',
+    dataAiHint: 'deuteranopia landscape',
     details: {
       title: 'Deuteranopia (Ausência do Verde)',
       whatIs: `
