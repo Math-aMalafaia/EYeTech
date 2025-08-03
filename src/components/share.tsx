@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "./ui/button";
-import { Share2, TestTube, Sparkles, Loader2 } from 'lucide-react';
+import { Share2, TestTube, Sparkles, Loader2, Link, QrCode } from 'lucide-react';
 import { useState, useEffect } from "react";
 import { generateQuizQuestions } from "@/ai/flows/quiz-flow";
 import type { QuizQuestion } from "@/ai/flows/quiz-flow";
@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, Dialog
 import { IshiharaTest } from "./ishihara-test";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "./ui/carousel";
 import { useToast } from "@/hooks/use-toast";
+import { QRCodeGenerator } from "./qr-code-generator";
 
 const QUIZ_BATCH_SIZE = 10;
 const QUIZ_HISTORY_SIZE = 50;
@@ -78,24 +79,30 @@ export function Share() {
     const [loading, setLoading] = useState(false);
     const [isQuizDialogOpen, setIsQuizDialogOpen] = useState(false);
     const [isIshiharaDialogOpen, setIsIshiharaDialogOpen] = useState(false);
+    const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
+    const [pageUrl, setPageUrl] = useState('');
     const [carouselApi, setCarouselApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
     const { toast } = useToast();
+    
+    useEffect(() => {
+        // Ensure this runs only on the client
+        setPageUrl(window.location.href);
+    }, []);
 
     useEffect(() => {
         if (!carouselApi) {
             return;
         }
 
-        setCurrentSlide(carouselApi.selectedScrollSnap());
-
         const handleSelect = () => {
-            if (carouselApi) {
+             if(carouselApi){
                 setCurrentSlide(carouselApi.selectedScrollSnap());
-            }
+             }
         };
 
         carouselApi.on("select", handleSelect);
+        handleSelect();
 
         return () => {
             if (carouselApi) {
@@ -108,7 +115,6 @@ export function Share() {
     const handleGenerateQuiz = async () => {
         setLoading(true);
         setIsQuizDialogOpen(true);
-        // We don't reset the batch here to avoid flicker. It will be reset after fetching.
 
         try {
             const existingQuestionTitles = allQuestions.map(q => q.question).slice(-QUIZ_HISTORY_SIZE);
@@ -117,10 +123,8 @@ export function Share() {
             setAllQuestions(prev => [...prev, ...newQuestions]);
             setCurrentBatch(newQuestions);
             
-            // Wait a tick for the new questions to render before resetting the carousel
             setTimeout(() => {
                 carouselApi?.scrollTo(0, true);
-                setCurrentSlide(0);
             }, 0);
 
 
@@ -138,47 +142,25 @@ export function Share() {
     };
     
     const handleTestComplete = () => {
-      // Small delay to allow the user to see the result before closing
       setTimeout(() => {
         setIsIshiharaDialogOpen(false);
       }, 5000);
     };
 
-    const handleShare = async () => {
-        const shareData = {
-            title: 'EyeTech - Simulador de Daltonismo',
-            text: 'Veja o mundo com outros olhos! Testei minha percepção de cores neste incrível simulador.',
-            url: window.location.href,
-        };
-
-        const fallbackCopy = async () => {
-            try {
-                await navigator.clipboard.writeText(shareData.url);
+    const handleCopyLink = async () => {
+        try {
+            await navigator.clipboard.writeText(pageUrl);
+            toast({
+                title: 'Link copiado!',
+                description: 'O link da simulação foi copiado para a sua área de transferência.',
+            });
+        } catch (copyError) {
+            console.error('Erro ao copiar o link:', copyError);
                 toast({
-                    title: 'Link copiado!',
-                    description: 'O link da simulação foi copiado para a sua área de transferência.',
-                });
-            } catch (copyError) {
-                console.error('Erro ao copiar o link:', copyError);
-                 toast({
-                    title: 'Erro ao copiar',
-                    description: 'Não foi possível copiar o link. Por favor, copie a URL manualmente.',
-                    variant: 'destructive',
-                });
-            }
-        };
-
-        if (navigator.share) {
-            try {
-                await navigator.share(shareData);
-            } catch (error) {
-                console.error('Erro ao compartilhar, usando fallback:', error);
-                // If sharing fails (e.g., permission denied or user cancellation), use the fallback.
-                await fallbackCopy();
-            }
-        } else {
-            // If the share API is not available, use the fallback.
-            await fallbackCopy();
+                title: 'Erro ao copiar',
+                description: 'Não foi possível copiar o link. Por favor, copie a URL manualmente.',
+                variant: 'destructive',
+            });
         }
     };
 
@@ -191,10 +173,29 @@ export function Share() {
                         A <strong className="font-semibold text-foreground">conscientização</strong> é o primeiro passo para um mundo mais inclusivo.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 mt-6">
-                        <Button size="lg" variant="outline" onClick={handleShare}>
-                            <Share2 className="mr-2 h-5 w-5" />
-                            Compartilhar Simulação
-                        </Button>
+                         <Dialog open={isShareDialogOpen} onOpenChange={setIsShareDialogOpen}>
+                            <DialogTrigger asChild>
+                                <Button size="lg" variant="outline">
+                                    <Share2 className="mr-2 h-5 w-5" />
+                                    Compartilhar Simulação
+                                </Button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-sm">
+                                <DialogHeader>
+                                    <DialogTitle>Compartilhe esta Experiência</DialogTitle>
+                                    <DialogDescription>
+                                        Copie o link ou escaneie o QR code para que outros possam explorar a percepção de cores.
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <div className="flex flex-col items-center gap-4 py-4">
+                                    {pageUrl && <QRCodeGenerator url={pageUrl} />}
+                                    <Button onClick={handleCopyLink} className="w-full">
+                                        <Link className="mr-2 h-4 w-4" />
+                                        Copiar Link
+                                    </Button>
+                                </div>
+                            </DialogContent>
+                        </Dialog>
                         <Dialog open={isQuizDialogOpen} onOpenChange={setIsQuizDialogOpen}>
                             <DialogTrigger asChild>
                                 <Button size="lg" variant="default" onClick={handleGenerateQuiz}>
