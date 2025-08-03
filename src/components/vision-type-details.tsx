@@ -51,8 +51,8 @@ export function VisionTypeDetails({ details, visionTypeId }: { details: VisionTy
                             src={details.simulation.image}
                             alt={details.simulation.alt}
                             data-ai-hint={details.simulation.dataAiHint}
-                            width={800}
-                            height={600}
+                            width={600}
+                            height={450}
                             className="rounded-md object-cover aspect-video mx-auto"
                             style={filterStyle} // Apply the filter style here
                         />
