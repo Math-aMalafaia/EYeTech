@@ -33,7 +33,7 @@ export function AppHeader() {
           ))}
         </ul>
       ),
-      duration: 500, 
+      duration: 1500, 
     });
   };
 
