@@ -82,7 +82,7 @@ export function ConeSimulator() {
   const [showTutorial, setShowTutorial] = useState(false);
   const [tutorialStep, setTutorialStep] = useState(0);
   const [activePreset, setActivePreset] = useState<VisionPreset>('normal');
-  const [uploadedImage, setUploadedImage] = useState<string | null>('https://i.ibb.co/jZGvJVfM/teste.jpg');
+  const [uploadedImage, setUploadedImage] = useState<string | null>('https://i.ibb.co/hRHm9nh/Cabe-a-de-le-o-pop-art-vibrante.png');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
