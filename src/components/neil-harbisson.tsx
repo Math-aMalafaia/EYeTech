@@ -32,8 +32,8 @@ const timelineEvents = [
         year: "2012",
         title: "Reconhecimento Oficial",
         description: "O governo do Reino Unido o reconheceu oficialmente como um ciborgue, permitindo que ele aparecesse em sua foto de passaporte com o Eyeborg.",
-        image: "https://i.ibb.co/k5p8q5M/Foto-de-passaporte-de-Neil-Harbisson-com-o-Eyeborg-vis-vel.png",
-        dataAiHint: "passport photo eyeborg"
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkLjfnf1MIkJxhIGZQi3Ize4GZKbGK7iZRYg&s",
+        dataAiHint: "neil harbisson official"
     },
     {
         year: "Hoje",
