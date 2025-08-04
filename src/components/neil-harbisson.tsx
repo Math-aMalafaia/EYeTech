@@ -65,7 +65,7 @@ export function NeilHarbisson() {
         stopAutoPlay(); 
         intervalRef.current = setInterval(() => {
             goToNext();
-        }, 1000);
+        }, 5000); // Aumentei o intervalo para 5 segundos
     };
 
     const stopAutoPlay = () => {
@@ -119,11 +119,11 @@ export function NeilHarbisson() {
                             </div>
                         ))}
                     </div>
-                     <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between -left-12 -right-12">
-                        <Button variant="outline" size="icon" onClick={goToPrevious} className="absolute -left-4">
+                     <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between px-2">
+                        <Button variant="outline" size="icon" onClick={goToPrevious}>
                             <ArrowLeft className="h-4 w-4" />
                         </Button>
-                        <Button variant="outline" size="icon" onClick={goToNext} className="absolute -right-4">
+                        <Button variant="outline" size="icon" onClick={goToNext}>
                             <ArrowRight className="h-4 w-4" />
                         </Button>
                     </div>
