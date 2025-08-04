@@ -56,7 +56,7 @@ export function VisionTypeDetails({ details, visionTypeId }: { details: VisionTy
                             data-ai-hint={details.simulation.dataAiHint}
                             width={500}
                             height={375}
-                            className="rounded-md object-cover aspect-video mx-auto"
+                            className="rounded-md object-cover aspect-video mx-auto w-full h-auto"
                             style={filterStyle}
                         />
                         <p className="text-center mt-2 text-sm text-muted-foreground">{details.simulation.caption}</p>
