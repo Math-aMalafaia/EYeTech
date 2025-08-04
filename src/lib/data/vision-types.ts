@@ -51,7 +51,7 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'protanopia',
     name: 'Protanopia',
     summary: 'Um tipo de daltonismo onde os cones do tipo L (vermelho) são ausentes, dificultando a distinção entre vermelho e verde.',
-    image: 'https://i.ibb.co/YBDWxRp0/Protanopia.jpg',
+    image: 'https://i.ibb.co/YBDWxRp/Protanopia.jpg',
     dataAiHint: 'protanopia landscape',
     details: {
       title: 'Protanopia (Ausência do Vermelho)',
@@ -87,7 +87,7 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'deuteranopia',
     name: 'Deuteranopia',
     summary: 'Daltonismo causado pela ausência de cones do tipo M (verde). Assim como a protanopia, causa confusão entre vermelho e verde.',
-    image: 'https://i.ibb.co/nNxwZ0K3/Deuteranopia.jpg',
+    image: 'https://i.ibb.co/nNxwZ0K/Deuteranopia.jpg',
     dataAiHint: 'deuteranopia landscape',
     details: {
       title: 'Deuteranopia (Ausência do Verde)',
@@ -123,7 +123,7 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'tritanopia',
     name: 'Tritanopia',
     summary: 'Um tipo raro de daltonismo onde os cones do tipo S (azul) são ausentes, resultando em confusão entre azul e verde, e amarelo e violeta.',
-    image: 'https://i.ibb.co/z5pB4L8/Ceu-amarelo-e-campo-de-lavanda.png',
+    image: 'https://i.ibb.co/fzJcBwbm/Tritanopia.jpg',
     dataAiHint: 'yellow sky lavender',
     details: {
       title: 'Tritanopia (Ausência do Azul)',
@@ -150,7 +150,7 @@ export const visionTypesData: VisionTypeData[] = [
         <ul>
           <li>Diferente das outras formas, a tritanopia <strong>não é ligada ao sexo</strong>, afetando homens e mulheres igualmente, pois o gene responsável está no cromossomo 7.</li>
           <li>A condição é extremamente rara, afetando cerca de 1 em cada 10.000 pessoas.</li>
-          <li>A tritanopia também pode ser <strong>adquirida</strong> ao longo da vida devido ao envelhecimento, glaucoma, descolamento de retina ou até mesmo exposição crônica a solventes orgânicos.</li>
+          <li>A tritanopia também pode ser <strong>adquirida</strong> ao longo da vida due ao envelhecimento, glaucoma, descolamento de retina ou até mesmo exposição crônica a solventes orgânicos.</li>
         </ul>
       `,
     },
