@@ -39,8 +39,8 @@ const timelineEvents = [
         year: "Hoje",
         title: "Arte Sonora e Percepção Estendida",
         description: "Cria 'retratos sonoros' e 'concertos de cores', e seu dispositivo agora pode detectar cores infravermelhas e ultravioletas, invisíveis ao olho humano.",
-        image: "https://i.ibb.co/ZKBmH4Y/Obra-de-arte-abstrata-representando-ondas-sonoras-coloridas.png",
-        dataAiHint: "sound waves art"
+        image: "https://i.ibb.co/LzKKkG12/download.jpg",
+        dataAiHint: "retina photoreceptors"
     }
 ];
 
