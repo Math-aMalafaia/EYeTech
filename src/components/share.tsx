@@ -4,8 +4,8 @@
 import { Button } from "./ui/button";
 import { Share2, TestTube, Sparkles, Loader2, Link, QrCode } from 'lucide-react';
 import { useState, useEffect } from "react";
-import { generateQuizQuestions } from "@/ai/flows/quiz-flow";
-import type { QuizQuestion } from "@/ai/flows/quiz-flow";
+import { generateQuestions } from "@/ai/flows/quiz-flow";
+import type { Question } from "@/ai/flows/quiz-flow";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
 import { IshiharaTest } from "./ishihara-test";
@@ -16,7 +16,7 @@ import { QRCodeGenerator } from "./qr-code-generator";
 const QUIZ_BATCH_SIZE = 10;
 const QUIZ_HISTORY_SIZE = 50;
 
-function QuizCard({ question, onAnswer }: { question: QuizQuestion; onAnswer: (correct: boolean) => void }) {
+function QuizCard({ question, onAnswer }: { question: Question; onAnswer: (correct: boolean) => void }) {
     const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
     const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
 
@@ -74,16 +74,21 @@ function QuizCard({ question, onAnswer }: { question: QuizQuestion; onAnswer: (c
 }
 
 export function Share() {
-    const [allQuestions, setAllQuestions] = useState<QuizQuestion[]>([]);
-    const [currentBatch, setCurrentBatch] = useState<QuizQuestion[]>([]);
+    const [allQuestions, setAllQuestions] = useState<Question[]>([]);
+    const [currentBatch, setCurrentBatch] = useState<Question[]>([]);
     const [loading, setLoading] = useState(false);
     const [isQuizDialogOpen, setIsQuizDialogOpen] = useState(false);
     const [isIshiharaDialogOpen, setIsIshiharaDialogOpen] = useState(false);
     const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
-    const pageUrl = 'https://9000-firebase-studio-1753130167792.cluster-ve345ymguzcd6qqzuko2qbxtfe.cloudworkstations.dev';
+    const [pageUrl, setPageUrl] = useState('');
     const [carouselApi, setCarouselApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
     const { toast } = useToast();
+
+    useEffect(() => {
+        // Ensure this runs only on the client
+        setPageUrl(window.location.href);
+    }, []);
 
     useEffect(() => {
         if (!carouselApi) {
@@ -113,13 +118,14 @@ export function Share() {
 
         try {
             const existingQuestionTitles = allQuestions.map(q => q.question).slice(-QUIZ_HISTORY_SIZE);
-            const newQuestions = await generateQuizQuestions({ count: QUIZ_BATCH_SIZE, existingQuestions: existingQuestionTitles });
+            const newQuestions = await generateQuestions({ count: QUIZ_BATCH_SIZE, existingQuestions: existingQuestionTitles });
             
             setAllQuestions(prev => [...prev, ...newQuestions]);
             setCurrentBatch(newQuestions);
             
             setTimeout(() => {
                 carouselApi?.scrollTo(0, true);
+                setCurrentSlide(0);
             }, 0);
 
 
@@ -260,3 +266,5 @@ export function Share() {
         </section>
     );
 }
+
+    
