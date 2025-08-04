@@ -51,7 +51,7 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'protanopia',
     name: 'Protanopia',
     summary: 'Um tipo de daltonismo onde os cones do tipo L (vermelho) são ausentes, dificultando a distinção entre vermelho e verde.',
-    image: 'https://i.ibb.co/YBDWxRp/Protanopia.jpg',
+    image: 'https://i.ibb.co/RT9J39rS/Whats-App-Image-2025-08-04-at-07-47-34-1.jpg',
     dataAiHint: 'protanopia landscape',
     details: {
       title: 'Protanopia (Ausência do Vermelho)',
@@ -87,7 +87,7 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'deuteranopia',
     name: 'Deuteranopia',
     summary: 'Daltonismo causado pela ausência de cones do tipo M (verde). Assim como a protanopia, causa confusão entre vermelho e verde.',
-    image: 'https://i.ibb.co/nNxwZ0K/Deuteranopia.jpg',
+    image: 'https://i.ibb.co/Z6CQwspk/Whats-App-Image-2025-08-04-at-07-47-34-2.jpg',
     dataAiHint: 'deuteranopia landscape',
     details: {
       title: 'Deuteranopia (Ausência do Verde)',
@@ -123,7 +123,7 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'tritanopia',
     name: 'Tritanopia',
     summary: 'Um tipo raro de daltonismo onde os cones do tipo S (azul) são ausentes, resultando em confusão entre azul e verde, e amarelo e violeta.',
-    image: 'https://i.ibb.co/DD5cs89/Tritanopia.jpg',
+    image: 'https://i.ibb.co/39nmGzLM/Whats-App-Image-2025-08-04-at-07-47-34.jpg',
     dataAiHint: 'tritanopia lavender',
     details: {
       title: 'Tritanopia (Ausência do Azul)',

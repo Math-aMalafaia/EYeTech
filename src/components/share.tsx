@@ -211,26 +211,28 @@ export function Share() {
                                     </div>
                                 ) : (
                                    currentBatch.length > 0 && (
-                                    <Carousel setApi={setCarouselApi} className="w-full">
-                                        <CarouselContent>
-                                            {currentBatch.map((question, index) => (
-                                                <CarouselItem key={index}>
-                                                     <div className="p-1">
-                                                         <QuizCard question={question} onAnswer={(correct) => {
-                                                             // Could add scoring logic here
-                                                         }} />
-                                                     </div>
-                                                </CarouselItem>
-                                            ))}
-                                        </CarouselContent>
-                                        <div className="flex justify-center items-center gap-4 mt-4">
+                                    <div className="relative px-12">
+                                        <Carousel setApi={setCarouselApi} className="w-full">
+                                            <CarouselContent>
+                                                {currentBatch.map((question, index) => (
+                                                    <CarouselItem key={index}>
+                                                         <div className="p-1">
+                                                             <QuizCard question={question} onAnswer={(correct) => {
+                                                                 // Could add scoring logic here
+                                                             }} />
+                                                         </div>
+                                                    </CarouselItem>
+                                                ))}
+                                            </CarouselContent>
                                             <CarouselPrevious />
+                                            <CarouselNext />
+                                        </Carousel>
+                                        <div className="flex justify-center items-center gap-4 mt-4">
                                             <p className="text-sm text-muted-foreground w-28 text-center">
                                                 Questão {currentSlide + 1} de {currentBatch.length}
                                             </p>
-                                            <CarouselNext />
                                         </div>
-                                    </Carousel>
+                                    </div>
                                    )
                                 )}
                             </DialogContent>
