@@ -36,7 +36,7 @@ export function Solutions() {
                     <CardTitle>Acessibilidade Web</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://placehold.co/400x300.png" alt="Diretrizes de acessibilidade web com alto contraste" data-ai-hint="web accessibility high contrast" className="rounded-md" width={400} height={300} />
+                    <Image src="https://i.ibb.co/HfmkQNdX/Acessibilidade-na-Web.png" alt="Diretrizes de acessibilidade web com alto contraste" data-ai-hint="web accessibility high contrast" className="rounded-md" width={400} height={300} />
                      <p className="mt-4 text-sm text-muted-foreground">Designers e desenvolvedores podem usar <strong className="font-semibold text-foreground">alto contraste, padrões e rótulos</strong> para criar experiências inclusivas.</p>
                 </CardContent>
             </Card>
