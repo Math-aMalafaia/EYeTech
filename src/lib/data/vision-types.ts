@@ -123,8 +123,8 @@ export const visionTypesData: VisionTypeData[] = [
     id: 'tritanopia',
     name: 'Tritanopia',
     summary: 'Um tipo raro de daltonismo onde os cones do tipo S (azul) são ausentes, resultando em confusão entre azul e verde, e amarelo e violeta.',
-    image: 'https://i.ibb.co/fzJcBwbm/Tritanopia.jpg',
-    dataAiHint: 'yellow sky lavender',
+    image: 'https://i.ibb.co/DD5cs89/Tritanopia.jpg',
+    dataAiHint: 'tritanopia lavender',
     details: {
       title: 'Tritanopia (Ausência do Azul)',
       whatIs: `
