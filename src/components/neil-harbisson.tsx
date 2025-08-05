@@ -119,12 +119,12 @@ export function NeilHarbisson() {
                             </div>
                         ))}
                     </div>
-                     <div className="absolute z-10 top-1/2 -translate-y-1/2 w-full flex justify-between px-2">
-                        <Button variant="outline" size="icon" onClick={goToPrevious} className="bg-background/50 hover:bg-background/80 border-none">
-                            <ArrowLeft className="h-4 w-4" />
+                     <div className="absolute z-10 top-1/2 -translate-y-1/2 w-full flex justify-between px-4">
+                        <Button variant="outline" size="icon" onClick={goToPrevious} className="rounded-full bg-background/70 hover:bg-background/90 shadow-md">
+                            <ArrowLeft className="h-6 w-6" />
                         </Button>
-                        <Button variant="outline" size="icon" onClick={goToNext} className="bg-background/50 hover:bg-background/80 border-none">
-                            <ArrowRight className="h-4 w-4" />
+                        <Button variant="outline" size="icon" onClick={goToNext} className="rounded-full bg-background/70 hover:bg-background/90 shadow-md">
+                            <ArrowRight className="h-6 w-6" />
                         </Button>
                     </div>
                      <div className="flex justify-center mt-4 space-x-2">
