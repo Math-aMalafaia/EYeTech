@@ -81,6 +81,7 @@ export function NeilHarbisson() {
             stopAutoPlay();
         }
         return () => stopAutoPlay();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isPaused, currentIndex]);
 
 
@@ -99,10 +100,17 @@ export function NeilHarbisson() {
                     onMouseEnter={() => setIsPaused(true)}
                     onMouseLeave={() => setIsPaused(false)}
                 >
-                    <div className="overflow-hidden relative h-[450px]">
+                    <div className="overflow-hidden relative h-[450px] rounded-lg shadow-lg">
                         {timelineEvents.map((event, index) => (
-                             <div key={index} className={`absolute w-full h-full transition-opacity duration-700 ease-in-out ${index === currentIndex ? 'opacity-100' : 'opacity-0'}`}>
-                                <Card className="w-full h-full flex flex-col md:flex-row items-center overflow-hidden">
+                             <div 
+                                key={index} 
+                                className="absolute w-full h-full transition-all duration-700 ease-in-out-custom"
+                                style={{
+                                    transform: `translateX(${(index - currentIndex) * 100}%)`,
+                                    opacity: index === currentIndex ? 1 : 0,
+                                }}
+                            >
+                                <Card className="w-full h-full flex flex-col md:flex-row items-center overflow-hidden border-0">
                                     <div className="md:w-1/2 h-full">
                                          <img src={event.image} alt={event.title} data-ai-hint={event.dataAiHint} className="object-cover w-full h-full" />
                                     </div>
@@ -119,11 +127,21 @@ export function NeilHarbisson() {
                             </div>
                         ))}
                     </div>
-                     <div className="absolute z-10 top-1/2 -translate-y-1/2 w-full flex justify-between px-2">
-                        <Button variant="outline" size="icon" onClick={goToPrevious} className="rounded-full bg-background/60 hover:bg-background/90 shadow-md h-10 w-10 border-border/70 hover:border-border transition-all">
+                     <div className="absolute z-10 top-1/2 -translate-y-1/2 w-full flex justify-between px-2 pointer-events-none">
+                        <Button 
+                            variant="outline" 
+                            size="icon" 
+                            onClick={goToPrevious} 
+                            className="rounded-full bg-background/40 hover:bg-black/20 text-foreground/80 hover:text-foreground shadow-md h-10 w-10 border-border/70 hover:border-border transition-all pointer-events-auto"
+                        >
                             <ArrowLeft className="h-6 w-6" />
                         </Button>
-                        <Button variant="outline" size="icon" onClick={goToNext} className="rounded-full bg-background/60 hover:bg-background/90 shadow-md h-10 w-10 border-border/70 hover:border-border transition-all">
+                        <Button 
+                            variant="outline" 
+                            size="icon" 
+                            onClick={goToNext} 
+                            className="rounded-full bg-background/40 hover:bg-black/20 text-foreground/80 hover:text-foreground shadow-md h-10 w-10 border-border/70 hover:border-border transition-all pointer-events-auto"
+                        >
                             <ArrowRight className="h-6 w-6" />
                         </Button>
                     </div>
