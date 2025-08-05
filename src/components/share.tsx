@@ -231,7 +231,7 @@ export function Share() {
                                                 ))}
                                             </CarouselContent>
                                             <CarouselPrevious />
-                                            <CarouselNext />
+                                            
                                         </Carousel>
                                         <div className="flex justify-center items-center gap-4 mt-4">
                                             <p className="text-sm text-muted-foreground w-28 text-center">
