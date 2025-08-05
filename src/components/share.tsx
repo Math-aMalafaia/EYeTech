@@ -176,16 +176,14 @@ export function Share() {
 
         if (currentBatch.length > 0) {
             return (
-                <div className="relative px-12">
+                <div className="relative px-8">
                     <Carousel setApi={setCarouselApi} className="w-full">
                         <CarouselContent>
                             {currentBatch.map((question, index) => (
-                                <CarouselItem key={index}>
-                                    <div className="p-1 flex items-center justify-center">
-                                        <QuizCard question={question} onAnswer={(correct) => {
-                                            // Could add scoring logic here
-                                        }} />
-                                    </div>
+                                <CarouselItem key={index} className="p-1">
+                                    <QuizCard question={question} onAnswer={(correct) => {
+                                        // Could add scoring logic here
+                                    }} />
                                 </CarouselItem>
                             ))}
                         </CarouselContent>
@@ -275,5 +273,3 @@ export function Share() {
         </section>
     );
 }
-
-    
