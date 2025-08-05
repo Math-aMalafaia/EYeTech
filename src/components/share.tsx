@@ -9,7 +9,7 @@ import type { Question } from "@/ai/flows/quiz-flow";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
 import { IshiharaTest } from "./ishihara-test";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "./ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "./ui/carousel";
 import { useToast } from "@/hooks/use-toast";
 import { QRCodeGenerator } from "./qr-code-generator";
 
@@ -165,6 +165,44 @@ export function Share() {
         }
     };
 
+    const renderQuizContent = () => {
+        if (loading) {
+            return (
+                <div className="flex items-center justify-center p-12">
+                    <Loader2 className="h-12 w-12 animate-spin text-accent" />
+                </div>
+            );
+        }
+
+        if (currentBatch.length > 0) {
+            return (
+                <div className="relative px-12">
+                    <Carousel setApi={setCarouselApi} className="w-full">
+                        <CarouselContent>
+                            {currentBatch.map((question, index) => (
+                                <CarouselItem key={index}>
+                                    <div className="p-1 flex items-center justify-center">
+                                        <QuizCard question={question} onAnswer={(correct) => {
+                                            // Could add scoring logic here
+                                        }} />
+                                    </div>
+                                </CarouselItem>
+                            ))}
+                        </CarouselContent>
+                    </Carousel>
+                    <div className="flex justify-center items-center gap-4 mt-4">
+                        <p className="text-sm text-muted-foreground w-28 text-center">
+                            Questão {currentSlide + 1} de {currentBatch.length}
+                        </p>
+                    </div>
+                </div>
+            );
+        }
+        
+        return null;
+    }
+
+
     return (
         <section id="compartilhe" className="w-full py-12 md:py-24 lg:py-32 relative z-10">
             <div className="container px-4 md:px-6">
@@ -211,36 +249,7 @@ export function Share() {
                                         Uma pergunta gerada por IA para testar seus conhecimentos sobre visão de cores.
                                     </DialogDescription>
                                 </DialogHeader>
-                                {loading ? (
-                                    <div className="flex items-center justify-center p-12">
-                                        <Loader2 className="h-12 w-12 animate-spin text-accent" />
-                                    </div>
-                                ) : (
-                                   currentBatch.length > 0 && (
-                                    <div className="relative px-12">
-                                        <div className="relative">
-                                            <Carousel setApi={setCarouselApi} className="w-full">
-                                                <CarouselContent>
-                                                    {currentBatch.map((question, index) => (
-                                                        <CarouselItem key={index}>
-                                                             <div className="p-1">
-                                                                 <QuizCard question={question} onAnswer={(correct) => {
-                                                                     // Could add scoring logic here
-                                                                 }} />
-                                                             </div>
-                                                        </CarouselItem>
-                                                    ))}
-                                                </CarouselContent>
-                                            </Carousel>
-                                        </div>
-                                        <div className="flex justify-center items-center gap-4 mt-4">
-                                            <p className="text-sm text-muted-foreground w-28 text-center">
-                                                Questão {currentSlide + 1} de {currentBatch.length}
-                                            </p>
-                                        </div>
-                                    </div>
-                                   )
-                                )}
+                                {renderQuizContent()}
                             </DialogContent>
                         </Dialog>
                          <Dialog open={isIshiharaDialogOpen} onOpenChange={setIsIshiharaDialogOpen}>
@@ -268,4 +277,3 @@ export function Share() {
 }
 
     
-
