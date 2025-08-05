@@ -65,7 +65,7 @@ export function NeilHarbisson() {
         stopAutoPlay(); 
         intervalRef.current = setInterval(() => {
             goToNext();
-        }, 3000); 
+        }, 5000); 
     };
 
     const stopAutoPlay = () => {
@@ -119,11 +119,11 @@ export function NeilHarbisson() {
                             </div>
                         ))}
                     </div>
-                     <div className="absolute z-10 top-1/2 -translate-y-1/2 w-full flex justify-between px-4">
-                        <Button variant="outline" size="icon" onClick={goToPrevious} className="rounded-full bg-background/70 hover:bg-background/90 shadow-md">
+                     <div className="absolute z-10 top-1/2 -translate-y-1/2 w-full flex justify-between px-2">
+                        <Button variant="outline" size="icon" onClick={goToPrevious} className="rounded-full bg-background/60 hover:bg-background/90 shadow-md h-10 w-10 border-border/70 hover:border-border transition-all">
                             <ArrowLeft className="h-6 w-6" />
                         </Button>
-                        <Button variant="outline" size="icon" onClick={goToNext} className="rounded-full bg-background/70 hover:bg-background/90 shadow-md">
+                        <Button variant="outline" size="icon" onClick={goToNext} className="rounded-full bg-background/60 hover:bg-background/90 shadow-md h-10 w-10 border-border/70 hover:border-border transition-all">
                             <ArrowRight className="h-6 w-6" />
                         </Button>
                     </div>
@@ -132,7 +132,7 @@ export function NeilHarbisson() {
                             <button
                                 key={index}
                                 onClick={() => setCurrentIndex(index)}
-                                className={`h-2 w-2 rounded-full transition-colors ${currentIndex === index ? 'bg-accent' : 'bg-muted'}`}
+                                className={`h-2 w-2 rounded-full transition-all duration-300 ${currentIndex === index ? 'bg-accent w-4' : 'bg-muted/50 hover:bg-muted'}`}
                                 aria-label={`Go to slide ${index + 1}`}
                             />
                         ))}
