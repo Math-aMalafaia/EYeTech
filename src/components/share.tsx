@@ -2,17 +2,14 @@
 "use client";
 
 import { Button } from "./ui/button";
-import { Share2, TestTube, Sparkles, Loader2, Link, QrCode } from 'lucide-react';
+import { Share2, TestTube, Link } from 'lucide-react';
 import { useState, useEffect } from "react";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from "./ui/dialog";
-import { IshiharaTest } from "./ishihara-test";
 import { useToast } from "@/hooks/use-toast";
 import { QRCodeGenerator } from "./qr-code-generator";
 
 
 export function Share() {
-    const [isIshiharaDialogOpen, setIsIshiharaDialogOpen] = useState(false);
     const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
     const [pageUrl, setPageUrl] = useState('');
     const { toast } = useToast();
@@ -21,12 +18,6 @@ export function Share() {
         // Ensure this runs only on the client
         setPageUrl(window.location.href);
     }, []);
-
-    const handleTestComplete = () => {
-      setTimeout(() => {
-        setIsIshiharaDialogOpen(false);
-      }, 5000);
-    };
 
     const handleCopyLink = async () => {
         try {
@@ -78,23 +69,12 @@ export function Share() {
                                 </div>
                             </DialogContent>
                         </Dialog>
-                         <Dialog open={isIshiharaDialogOpen} onOpenChange={setIsIshiharaDialogOpen}>
-                            <DialogTrigger asChild>
-                                <Button size="lg" variant="default">
-                                    <TestTube className="mr-2 h-5 w-5" />
-                                    Teste de Ishihara
-                                </Button>
-                            </DialogTrigger>
-                            <DialogContent className="max-w-sm">
-                                 <DialogHeader>
-                                    <DialogTitle>Teste de Ishihara</DialogTitle>
-                                    <DialogDescription>
-                                        Este teste <strong className="font-semibold">não substitui</strong> um diagnóstico profissional.
-                                    </DialogDescription>
-                                </DialogHeader>
-                                <IshiharaTest onTestComplete={handleTestComplete} />
-                            </DialogContent>
-                        </Dialog>
+                        <a href="https://www.colorlitelens.com/ishihara-test.html" target="_blank" rel="noopener noreferrer">
+                            <Button size="lg" variant="default">
+                                <TestTube className="mr-2 h-5 w-5" />
+                                Teste de Ishihara
+                            </Button>
+                        </a>
                     </div>
                 </div>
             </div>

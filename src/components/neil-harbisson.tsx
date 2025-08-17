@@ -11,28 +11,28 @@ const timelineEvents = [
         year: "1984",
         title: "Nascimento",
         description: "Nasceu com acromatopsia, uma condição que o faz ver o mundo em tons de cinza.",
-        image: "https://i.ibb.co/2vVzZzB/Beb-rec-m-nascido-em-preto-e-branco-com-olhos-expressivos.png",
+        image: "https://i.ibb.co/ZRWRnDFN/download.jpg",
         dataAiHint: "grayscale baby photo"
     },
     {
         year: "2004",
         title: "O Eyeborg",
         description: "Desenvolveu o 'Eyeborg', um dispositivo que converte cores em frequências sonoras audíveis, permitindo-lhe 'ouvir' as cores.",
-        image: "https://i.ibb.co/8YjGz53/Prot-tipo-inicial-de-um-dispositivo-cibern-tico-antigo.png",
+        image: "https://i.ibb.co/Fk6xbynw/download.jpg",
         dataAiHint: "early cyborg prototype"
     },
     {
         year: "2010",
         title: "Fundação Cyborg",
         description: "Co-fundou a Cyborg Foundation, uma organização que ajuda humanos a se tornarem ciborgues e defende os direitos dos ciborgues.",
-        image: "https://i.ibb.co/1Mj6Tq2/Logo-da-Funda-o-Cyborg-com-design-futurista.png",
+        image: "https://i.ibb.co/VYQXpm4g/download.png",
         dataAiHint: "cyborg foundation logo"
     },
     {
         year: "2012",
         title: "Reconhecimento Oficial",
         description: "O governo do Reino Unido o reconheceu oficialmente como um ciborgue, permitindo que ele aparecesse em sua foto de passaporte com o Eyeborg.",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkLjfnf1MIkJxhIGZQi3Ize4GZKbGK7iZRYg&s",
+        image: "https://i.ibb.co/MDqxNkQ4/download.jpg",
         dataAiHint: "neil harbisson official"
     },
     {
